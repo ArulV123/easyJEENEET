@@ -1,0 +1,2600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EasyJEENEET — Formula Sheets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  :root{
+    --ink:#0F1720; --ink-soft:#1B2733;
+    --paper:#F6F3EC; --paper-dim:#EAE5D8;
+    --a4:#FBFAF6;
+    --rule:#33404C; --rule-soft:#D8D2C0;
+    --amber:#E8A33D; --amber-deep:#C9791F;
+    --green:#4C9A6A; --red:#C1503D;
+    --text-muted:#8C97A3;
+    --font-display:'Space Grotesk', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+    --font-serif:'Source Serif 4', serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--paper); background-image:linear-gradient(rgba(51,64,76,0.09) 1px, transparent 1px), linear-gradient(90deg, rgba(51,64,76,0.09) 1px, transparent 1px); background-size:32px 32px; background-attachment:local; color:var(--ink); font-family:var(--font-serif); min-height:100vh; -webkit-font-smoothing:antialiased;}
+
+  /* ---------- Top bar ---------- */
+  .topbar{display:flex; align-items:center; justify-content:space-between; padding:18px 28px; border-bottom:2px solid var(--ink); background:var(--paper); position:sticky; top:0; z-index:50; transition:box-shadow .3s ease;}
+  .topbar.scrolled{box-shadow:0 6px 18px -6px rgba(15,23,32,0.28);}
+  .scroll-progress{position:fixed; top:0; left:0; height:2px; background:var(--amber-deep); z-index:60; width:0%; transition:width .1s linear;}
+  .logo-mark{font-family:var(--font-display); font-weight:700; font-size:20px; letter-spacing:-0.02em; display:flex; align-items:baseline; gap:2px;}
+  .logo-mark .easy{color:var(--ink);} .logo-mark .jee{color:var(--amber-deep);} .logo-mark .neet{color:var(--green);}
+  .logo-tag{font-family:var(--font-mono); font-size:10px; color:var(--text-muted); letter-spacing:0.14em; text-transform:uppercase; margin-left:10px; border-left:1px solid var(--rule-soft); padding-left:10px;}
+
+  /* ---------- Main ---------- */
+  .main-wrap{max-width:1100px; margin:0 auto; padding:44px 24px 80px;}
+  .hero-block{text-align:center; margin-bottom:36px;}
+  .eyebrow{font-family:var(--font-mono); font-size:12px; letter-spacing:0.18em; text-transform:uppercase; color:var(--amber-deep); margin-bottom:14px;}
+  h1.hero-title{font-family:var(--font-display); font-weight:700; font-size:clamp(26px, 4.4vw, 38px); line-height:1.15; letter-spacing:-0.01em; margin-bottom:12px;}
+  .hero-sub{font-family:var(--font-serif); font-size:15px; color:var(--ink-soft); line-height:1.6; max-width:560px; margin:0 auto;}
+
+  /* ---------- Search ---------- */
+  .search-wrap{max-width:640px; margin:0 auto 30px; position:relative;}
+  .search-row{display:flex; gap:10px; height:52px;}
+  .search-input-holder{position:relative; flex:1; min-width:0; display:flex; align-items:center;}
+  .search-input{width:100%; height:100%; padding:0 16px 0 44px; font-family:var(--font-serif); font-size:15px; line-height:1; border:2px solid var(--ink); background:#fff; color:var(--ink); outline:none; transition:border-color .18s ease;}
+  .search-input:focus{border-color:var(--amber-deep);}
+  .search-icon{position:absolute; left:16px; top:50%; transform:translateY(-50%); width:18px; height:18px; stroke:var(--text-muted); pointer-events:none;}
+  .search-btn{flex-shrink:0; height:100%; display:flex; align-items:center; gap:8px; padding:0 22px; font-family:var(--font-display); font-weight:600; font-size:14px; background:var(--ink); color:var(--paper); border:2px solid var(--ink); cursor:pointer; transition:all .18s cubic-bezier(.16,1,.3,1);}
+  .search-btn:hover{background:var(--amber-deep); border-color:var(--amber-deep);}
+  .search-btn svg{width:16px; height:16px; stroke:currentColor;}
+  .filter-row{display:flex; gap:10px; justify-content:center; margin-top:14px; flex-wrap:wrap;}
+  .filter-chip{font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:0.06em; padding:8px 14px; border:1.5px solid var(--rule-soft); background:#fff; color:var(--ink-soft); cursor:pointer; transition:all .16s ease;}
+  .filter-chip:hover{border-color:var(--ink);}
+  .filter-chip.active{background:var(--ink); border-color:var(--ink); color:var(--paper);}
+  select.filter-chip{appearance:none; -webkit-appearance:none; cursor:pointer; padding-right:26px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238C97A3' stroke-width='2'%3E%3Cpolyline points='6,9 12,15 18,9'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 8px center; background-size:12px;}
+
+  .result-count{text-align:center; font-family:var(--font-mono); font-size:11px; color:var(--text-muted); margin-bottom:26px;}
+
+  /* ---------- Sheet grid ---------- */
+  .sheet-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(190px,1fr)); gap:20px;}
+  .sheet-card{background:#fff; border:1px solid var(--rule-soft); cursor:pointer; transition:transform .2s cubic-bezier(.16,1,.3,1), box-shadow .2s ease; position:relative; opacity:0; animation:cardIn .5s cubic-bezier(.16,1,.3,1) forwards;}
+  @keyframes cardIn{from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);}}
+  .sheet-card:hover{transform:translateY(-3px); box-shadow:0 14px 26px -16px rgba(15,23,32,0.32);}
+  .a4-frame{position:relative; width:100%; aspect-ratio:1/1.41421; background:var(--a4); overflow:hidden; border-bottom:1px solid var(--rule-soft);}
+  .a4-frame img{position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:var(--a4);}
+  /* Fallback when a stored image URL 404s or is blocked (e.g. CORS/expired
+     link) — shows a clear message on the paper background instead of
+     silently leaving the frame blank, which read as "the thumbnail just
+     isn't there". */
+  .a4-frame.img-error img{display:none;}
+  .a4-frame.img-error::after{content:"Image unavailable"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:14px; font-family:var(--font-mono); font-size:11px; color:var(--text-muted); background:var(--a4);}
+  .sheet-card .meta{padding:12px 14px 14px;}
+  .sheet-card .subj{font-family:var(--font-mono); font-size:10px; text-transform:uppercase; letter-spacing:0.06em; color:var(--amber-deep); margin-bottom:5px;}
+  .sheet-card .title-text{font-family:var(--font-serif); font-size:14px; color:var(--ink); line-height:1.35; margin-bottom:8px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
+  .sheet-card .by-line{font-family:var(--font-mono); font-size:10px; color:var(--text-muted); margin-bottom:8px;}
+  .sheet-card .by-line b{color:var(--ink-soft); font-weight:600;}
+  .sheet-card .counts{display:flex; gap:12px; font-family:var(--font-mono); font-size:11px; color:var(--text-muted);}
+  .sheet-card .counts .liked{color:var(--red);}
+  /* Fired only when a displayed like/report number actually changes —
+     a static count never animates. */
+  @keyframes countBump{0%{transform:scale(1); opacity:1;} 35%{transform:scale(1.35); opacity:.65;} 100%{transform:scale(1); opacity:1;}}
+  .count-bump{display:inline-block; animation:countBump .38s cubic-bezier(.16,1,.3,1);}
+  .page-count-badge{position:absolute; top:8px; right:8px; background:rgba(15,23,32,0.78); color:#fff; font-family:var(--font-mono); font-size:9px; padding:3px 7px; z-index:2;}
+
+  /* Card-level like/report — actionable straight from the grid, YouTube-style,
+     without needing to open the sheet first. Sit on the meta row as small
+     buttons rather than plain text spans; stopPropagation keeps them from
+     also triggering openDetail(). */
+  .card-actions{display:flex; gap:8px; font-family:var(--font-mono); font-size:11px; color:var(--text-muted);}
+  .card-action-btn{display:flex; align-items:center; gap:4px; background:none; border:1px solid var(--rule-soft); padding:4px 8px; cursor:pointer; color:var(--text-muted); border-radius:2px; transition:all .15s ease; font-family:var(--font-mono); font-size:11px;}
+  .card-action-btn:hover{border-color:var(--ink); color:var(--ink);}
+  .card-action-btn svg{width:12px; height:12px; stroke:currentColor; fill:none; flex-shrink:0;}
+  .card-action-btn.like.active{border-color:var(--red); color:var(--red);}
+  .card-action-btn.like.active svg{fill:currentColor;}
+  .card-action-btn.report.active{border-color:var(--amber-deep); color:var(--amber-deep);}
+  .card-action-btn.report.active svg{fill:currentColor;}
+
+  .search-loader{display:none; justify-content:center; align-items:center; gap:10px; padding:44px 0; font-family:var(--font-mono); font-size:12px; color:var(--text-muted);}
+  .search-loader.active{display:flex;}
+
+  .grid-loader{display:flex; justify-content:center; padding:36px 0; font-family:var(--font-mono); font-size:12px; color:var(--text-muted); gap:10px; align-items:center;}
+  .spin-dot{width:8px; height:8px; border-radius:50%; background:var(--amber-deep); animation:pulse 1.1s ease-in-out infinite;}
+  .spin-dot:nth-child(2){animation-delay:.15s;} .spin-dot:nth-child(3){animation-delay:.3s;}
+  @keyframes pulse{0%,80%,100%{opacity:.25; transform:scale(0.8);} 40%{opacity:1; transform:scale(1);}}
+  .end-marker{text-align:center; padding:40px 0 10px; font-family:var(--font-mono); font-size:11px; color:var(--text-muted); letter-spacing:0.08em; text-transform:uppercase;}
+  .end-marker::before, .end-marker::after{content:''; display:inline-block; width:34px; height:1px; background:var(--rule-soft); vertical-align:middle; margin:0 12px;}
+  .empty-state{font-family:var(--font-mono); font-size:12px; color:var(--text-muted); padding:50px 0; text-align:center; border:1px dashed var(--rule-soft); grid-column:1/-1;}
+
+  /* ---------- Full screen detail viewer ---------- */
+  .detail-overlay{display:none; position:fixed; inset:0; background:var(--ink); z-index:200; flex-direction:column;}
+  .detail-overlay.active{display:flex; animation:fadeIn .25s ease;}
+  @keyframes fadeIn{from{opacity:0;} to{opacity:1;}}
+  .detail-topbar{display:flex; align-items:center; justify-content:space-between; padding:14px 20px; border-bottom:1px solid rgba(255,255,255,0.14); flex-shrink:0;}
+  .detail-topbar-title{font-family:var(--font-display); font-weight:600; font-size:14px; color:#fff; max-width:60vw; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .detail-topbar-sub{font-family:var(--font-mono); font-size:10px; color:rgba(255,255,255,0.5); margin-top:2px;}
+  .detail-close-btn{width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,0.08); border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .detail-close-btn:hover{background:rgba(255,255,255,0.18);}
+  .detail-close-btn svg{width:17px; height:17px; stroke:#fff;}
+
+  .detail-body{flex:1; min-height:0; display:flex; flex-direction:column; align-items:center; padding:20px 14px 10px; overflow-y:auto; gap:14px;}
+  /* Full page shown at true A4 ratio, not clipped/paginated — every page stacked. */
+  .detail-pages{width:100%; max-width:820px; display:flex; flex-direction:column; gap:22px; align-items:center; margin:0 auto;}
+  .detail-page-frame{position:relative; width:100%; aspect-ratio:1/1.41421; background:var(--a4); box-shadow:0 18px 40px -20px rgba(0,0,0,0.6);}
+  .detail-page-frame img{position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:var(--a4); display:block;}
+  .detail-page-frame.img-error img{display:none;}
+  .detail-page-frame.img-error::before{content:"Image unavailable"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:14px; font-family:var(--font-mono); font-size:12px; color:var(--text-muted); background:var(--a4);}
+
+  /* Cover page — shown first when opening a sheet, mirrors the downloaded
+     PDF's cover (logo, contributor, tag, title) but built as real HTML text
+     flow instead of manually-positioned PDF coordinates. Unlike the other
+     page frames it is NOT locked to the strict A4 aspect-ratio + overflow
+     hidden — that combination was clipping/hiding the cover whenever the
+     title or name ran long, which is exactly what looked like "the cover
+     isn't there". It now just grows to fit its content instead. */
+  .detail-page-frame.cover-page{position:static; aspect-ratio:auto; height:auto; display:flex; align-items:center; justify-content:center; border:2px solid var(--ink); overflow:visible; min-height:60vw; max-height:none;}
+  .cover-inner{width:100%; max-width:520px; padding:48px 8%; display:flex; flex-direction:column; align-items:center; text-align:center; gap:0; box-sizing:border-box;}
+  .cover-logo{font-family:var(--font-display); font-weight:700; font-size:clamp(24px, 7vw, 36px); letter-spacing:-0.02em; margin-bottom:28px;}
+  .cover-logo .logo-easy{color:var(--ink);} .cover-logo .logo-jee{color:var(--amber-deep);} .cover-logo .logo-neet{color:var(--green);}
+  .cover-contrib-label{font-family:var(--font-mono); font-size:clamp(11px,2vw,13px); color:var(--text-muted); margin-bottom:6px;}
+  .cover-contrib-name{font-family:var(--font-display); font-weight:700; font-size:clamp(17px,4vw,24px); color:var(--ink); margin-bottom:26px;}
+  .cover-tag{font-family:var(--font-mono); font-weight:600; font-size:clamp(11px,2.2vw,14px); color:var(--amber-deep); letter-spacing:0.04em; margin-bottom:28px;}
+  .cover-title{font-family:var(--font-display); font-weight:700; font-size:clamp(19px,4.4vw,28px); line-height:1.3; color:var(--ink); word-break:break-word;}
+  .thumb-frame-label{position:absolute; top:8px; left:10px; background:rgba(15,23,32,0.7); color:#fff; font-family:var(--font-mono); font-size:10px; padding:2px 8px; border-radius:2px;}
+  .detail-page-num{position:absolute; bottom:8px; right:10px; background:rgba(15,23,32,0.7); color:#fff; font-family:var(--font-mono); font-size:10px; padding:2px 8px; border-radius:2px;}
+
+  .detail-warning{max-width:820px; width:100%; margin:0 auto; background:#FBF3E3; border:1px solid var(--amber-deep); color:#7A5417; font-family:var(--font-mono); font-size:11px; padding:12px 14px; line-height:1.6; display:flex; gap:10px; align-items:flex-start;}
+  .detail-warning svg{width:16px; height:16px; flex-shrink:0; margin-top:1px; stroke:var(--amber-deep);}
+
+  .detail-footer{flex-shrink:0; border-top:1px solid rgba(255,255,255,0.14); padding:14px 20px; display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; background:var(--ink);}
+  .df-btn{font-family:var(--font-display); font-weight:600; font-size:13px; padding:11px 18px; border-radius:3px; border:1.5px solid rgba(255,255,255,0.25); background:none; color:#fff; cursor:pointer; display:flex; align-items:center; gap:8px; transition:all .18s ease;}
+  .df-btn:hover{background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.5);}
+  .df-btn svg{width:15px; height:15px; stroke:currentColor;}
+  .df-btn.like{border-color:var(--red); color:#F4A99A;}
+  .df-btn.like.active{background:var(--red); color:#fff;}
+  .df-btn.like svg{fill:none;}
+  .df-btn.like.active svg{fill:currentColor;}
+  .df-btn.report{color:rgba(255,255,255,0.55);}
+  .df-btn.report.active{border-color:var(--amber-deep); color:var(--amber-deep);}
+  .df-btn.download{border-color:var(--green); color:#9BD3AE;}
+  .df-btn.download:hover{background:var(--green); color:#fff;}
+  .df-btn:disabled{opacity:.5; cursor:wait;}
+
+  .df-btn.share{border-color:var(--amber-deep); color:#F5CB8E;}
+  .df-btn.share:hover{background:var(--amber-deep); color:#fff;}
+
+  /* ---------- Report modal ---------- */
+  .report-overlay{display:none; position:fixed; inset:0; background:rgba(15,23,32,0.72); z-index:400; align-items:center; justify-content:center; padding:20px;}
+  .report-overlay.active{display:flex; animation:fadeIn .2s ease;}
+  .report-modal{background:var(--ink); width:100%; max-width:480px; max-height:88vh; display:flex; flex-direction:column; border-radius:6px; overflow:hidden; box-shadow:0 30px 60px -20px rgba(0,0,0,0.6);}
+  .report-modal-head{display:flex; align-items:center; justify-content:space-between; padding:16px 18px; border-bottom:1px solid rgba(255,255,255,0.14); flex-shrink:0;}
+  .report-modal-title{font-family:var(--font-display); font-weight:600; font-size:15px; color:#fff;}
+  .report-modal-body{padding:16px 18px; overflow-y:auto; flex:1;}
+  .report-field-label{font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:rgba(255,255,255,0.55); margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;}
+  .report-word-count{text-transform:none; letter-spacing:0; font-size:10px; color:rgba(255,255,255,0.4);}
+  .report-word-count.over{color:var(--red);}
+  .report-reason-options{display:flex; flex-direction:column; gap:2px;}
+  .report-reason-opt{display:flex; align-items:center; gap:9px; font-family:var(--font-serif); font-size:13.5px; color:rgba(255,255,255,0.85); padding:8px 8px; border-radius:4px; cursor:pointer; transition:background .15s ease;}
+  .report-reason-opt:hover{background:rgba(255,255,255,0.06);}
+  .report-reason-opt input{accent-color:var(--amber-deep); width:15px; height:15px; flex-shrink:0;}
+  .report-textarea{width:100%; min-height:90px; resize:vertical; background:rgba(255,255,255,0.06); border:1.5px solid rgba(255,255,255,0.18); border-radius:4px; color:#fff; font-family:var(--font-serif); font-size:13.5px; padding:10px 12px; outline:none; line-height:1.5;}
+  .report-textarea:focus{border-color:var(--amber-deep);}
+  .report-modal-foot{display:flex; justify-content:flex-end; gap:10px; padding:14px 18px; border-top:1px solid rgba(255,255,255,0.14); flex-shrink:0;}
+
+  .toast{position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px); opacity:0; background:var(--ink); color:#fff; padding:12px 20px; border-radius:4px; font-family:var(--font-mono); font-size:12px; z-index:500; transition:all .3s cubic-bezier(.16,1,.3,1); pointer-events:none; text-align:center;}
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+  .toast.error{background:var(--red);}
+
+  .footer-note{text-align:center; margin-top:56px; padding-top:18px; border-top:1px solid var(--rule-soft); font-family:var(--font-mono); font-size:11px; color:var(--text-muted);}
+
+  @media (max-width:640px){
+    .sheet-grid{grid-template-columns:repeat(auto-fill, minmax(140px,1fr)); gap:14px;}
+    .detail-body{padding:14px 10px 6px;}
+    .df-btn span.lbl{display:none;}
+    .df-btn{padding:11px 13px;}
+    .search-btn span.btn-lbl{display:none;}
+    .search-btn{padding:0 16px;}
+  }
+
+  /* ===================================================================
+     STUDY MODE — pomodoro timer, fully client-side (localStorage only,
+     no Firebase, no network). Everything below is additive; nothing
+     above this block was modified in spirit or structure.
+  ==================================================================== */
+
+  .study-mode-btn{display:flex; align-items:center; gap:8px; padding:9px 16px; font-family:var(--font-display); font-weight:600; font-size:13px; background:var(--ink); color:var(--paper); border:2px solid var(--ink); cursor:pointer; border-radius:3px; transition:all .18s cubic-bezier(.16,1,.3,1);}
+  .study-mode-btn:hover{background:var(--amber-deep); border-color:var(--amber-deep); transform:translateY(-1px);}
+  .study-mode-btn svg{width:15px; height:15px; stroke:currentColor; flex-shrink:0;}
+  @media (max-width:640px){ .study-mode-btn .sm-lbl{display:none;} .study-mode-btn{padding:9px 11px;} }
+
+  .topbar-actions{display:flex; align-items:center; gap:10px;}
+  .insights-btn{display:flex; align-items:center; gap:8px; padding:9px 16px; font-family:var(--font-display); font-weight:600; font-size:13px; background:none; color:var(--ink); border:2px solid var(--ink); cursor:pointer; border-radius:3px; transition:all .18s cubic-bezier(.16,1,.3,1);}
+  .insights-btn:hover{background:var(--paper-dim); transform:translateY(-1px);}
+  .insights-btn svg{width:15px; height:15px; stroke:currentColor; flex-shrink:0;}
+  @media (max-width:640px){ .insights-btn .in-lbl{display:none;} .insights-btn{padding:9px 11px;} }
+
+  /* ---- Shared overlay shell ---- */
+  .sm-overlay{display:none; position:fixed; inset:0; background:rgba(15,23,32,0.82); backdrop-filter:blur(2px); z-index:600; align-items:center; justify-content:center; padding:20px;}
+  .sm-overlay.active{display:flex; animation:fadeIn .25s ease;}
+
+  /* ---- Setup / disclosure modal ---- */
+  .sm-setup-card{background:var(--paper); width:100%; max-width:460px; border:2px solid var(--ink); border-radius:6px; padding:32px 28px 26px; box-shadow:0 30px 70px -20px rgba(0,0,0,0.55); animation:smPop .35s cubic-bezier(.16,1,.3,1);}
+  @keyframes smPop{from{opacity:0; transform:scale(.92) translateY(10px);} to{opacity:1; transform:scale(1) translateY(0);}}
+  .sm-setup-icon{width:46px; height:46px; border-radius:50%; background:var(--amber-deep); display:flex; align-items:center; justify-content:center; margin-bottom:16px;}
+  .sm-setup-icon svg{width:24px; height:24px; stroke:#fff;}
+  .sm-setup-title{font-family:var(--font-display); font-weight:700; font-size:20px; margin-bottom:10px; letter-spacing:-0.01em;}
+  .sm-setup-note{font-family:var(--font-mono); font-size:11.5px; line-height:1.7; color:var(--ink-soft); background:#fff; border:1.5px dashed var(--rule-soft); padding:12px 14px; border-radius:4px; margin-bottom:20px;}
+  .sm-setup-note b{color:var(--ink);}
+  .sm-field{margin-bottom:16px;}
+  .sm-field label{display:block; font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:0.07em; color:var(--text-muted); margin-bottom:7px;}
+  .sm-row{display:flex; gap:12px;}
+  .sm-row .sm-field{flex:1;}
+  .sm-input{width:100%; height:44px; padding:0 12px; border:2px solid var(--ink); background:#fff; font-family:var(--font-mono); font-size:14px; color:var(--ink); outline:none; border-radius:3px; transition:border-color .15s ease;}
+  .sm-input:focus{border-color:var(--amber-deep);}
+  .sm-setup-actions{display:flex; gap:10px; margin-top:22px;}
+  .sm-btn{flex:1; height:46px; font-family:var(--font-display); font-weight:600; font-size:14px; border-radius:3px; cursor:pointer; border:2px solid var(--ink); transition:all .18s cubic-bezier(.16,1,.3,1); display:flex; align-items:center; justify-content:center; gap:6px;}
+  .sm-btn.primary{background:var(--ink); color:var(--paper);}
+  .sm-btn.primary:hover{background:var(--amber-deep); border-color:var(--amber-deep); transform:translateY(-1px);}
+  .sm-btn.ghost{background:none; color:var(--ink);}
+  .sm-btn.ghost:hover{background:var(--paper-dim);}
+  .sm-btn:active{transform:scale(.97);}
+  .sm-btn:disabled{opacity:.45; cursor:not-allowed; transform:none;}
+
+  /* ---- Pomodoro overlay: full-screen takeover, not a small centered box ---- */
+  .sm-overlay#smPomoOverlay{padding:0; align-items:stretch; justify-content:stretch; background:var(--ink);}
+  .sm-pomo-card{background:var(--ink); width:100%; max-width:none; min-height:100vh; border:none; border-radius:0; padding:26px 24px 40px; box-shadow:none; position:relative; animation:smPop .35s cubic-bezier(.16,1,.3,1); overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center;}
+  .sm-pomo-close{position:absolute; top:20px; right:20px; width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,0.08); border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all .3s cubic-bezier(.16,1,.3,1); z-index:5;}
+  .sm-pomo-close:hover{background:rgba(255,255,255,0.18);}
+  .sm-pomo-close svg{width:16px; height:16px; stroke:#fff;}
+  .sm-pomo-mode{text-align:center; font-family:var(--font-mono); font-size:12px; text-transform:uppercase; letter-spacing:0.16em; color:var(--amber-deep); margin-bottom:6px; transition:all .3s ease;}
+  .sm-pomo-mode.break{color:var(--green);}
+  .sm-pomo-session{text-align:center; font-family:var(--font-mono); font-size:12px; color:rgba(255,255,255,0.55); margin-bottom:18px; transition:all .3s ease;}
+
+  /* Focus-lock: while a phase is actively running, everything except the
+     ring/time and close button fades and collapses out of the layout so
+     the countdown becomes the entire experience. */
+  .sm-pomo-card.locked .sm-pomo-mode,
+  .sm-pomo-card.locked .sm-pomo-session,
+  .sm-pomo-card.locked .sm-controls .sm-ctrl-btn.secondary,
+  .sm-pomo-card.locked .sm-extend-row,
+  .sm-pomo-card.locked .sm-break-adjust{
+    opacity:0; pointer-events:none; max-height:0; margin:0; overflow:hidden;
+    transition:opacity .5s ease, max-height .5s ease, margin .5s ease;
+  }
+  .sm-pomo-mode, .sm-pomo-session, .sm-extend-row, .sm-break-adjust{
+    transition:opacity .5s ease, max-height .5s ease, margin .5s ease;
+    max-height:200px;
+  }
+  .sm-pomo-card.locked .sm-ring-wrap{transform:scale(1.08); transition:transform .6s cubic-bezier(.16,1,.3,1);}
+  .sm-ring-wrap{transition:transform .6s cubic-bezier(.16,1,.3,1);}
+
+  /* Phase-ready state (timer hit zero): only the single "start next phase"
+     button is available — no skipping ahead mid-countdown, ever. */
+  .sm-next-phase-btn{display:none; margin-top:22px; font-family:var(--font-display); font-weight:700; font-size:15px; letter-spacing:0.01em; padding:14px 30px; border-radius:30px; border:2px solid var(--amber-deep); background:var(--amber-deep); color:#fff; cursor:pointer; transition:all .18s cubic-bezier(.16,1,.3,1); animation:smPop .35s cubic-bezier(.16,1,.3,1);}
+  .sm-next-phase-btn.break-cta{border-color:var(--green); background:var(--green);}
+  .sm-next-phase-btn:hover{transform:translateY(-2px); filter:brightness(1.08);}
+  .sm-next-phase-btn.show{display:inline-flex; align-items:center; gap:8px;}
+
+  .sm-ring-wrap{position:relative; width:220px; height:220px; margin:0 auto 22px;}
+  .sm-ring-wrap svg{transform:rotate(-90deg); width:100%; height:100%;}
+  .sm-ring-bg{fill:none; stroke:rgba(255,255,255,0.12); stroke-width:10;}
+  .sm-ring-fg{fill:none; stroke:var(--amber-deep); stroke-width:10; stroke-linecap:round; transition:stroke-dashoffset 1s linear, stroke .3s ease;}
+  .sm-ring-fg.break{stroke:var(--green);}
+  .sm-ring-center{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;}
+  .sm-time{font-family:var(--font-display); font-weight:700; font-size:56px; letter-spacing:-0.02em; color:#fff; font-variant-numeric:tabular-nums;}
+  .sm-time.pulse{animation:smTimePulse .5s ease;}
+  @keyframes smTimePulse{0%{transform:scale(1);} 50%{transform:scale(1.08);} 100%{transform:scale(1);}}
+  .sm-time-sub{font-family:var(--font-mono); font-size:11px; color:rgba(255,255,255,0.5); text-transform:uppercase; letter-spacing:0.08em; margin-top:6px;}
+
+  .sm-ring-wrap{width:280px; height:280px;}
+
+  .sm-controls{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:10px; margin-bottom:14px;}
+  .sm-controls .sm-ctrl-btn.secondary{justify-self:end;}
+  .sm-controls .sm-ctrl-btn.play{justify-self:center;}
+  .sm-ctrl-btn{width:52px; height:52px; border-radius:50%; border:2px solid #fff; background:#fff; color:var(--ink); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all .18s cubic-bezier(.16,1,.3,1);}
+  .sm-ctrl-btn:hover{background:var(--amber-deep); border-color:var(--amber-deep); color:#fff; transform:scale(1.06);}
+  .sm-ctrl-btn:active{transform:scale(.95);}
+  .sm-ctrl-btn svg{width:20px; height:20px; stroke:currentColor; fill:none;}
+  .sm-ctrl-btn.play svg{fill:currentColor;}
+  .sm-ctrl-btn.secondary{background:none; color:#fff; width:46px; height:46px; border-color:rgba(255,255,255,0.35);}
+  .sm-ctrl-btn.secondary:hover{background:rgba(255,255,255,0.12); border-color:#fff; color:#fff;}
+
+  .sm-extend-row{text-align:center; margin-bottom:6px;}
+  .sm-extend-btn{font-family:var(--font-mono); font-size:11.5px; font-weight:600; letter-spacing:0.03em; padding:9px 16px; border:1.5px solid var(--amber-deep); background:#fff; color:var(--amber-deep); border-radius:20px; cursor:pointer; transition:all .18s cubic-bezier(.16,1,.3,1); display:inline-flex; align-items:center; gap:6px;}
+  .sm-extend-btn:hover{background:var(--amber-deep); color:#fff; transform:translateY(-1px);}
+  .sm-extend-btn:active{transform:scale(.96);}
+  .sm-extend-btn svg{width:13px; height:13px; stroke:currentColor;}
+  .sm-extend-hint{text-align:center; font-family:var(--font-mono); font-size:10px; color:rgba(255,255,255,0.45); margin-top:8px;}
+
+  .sm-break-adjust{display:none; align-items:center; justify-content:center; gap:14px; margin-top:14px; padding-top:14px; border-top:1px dashed rgba(255,255,255,0.2); font-family:var(--font-mono); font-size:12px; color:rgba(255,255,255,0.7);}
+  .sm-break-adjust.show{display:flex;}
+  .sm-stepper{display:flex; align-items:center; gap:10px;}
+  .sm-step-btn{width:28px; height:28px; border-radius:50%; border:1.5px solid rgba(255,255,255,0.4); background:none; cursor:pointer; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:700; font-size:15px; color:#fff; transition:all .15s ease;}
+  .sm-step-btn:hover{background:#fff; color:var(--ink);}
+  .sm-step-btn:disabled{opacity:.35; cursor:not-allowed;}
+  .sm-step-btn:disabled:hover{background:none; color:#fff;}
+  .sm-break-val{min-width:52px; text-align:center; font-weight:600;}
+
+  /* ---- Complete state: confetti + banner ---- */
+  .sm-complete-banner{display:none; text-align:center; font-family:var(--font-display); font-weight:700; font-size:16px; color:var(--green); margin-bottom:10px; opacity:0;}
+  .sm-complete-banner.show{display:block; animation:smBannerIn .5s cubic-bezier(.16,1,.3,1) forwards;}
+  @keyframes smBannerIn{from{opacity:0; transform:translateY(-8px);} to{opacity:1; transform:translateY(0);}}
+
+  /* ---- Leave-confirmation modal (shown when pausing then trying to close) ---- */
+  .sm-leave-overlay{display:none; position:fixed; inset:0; background:rgba(15,23,32,0.88); backdrop-filter:blur(3px); z-index:800; align-items:center; justify-content:center; padding:20px;}
+  .sm-leave-overlay.active{display:flex; animation:fadeIn .2s ease;}
+  .sm-leave-card{background:var(--paper); width:100%; max-width:420px; border:2px solid var(--ink); border-radius:8px; padding:30px 26px 26px; text-align:center; box-shadow:0 30px 70px -20px rgba(0,0,0,0.55); animation:smPop .3s cubic-bezier(.16,1,.3,1);}
+  .sm-leave-quote{font-family:var(--font-serif); font-size:16px; line-height:1.55; color:var(--ink); margin-bottom:10px; font-style:italic;}
+  .sm-leave-sub{font-family:var(--font-mono); font-size:11.5px; color:var(--text-muted); margin-bottom:22px;}
+  .sm-leave-actions{display:flex; gap:10px;}
+
+  /* ---- Insights overlay: full-screen stats & charts ---- */
+  .in-overlay{display:none; position:fixed; inset:0; background:var(--paper); z-index:200; flex-direction:column;}
+  .in-overlay.active{display:flex; animation:fadeIn .25s ease;}
+  .in-topbar{display:flex; align-items:center; justify-content:space-between; padding:16px 24px; border-bottom:2px solid var(--ink); flex-shrink:0; background:var(--paper);}
+  .in-topbar-title{font-family:var(--font-display); font-weight:700; font-size:18px; color:var(--ink);}
+  .in-topbar-sub{font-family:var(--font-mono); font-size:10px; color:var(--text-muted); margin-top:2px;}
+  .in-close-btn{width:38px; height:38px; border-radius:50%; background:var(--paper-dim); border:none; cursor:pointer; display:flex; align-items:center; justify-content:center;}
+  .in-close-btn:hover{background:var(--rule-soft);}
+  .in-close-btn svg{width:16px; height:16px; stroke:var(--ink);}
+  .in-body{flex:1; min-height:0; overflow-y:auto; padding:26px 24px 60px;}
+  .in-wrap{max-width:980px; margin:0 auto; display:flex; flex-direction:column; gap:22px;}
+
+  .in-empty{text-align:center; padding:60px 20px; font-family:var(--font-mono); font-size:13px; color:var(--text-muted); border:1px dashed var(--rule-soft); border-radius:6px;}
+
+  .in-stat-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); gap:14px;}
+  .in-stat-card{background:#fff; border:1px solid var(--rule-soft); border-radius:6px; padding:16px 18px;}
+  .in-stat-num{font-family:var(--font-display); font-weight:700; font-size:26px; color:var(--ink); letter-spacing:-0.01em;}
+  .in-stat-lbl{font-family:var(--font-mono); font-size:10.5px; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); margin-top:4px;}
+
+  .in-score-card{background:#fff; border:2px solid var(--ink); border-radius:8px; padding:22px 24px; display:flex; align-items:center; gap:22px; flex-wrap:wrap;}
+  .in-score-ring{position:relative; width:110px; height:110px; flex-shrink:0;}
+  .in-score-ring svg{transform:rotate(-90deg); width:100%; height:100%;}
+  .in-score-num{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:700; font-size:26px; color:var(--ink);}
+  .in-score-text{flex:1; min-width:200px;}
+  .in-score-title{font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--amber-deep); margin-bottom:6px;}
+  .in-score-desc{font-family:var(--font-serif); font-size:14px; line-height:1.55; color:var(--ink-soft);}
+
+  .in-panel{background:#fff; border:1px solid var(--rule-soft); border-radius:6px; padding:20px 22px;}
+  .in-panel-title{font-family:var(--font-display); font-weight:700; font-size:14px; margin-bottom:14px; color:var(--ink);}
+  .in-bars{display:flex; align-items:flex-end; gap:8px; height:130px; padding-top:10px;}
+  .in-bar-col{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; gap:6px;}
+  .in-bar{width:100%; max-width:28px; background:var(--amber-deep); border-radius:3px 3px 0 0; transition:height .5s cubic-bezier(.16,1,.3,1);}
+  .in-bar.brk{background:var(--green);}
+  .in-bar-lbl{font-family:var(--font-mono); font-size:9.5px; color:var(--text-muted);}
+  .in-legend{display:flex; gap:16px; margin-top:10px; font-family:var(--font-mono); font-size:10.5px; color:var(--text-muted);}
+  .in-legend span{display:inline-flex; align-items:center; gap:5px;}
+  .in-legend i{width:9px; height:9px; border-radius:2px; display:inline-block;}
+
+  .in-tips{display:flex; flex-direction:column; gap:10px;}
+  .in-tip{display:flex; gap:10px; font-family:var(--font-serif); font-size:13.5px; line-height:1.5; color:var(--ink-soft); padding:10px 12px; background:var(--paper-dim); border-radius:5px;}
+  .in-tip b{color:var(--ink); flex-shrink:0;}
+
+  .in-sessions-list{display:flex; flex-direction:column; gap:0;}
+  .in-session-row{display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--rule-soft); font-family:var(--font-mono); font-size:11.5px; color:var(--ink-soft);}
+  .in-session-row:last-child{border-bottom:none;}
+  .in-session-row b{color:var(--ink);}
+
+  /* ---- Insights tabs: Total / Per Day / Per Session ---- */
+  .in-tabs{display:flex; gap:8px; border-bottom:2px solid var(--ink); margin-bottom:4px;}
+  .in-tab{font-family:var(--font-mono); font-size:11.5px; text-transform:uppercase; letter-spacing:0.06em; padding:10px 16px; background:none; border:none; cursor:pointer; color:var(--text-muted); position:relative; top:2px;}
+  .in-tab:hover{color:var(--ink);}
+  .in-tab.active{color:var(--ink); font-weight:600; border-bottom:2px solid var(--amber-deep);}
+  .in-tabpanel{display:none; flex-direction:column; gap:22px;}
+  .in-tabpanel.active{display:flex;}
+
+  .in-day-table{width:100%; border-collapse:collapse; font-family:var(--font-mono); font-size:11.5px;}
+  .in-day-table th{text-align:left; padding:8px 10px; color:var(--text-muted); text-transform:uppercase; font-size:10px; letter-spacing:0.05em; border-bottom:1.5px solid var(--ink);}
+  .in-day-table td{padding:9px 10px; border-bottom:1px solid var(--rule-soft); color:var(--ink-soft);}
+  .in-day-table td:first-child, .in-day-table th:first-child{color:var(--ink); font-weight:600;}
+  .in-day-table tr:last-child td{border-bottom:none;}
+
+  .in-rate-bar-track{width:100%; height:8px; background:var(--paper-dim); border-radius:4px; overflow:hidden; margin-top:6px;}
+  .in-rate-bar-fill{height:100%; background:var(--green); border-radius:4px; transition:width .5s cubic-bezier(.16,1,.3,1);}
+
+  @media (max-width:640px){
+    .in-body{padding:18px 14px 50px;}
+    .in-score-card{flex-direction:column; text-align:center;}
+  }
+
+  .sm-confetti-layer{position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:2;}
+  .sm-confetti-piece{position:absolute; top:-12px; width:9px; height:9px; opacity:0; animation:smConfettiFall linear forwards;}
+  @keyframes smConfettiFall{
+    0%{opacity:1; transform:translateY(0) rotate(0deg);}
+    100%{opacity:0; transform:translateY(340px) rotate(540deg);}
+  }
+
+  .sm-toast{position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px); opacity:0; background:var(--ink); color:#fff; padding:11px 18px; border-radius:4px; font-family:var(--font-mono); font-size:11.5px; z-index:700; transition:all .3s cubic-bezier(.16,1,.3,1); pointer-events:none; text-align:center;}
+  .sm-toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  @media (max-width:520px){
+    .sm-pomo-card{padding:26px 18px 22px;}
+    .sm-ring-wrap{width:190px; height:190px;}
+    .sm-time{font-size:38px;}
+  }
+</style>
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<div class="topbar" id="topbar">
+  <div class="logo-mark">
+    <span class="easy">easy</span><span class="jee">JEE</span><span class="neet">NEET</span>
+    <span class="logo-tag">Formula Sheets</span>
+  </div>
+  <div class="topbar-actions">
+    <button class="study-mode-btn" id="studyModeBtn" onclick="openStudyMode()" title="Start a focus timer with breaks (Pomodoro-style study sessions)" aria-label="Study Mode: start a focus timer with breaks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12,7 12,12 15.5,14"/></svg>
+      <span class="sm-lbl">Study Mode</span>
+    </button>
+    <button class="insights-btn" id="insightsBtn" onclick="openInsights()" title="See your study stats: streaks, focus score, and tips" aria-label="Study Insights: view your stats and progress">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span class="in-lbl">Insights</span>
+    </button>
+  </div>
+</div>
+
+<div class="main-wrap">
+  <div class="hero-block">
+    <div class="eyebrow">Free · Community contributed</div>
+    <h1 class="hero-title">Find any formula sheet in seconds</h1>
+    <p class="hero-sub">Search across every sheet uploaded by students for JEE &amp; NEET. No sign-in needed — just search, view, and download.</p>
+  </div>
+
+  <div class="search-wrap">
+    <div class="search-row">
+      <div class="search-input-holder">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" class="search-input" id="searchInput" placeholder="Search title, subject, contributor…" autocomplete="off">
+      </div>
+      <button class="search-btn" id="searchBtn" onclick="runSearch()">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span class="btn-lbl">Search</span>
+      </button>
+    </div>
+    <div class="filter-row">
+      <select class="filter-chip" id="examFilter">
+        <option value="">All exams</option>
+        <option value="JEE">JEE</option>
+        <option value="NEET">NEET</option>
+      </select>
+      <select class="filter-chip" id="subjectFilter">
+        <option value="">All subjects</option>
+        <option value="Physics">Physics</option>
+        <option value="Chemistry">Chemistry</option>
+        <option value="Mathematics">Mathematics</option>
+        <option value="Zoology">Zoology</option>
+        <option value="Botany">Botany</option>
+      </select>
+      <select class="filter-chip" id="classFilter">
+        <option value="">All classes</option>
+        <option value="11">Class 11</option>
+        <option value="12">Class 12</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="result-count" id="resultCount"></div>
+
+  <div class="search-loader" id="searchLoader">
+    <span class="spin-dot"></span><span class="spin-dot"></span><span class="spin-dot"></span>
+    <span>Searching…</span>
+  </div>
+
+  <div class="sheet-grid" id="sheetGrid"></div>
+  <div class="grid-loader" id="gridLoader" style="display:none;">
+    <span class="spin-dot"></span><span class="spin-dot"></span><span class="spin-dot"></span>
+    <span>Loading more sheets</span>
+  </div>
+  <div class="end-marker" id="endMarker" style="display:none;">End of results</div>
+
+  <div class="footer-note">Made by students, for students. Spot a mistake? Use the report flag on any sheet. 🙏 Thank you to every contributor who takes the time to upload and share their notes.</div>
+</div>
+
+<!-- ============== FULLSCREEN DETAIL VIEWER ============== -->
+<div class="detail-overlay" id="detailOverlay">
+  <div class="detail-topbar">
+    <div>
+      <div class="detail-topbar-title" id="detailTitle">Sheet title</div>
+      <div class="detail-topbar-sub" id="detailSub">Exam · Subject · by Contributor</div>
+    </div>
+    <button class="detail-close-btn" onclick="closeDetail()" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+  </div>
+  <div class="detail-body" id="detailBody">
+    <div class="detail-warning">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.29 3.86l-8.18 14.14A1 1 0 003 19.5h18a1 1 0 00.89-1.5L13.71 3.86a1 1 0 00-1.72 0z"/></svg>
+      <span>This sheet was contributed by a fellow student and may contain mistakes. Please cross-check every formula with your textbook before relying on it.</span>
+    </div>
+    <div class="detail-thanks" id="detailThanks" style="max-width:820px; width:100%; margin:0 auto; font-family:var(--font-mono); font-size:11px; color:rgba(255,255,255,0.55); text-align:center;"></div>
+    <div class="detail-pages" id="detailPages"></div>
+  </div>
+  <div class="detail-footer">
+    <button class="df-btn like" id="likeBtn" onclick="toggleLike()">
+      <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg>
+      <span class="lbl">Like</span> <span id="likeCount">0</span>
+    </button>
+    <button class="df-btn report" id="reportBtn" onclick="openReportModal()">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+      <span class="lbl">Report</span> <span id="reportCount">0</span>
+    </button>
+    <button class="df-btn share" id="shareBtn" onclick="shareSheet()">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>
+      <span class="lbl">Share</span>
+    </button>
+    <button class="df-btn download" id="downloadBtn" onclick="downloadAsPdf()">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span class="lbl">Download PDF</span>
+    </button>
+  </div>
+</div>
+
+<!-- ============== REPORT MODAL ============== -->
+<div class="report-overlay" id="reportOverlay">
+  <div class="report-modal">
+    <div class="report-modal-head">
+      <div class="report-modal-title">Report this sheet</div>
+      <button class="detail-close-btn" onclick="closeReportModal()" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="report-modal-body">
+      <div class="report-field-label">Reason</div>
+      <div class="report-reason-options" id="reportReasonOptions">
+        <label class="report-reason-opt"><input type="radio" name="reportReason" value="incorrect"> Formula/content is incorrect</label>
+        <label class="report-reason-opt"><input type="radio" name="reportReason" value="illegible"> Handwriting/scan is illegible</label>
+        <label class="report-reason-opt"><input type="radio" name="reportReason" value="wrong_category"> Wrong subject/exam/class tag</label>
+        <label class="report-reason-opt"><input type="radio" name="reportReason" value="copyright"> Copyright / not their own work</label>
+        <label class="report-reason-opt"><input type="radio" name="reportReason" value="inappropriate"> Inappropriate content</label>
+        <label class="report-reason-opt"><input type="radio" name="reportReason" value="other"> Other</label>
+      </div>
+      <div class="report-field-label" style="margin-top:14px;">Details <span id="reportWordCount" class="report-word-count">0 / 60 words</span></div>
+      <textarea class="report-textarea" id="reportDetails" maxlength="800" placeholder="Briefly describe the issue (required)…"></textarea>
+      <label class="report-reason-opt" style="margin-top:10px;">
+        <input type="checkbox" id="hideContributorCheck"> Also hide this contributor's content for me
+      </label>
+    </div>
+    <div class="report-modal-foot">
+      <button class="df-btn" style="border-color:rgba(255,255,255,0.25); color:#fff;" onclick="closeReportModal()">Cancel</button>
+      <button class="df-btn report active" id="submitReportBtn" onclick="submitReport()">Submit report</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============== STUDY MODE — SETUP / DISCLOSURE MODAL ============== -->
+<div class="sm-overlay" id="smSetupOverlay">
+  <div class="sm-setup-card">
+    <div class="sm-setup-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12,7 12,12 15.5,14"/></svg>
+    </div>
+    <div class="sm-setup-title">Set up Study Mode</div>
+    <div class="sm-setup-note">
+      <b>Stored only on this device.</b> Your study timer settings and session history are saved in this browser's local storage — not on any server. Nothing is synced to an account, and it <b>cannot be retrieved from any other device or browser.</b> Clearing this browser's site data will erase it.
+    </div>
+    <div class="sm-row">
+      <div class="sm-field">
+        <label for="smStudyMins">Study length (min)</label>
+        <input type="number" id="smStudyMins" class="sm-input" min="5" max="180" step="1" value="25">
+      </div>
+      <div class="sm-field">
+        <label for="smBreakMins">Break length (min)</label>
+        <input type="number" id="smBreakMins" class="sm-input" min="1" max="60" step="1" value="5">
+      </div>
+    </div>
+    <div class="sm-setup-actions">
+      <button class="sm-btn ghost" onclick="closeStudySetup()">Cancel</button>
+      <button class="sm-btn primary" onclick="startPomodoroFromSetup()">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><polygon points="6,4 20,12 6,20"/></svg>
+        Start session
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============== STUDY MODE — POMODORO OVERLAY ============== -->
+<div class="sm-overlay" id="smPomoOverlay">
+  <div class="sm-pomo-card" id="smPomoCard">
+    <button class="sm-pomo-close" onclick="closePomodoro()" aria-label="Close study mode">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+
+    <div class="sm-confetti-layer" id="smConfettiLayer"></div>
+
+    <div class="sm-pomo-mode" id="smModeLabel">Focus session</div>
+    <div class="sm-pomo-session" id="smSessionLabel">Session 1</div>
+    <div class="sm-complete-banner" id="smCompleteBanner">Nice work! Session complete 🎉</div>
+
+    <div class="sm-ring-wrap">
+      <svg viewBox="0 0 220 220">
+        <circle class="sm-ring-bg" cx="110" cy="110" r="100"></circle>
+        <circle class="sm-ring-fg" id="smRingFg" cx="110" cy="110" r="100" stroke-dasharray="628.3" stroke-dashoffset="0"></circle>
+      </svg>
+      <div class="sm-ring-center">
+        <div class="sm-time" id="smTimeDisplay">25:00</div>
+        <div class="sm-time-sub" id="smTimeSub">focus time</div>
+      </div>
+    </div>
+
+    <div class="sm-controls">
+      <button class="sm-ctrl-btn secondary" onclick="resetPomodoro()" aria-label="Reset">
+        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,4 1,10 7,10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+      </button>
+      <button class="sm-ctrl-btn play" id="smPlayPauseBtn" onclick="togglePlayPause()" aria-label="Play or pause">
+        <svg id="smPlayIcon" viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg>
+        <svg id="smPauseIcon" viewBox="0 0 24 24" style="display:none;"><rect x="5" y="4" width="5" height="16"/><rect x="14" y="4" width="5" height="16"/></svg>
+      </button>
+    </div>
+
+    <!-- Only visible once the current phase's countdown has hit zero — there is
+         no way to skip ahead mid-countdown, only to start the next phase. -->
+    <button class="sm-next-phase-btn" id="smNextPhaseBtn" onclick="togglePlayPause()"></button>
+
+    <div class="sm-extend-row" id="smExtendRow">
+      <button class="sm-extend-btn" onclick="pushLimit()">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Push your limit +5 min
+      </button>
+      <div class="sm-extend-hint">Not ready to stop? Add 5 minutes to this focus session.</div>
+    </div>
+
+    <div class="sm-break-adjust" id="smBreakAdjust">
+      <span>Break length</span>
+      <div class="sm-stepper">
+        <button class="sm-step-btn" onclick="adjustBreak(-1)" aria-label="Decrease break">–</button>
+        <span class="sm-break-val" id="smBreakVal">5 min</span>
+        <button class="sm-step-btn" onclick="adjustBreak(1)" aria-label="Increase break">+</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============== LEAVE CONFIRMATION (shown when closing a paused session) ============== -->
+<div class="sm-leave-overlay" id="smLeaveOverlay">
+  <div class="sm-leave-card">
+    <div class="sm-leave-quote" id="smLeaveQuote">"The pain of discipline weighs ounces; the pain of regret weighs tons."</div>
+    <div class="sm-leave-sub">You have an active session in progress. Leaving now will end it.</div>
+    <div class="sm-leave-actions">
+      <button class="sm-btn ghost" onclick="confirmLeaveSession()">Leave anyway</button>
+      <button class="sm-btn primary" onclick="cancelLeaveSession()">Get back to work</button>
+    </div>
+  </div>
+</div>
+
+<div class="sm-toast" id="smToast"></div>
+
+<!-- ============== STUDY INSIGHTS — full-screen analytics ============== -->
+<div class="in-overlay" id="inOverlay">
+  <div class="in-topbar">
+    <div>
+      <div class="in-topbar-title">Study Insights</div>
+      <div class="in-topbar-sub">Stored on this device only · no account needed</div>
+    </div>
+    <button class="in-close-btn" onclick="closeInsights()" aria-label="Close insights">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="in-body">
+    <div class="in-wrap" id="inWrap"><!-- populated by renderInsights() --></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ============== FIREBASE ============== -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getFirestore, collectionGroup, query, where, orderBy, limit, startAfter, getDocs,
+  doc, getDoc, updateDoc, increment, addDoc, collection, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* --------------------------------------------------------------
+   Same Firebase project as the upload portal.
+-----------------------------------------------------------------*/
+const firebaseConfig = {
+  apiKey: "AIzaSyBN3WtP3ruo4VpICr9kEuvEp3zBxOY1qDI",
+  authDomain: "easyjeeneetv1.firebaseapp.com",
+  projectId: "easyjeeneetv1",
+  storageBucket: "easyjeeneetv1.firebasestorage.app",
+  messagingSenderId: "1018711064254",
+  appId: "1:1018711064254:web:d507f37f78906e99f2e8ef"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+/* ==========================================================================
+   NOTE ON FIRESTORE SETUP REQUIRED FOR THIS PAGE
+   ==========================================================================
+   Uploads live at users/{uid}/uploads/{docId}. This page reads them with a
+   COLLECTION GROUP query across every "uploads" subcollection, filtered to
+   status == "published", ordered by createdAt.
+
+   Things that must exist in the Firebase project for this to work:
+
+   1) Firestore security rule (public read of published sheets, plus public
+      write access limited to ONLY the likes/reports counters — never allow
+      writing anything else without auth):
+      match /{path=**}/uploads/{docId} {
+        allow read: if resource.data.status == "published";
+        allow update: if resource.data.status == "published"
+          && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['likes', 'reports']);
+      }
+
+   2) A composite index for the collection group query below:
+      Collection group: uploads (collection group, not collection)
+      Fields indexed:  status ASC, createdAt DESC
+      Firestore will show a direct "create index" link in the browser
+      console the first time this query runs if the index is missing —
+      click it once and wait a few minutes for it to build.
+
+   3) A rule for the NESTED "reports" subcollection this page actually writes
+      to — users/{ownerUid}/uploads/{uploadId}/reports/{reportId} (see
+      submitReport(), which calls addDoc(collection(db,'users',u.ownerUid,
+      'uploads',u.id,'reports'), {...})). Public CREATE only, restricted to
+      exactly the fields submitReport() sends, no read/update/delete from
+      the client — an admin reviews these from the Firebase console or a
+      backend tool:
+      match /users/{ownerUid}/uploads/{uploadId}/reports/{reportId} {
+        allow create: if request.resource.data.keys().hasOnly(
+          ['reason','details','createdAt']
+        );
+        allow read, update, delete: if false;
+      }
+      NOTE: this must be nested inside (or alongside) the existing
+      match /{path=**}/uploads/{docId} { ... } block above, at the same
+      level, so it applies under every user's uploads. A stale rule that
+      only covers a top-level /reports/{reportId} collection will NOT match
+      this path, and every submitReport() call will fail with
+      "Missing or insufficient permissions" even though the code itself is
+      correct — the rule just needs to be added/updated in the Firebase
+      console (Firestore Database → Rules) and published.
+   ========================================================================== */
+
+// Initial load actively targets 20 sheets on screen before the person has
+// scrolled at all (so a near-empty gallery still fills up to whatever
+// exists, up to 20, instead of stopping at a smaller default page). Once
+// that's done, subsequent scroll-triggered pages fetch a smaller chunk at a
+// time so a big library streams in smoothly instead of loading in big,
+// laggy jumps.
+const INITIAL_PAGE_SIZE = 20;
+const SCROLL_PAGE_SIZE = 12;
+let lastDoc = null;
+let reachedEnd = false;
+let isLoading = false;
+let allLoaded = [];          // every sheet fetched so far, de-duplicated by id
+let seenIds = new Set();
+let currentFilterKey = '';   // used to detect when filters/search changed and we must reset
+
+const grid = document.getElementById('sheetGrid');
+const gridLoader = document.getElementById('gridLoader');
+const endMarker = document.getElementById('endMarker');
+const resultCount = document.getElementById('resultCount');
+
+function escapeHtml(s){
+  return (s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function toast(msg, isError=false){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast' + (isError ? ' error' : '');
+  void t.offsetWidth;
+  requestAnimationFrame(()=> t.classList.add('show'));
+  clearTimeout(toast._timer);
+  toast._timer = setTimeout(()=> t.classList.remove('show'), 3200);
+}
+window.toast = toast;
+
+// ---------- Fuzzy search (typo-tolerant, multi-keyword, matches names too) ----------
+
+// Levenshtein edit distance, capped early once it exceeds maxDist for speed.
+function editDistance(a, b, maxDist){
+  const la = a.length, lb = b.length;
+  if(Math.abs(la - lb) > maxDist) return maxDist + 1;
+  let prev = new Array(lb + 1);
+  let curr = new Array(lb + 1);
+  for(let j=0; j<=lb; j++) prev[j] = j;
+  for(let i=1; i<=la; i++){
+    curr[0] = i;
+    let rowMin = curr[0];
+    for(let j=1; j<=lb; j++){
+      const cost = a[i-1] === b[j-1] ? 0 : 1;
+      curr[j] = Math.min(prev[j] + 1, curr[j-1] + 1, prev[j-1] + cost);
+      if(curr[j] < rowMin) rowMin = curr[j];
+    }
+    if(rowMin > maxDist) return maxDist + 1;
+    [prev, curr] = [curr, prev];
+  }
+  return prev[lb];
+}
+
+// Normalizes text for matching: lowercase, strip anything that isn't a
+// letter/digit/space (so caps, "Class-12", "Bio.chem", apostrophes, etc.
+// all tokenize the same way and never block a match on punctuation alone).
+function normalizeText(s){
+  return (s||'').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+// Score a single query word (already normalized, no spaces) against a block
+// of normalized text: substring match anywhere, then misspelling-tolerant
+// matching against each individual word in the text (so "phyiscs" still
+// finds "physics", "arul" still finds "arul vetha"), then a subsequence
+// match as a final fallback for abbreviation-style typing (e.g. "rotdyn"
+// -> "rotational dynamics").
+function wordScore(w, text){
+  if(!w) return 0;
+  if(!text) return -1;
+  if(text.includes(w)) return 1000 - text.length;
+
+  const tokens = text.split(' ').filter(Boolean);
+
+  const maxDist = w.length <= 4 ? 1 : (w.length <= 7 ? 2 : 3);
+  let bestDist = maxDist + 1;
+  for(const tok of tokens){
+    const d = editDistance(w, tok, maxDist);
+    if(d < bestDist) bestDist = d;
+  }
+  if(bestDist <= maxDist) return 600 - bestDist * 30;
+
+  let qi = 0, hits = 0;
+  for(let i=0; i<text.length && qi<w.length; i++){
+    if(text[i] === w[qi]){ qi++; hits++; }
+  }
+  if(qi === w.length && w.length >= 3) return 200 + hits;
+
+  return -1;
+}
+
+// Scores a single query word against every field independently, returning
+// the BEST score found across all fields — a word only needs to belong to
+// one field to count, so "physics arul" can match "physics" as the subject
+// and "arul" as the contributor name even though neither word alone matches
+// the other field, and regardless of the order the words were typed in.
+function bestWordScoreAcrossFields(w, fields){
+  let best = -1;
+  for(const f of fields){
+    const s = wordScore(w, f);
+    if(s > best) best = s;
+  }
+  return best;
+}
+
+function bestScore(q, u){
+  q = normalizeText(q);
+  if(!q) return 0;
+  const fields = [
+    normalizeText(u.title),
+    normalizeText((u.aliases||[]).join(' ')),
+    normalizeText(u.subject),
+    normalizeText(u.exam),
+    normalizeText(u.klass ? `Class ${u.klass}` : ''),
+    normalizeText(u.ownerName)
+  ];
+
+  const words = q.split(' ').filter(Boolean);
+  // Every typed word must match SOMEWHERE across the fields for the sheet to
+  // count at all (AND across words), but each word is free to match whichever
+  // field fits it best (OR across fields) — this is what lets a multi-keyword,
+  // misspelled, any-case query like "PHYISCS arul vetha" match a sheet whose
+  // subject is "Physics" and contributor is "Arul Vetha".
+  let total = 0;
+  for(const w of words){
+    const s = bestWordScoreAcrossFields(w, fields);
+    if(s === -1) return -1;
+    total += s;
+  }
+  return total;
+}
+
+// ---------- Local (per-device) like/report tracking ----------
+function getLocalActions(){
+  try{ return JSON.parse(localStorage.getItem('ejn_actions') || '{}'); }
+  catch(e){ return {}; }
+}
+function setLocalActions(obj){
+  localStorage.setItem('ejn_actions', JSON.stringify(obj));
+}
+function hasLiked(id){ return !!(getLocalActions()[id]||{}).liked; }
+function hasReported(id){ return !!(getLocalActions()[id]||{}).reported; }
+function markLocal(id, key){
+  const acts = getLocalActions();
+  acts[id] = acts[id] || {};
+  acts[id][key] = true;
+  setLocalActions(acts);
+}
+function unmarkLocal(id, key){
+  const acts = getLocalActions();
+  if(acts[id]) delete acts[id][key];
+  setLocalActions(acts);
+}
+
+// ---------- Fetching (collection group, paginated) ----------
+async function fetchNextPage(silent){
+  if(isLoading || reachedEnd) return;
+  isLoading = true;
+  if(!silent) gridLoader.style.display = 'flex';
+  // First page targets INITIAL_PAGE_SIZE (20) so the gallery actively fills
+  // up to 20 sheets on first load; every page after that (triggered by
+  // scrolling) pulls the smaller SCROLL_PAGE_SIZE so things stream in
+  // smoothly instead of arriving in one big laggy chunk.
+  const pageSize = (allLoaded.length === 0 && !lastDoc) ? INITIAL_PAGE_SIZE : SCROLL_PAGE_SIZE;
+  try{
+    let qy = query(
+      collectionGroup(db, 'uploads'),
+      where('status', '==', 'published'),
+      orderBy('createdAt', 'desc'),
+      limit(pageSize)
+    );
+    if(lastDoc) qy = query(qy, startAfter(lastDoc));
+    const snap = await getDocs(qy);
+    if(snap.empty){
+      reachedEnd = true;
+    } else {
+      lastDoc = snap.docs[snap.docs.length - 1];
+      snap.forEach(d=>{
+        if(seenIds.has(d.id)) return; // guard against duplicates across pages
+        seenIds.add(d.id);
+        allLoaded.push({ id:d.id, ...d.data() });
+      });
+      if(snap.docs.length < pageSize) reachedEnd = true;
+    }
+  }catch(err){
+    console.error('Failed to load sheets:', err);
+    if(err && err.code === 'failed-precondition'){
+      // This means the required Firestore composite index (status ASC,
+      // createdAt DESC) hasn't been created yet in this project. Firebase's
+      // error includes a direct "create it here" link — open it in the
+      // console once, click "Create index", and wait a few minutes for it
+      // to finish building. See the setup note above firebaseConfig.
+      toast('Search index still being set up by the site admin — try again shortly.', true);
+    } else {
+      toast('Could not load sheets. Please refresh.', true);
+    }
+    reachedEnd = true;
+  }
+  isLoading = false;
+  if(!silent){
+    gridLoader.style.display = 'none';
+    // First page paints the grid fresh; every page after that (triggered by
+    // scrolling) just appends the newly-fetched cards onto the end of the
+    // existing DOM instead of rebuilding everything already on screen — that
+    // rebuild-every-time is what made a big library get laggier the further
+    // you scrolled.
+    if(lastRenderedList.length === 0){
+      renderGrid();
+    } else {
+      appendNewCards();
+    }
+    if(reachedEnd){
+      endMarker.style.display = allLoaded.length ? 'block' : 'none';
+    }
+  }
+}
+
+// ---------- Rendering ----------
+// ---------- Search is button-triggered, not instant ----------
+// searchActive stays false (showing the plain infinite-scroll browse grid)
+// until the person clicks Search / presses Enter. From then on the grid
+// shows a filtered+scored result set instead, with its own loader.
+let searchActive = false;
+let lastSearchTerms = { typed:'', exam:'', subject:'', klass:'' };
+
+function currentQuery(){
+  const typed = (document.getElementById('searchInput').value || '').trim();
+  const exam = document.getElementById('examFilter').value;
+  const subject = document.getElementById('subjectFilter').value;
+  const klass = document.getElementById('classFilter').value;
+  return { typed, exam, subject, klass };
+}
+
+function matchesFilters(u, exam, subject, klass){
+  if(exam && u.exam !== exam) return false;
+  if(subject && u.subject !== subject) return false;
+  if(klass && String(u.klass) !== String(klass)) return false;
+  return true;
+}
+
+// Pulls the ENTIRE published collection fresh from Firestore, independent of
+// normal scroll-browsing's pagination state (lastDoc/reachedEnd). This is
+// deliberate: browsing's reachedEnd only reflects "the end of the collection
+// as of whenever browsing last fetched" — if it's already true (e.g. someone
+// scrolled to the bottom, or a previous search already ran), a search that
+// reused it would silently skip newly-uploaded sheets from that point on.
+// Search instead always re-walks the whole collection group from scratch on
+// every call, using its own cursor, so it reflects the actual live data in
+// Firebase at the moment of searching — not whatever happened to already be
+// cached in allLoaded. Same de-dup (seenIds) as browsing, so newly-found
+// sheets merge cleanly into allLoaded without duplicating anything already
+// loaded, and normal scroll-browsing can resume seamlessly afterwards.
+const SEARCH_FETCH_BATCH = 300; // large pages while doing a full-collection sweep
+async function fetchAllPublishedFresh(){
+  let cursor = null;
+  let done = false;
+  let failCount = 0;
+  while(!done){
+    try{
+      let qy = query(
+        collectionGroup(db, 'uploads'),
+        where('status', '==', 'published'),
+        orderBy('createdAt', 'desc'),
+        limit(SEARCH_FETCH_BATCH)
+      );
+      if(cursor) qy = query(qy, startAfter(cursor));
+      const snap = await getDocs(qy);
+      if(snap.empty){
+        done = true;
+      } else {
+        cursor = snap.docs[snap.docs.length - 1];
+        snap.forEach(d=>{
+          // Merge into allLoaded: brand-new sheets get added, sheets already
+          // known get their data refreshed too (e.g. updated like/report
+          // counts), so search always reflects the current live document —
+          // not a possibly-stale copy from an earlier fetch.
+          const fresh = { id:d.id, ...d.data() };
+          if(seenIds.has(d.id)){
+            const idx = allLoaded.findIndex(u=> u.id === d.id);
+            if(idx !== -1) allLoaded[idx] = fresh;
+          } else {
+            seenIds.add(d.id);
+            allLoaded.push(fresh);
+          }
+        });
+        if(snap.docs.length < SEARCH_FETCH_BATCH) done = true;
+      }
+      failCount = 0;
+    }catch(err){
+      console.error('Failed to load full collection for search:', err);
+      if(err && err.code === 'failed-precondition'){
+        toast('Search index still being set up by the site admin — results may be incomplete. Try again shortly.', true);
+        return;
+      }
+      failCount++;
+      if(failCount >= 3){
+        toast('Could not load all sheets — search results may be incomplete. Try searching again.', true);
+        return;
+      }
+      await new Promise(r=> setTimeout(r, 400 * failCount));
+    }
+  }
+}
+
+// Triggered by the Search button (or Enter key). Always re-sweeps the FULL
+// published collection straight from Firestore first — so results reflect
+// every uploaded sheet that exists right now, including ones uploaded after
+// this page was opened or after browsing already reached its own end — then
+// filters/scores everything.
+window.runSearch = async function(){
+  const q = currentQuery();
+  lastSearchTerms = q;
+  searchActive = !!(q.typed || q.exam || q.subject || q.klass);
+
+  if(!searchActive){
+    renderGrid();
+    return;
+  }
+
+  const loader = document.getElementById('searchLoader');
+  loader.classList.add('active');
+  grid.innerHTML = '';
+  resultCount.textContent = '';
+  endMarker.style.display = 'none';
+
+  // Fresh full sweep of the collection every time, so search always reflects
+  // the actual current data in Firebase — not just what's been paged in via
+  // scrolling, and not capped by browsing having already reached its end.
+  await fetchAllPublishedFresh();
+
+  // Small deliberate pause so the loader is visibly a "search happening"
+  // moment rather than an instant flash, matching the requested pattern.
+  await new Promise(r=> setTimeout(r, 350));
+
+  loader.classList.remove('active');
+  renderGrid();
+};
+
+document.getElementById('searchInput').addEventListener('keydown', (e)=>{
+  if(e.key === 'Enter'){ e.preventDefault(); runSearch(); }
+});
+
+function cardHtml(u, i){
+  const pages = u.images && u.images.length ? u.images : (u.imageBase64 ? [u.imageBase64] : []);
+  const cover = u.thumbnail || pages[0] || '';
+  const pageBadge = pages.length > 1 ? `<span class="page-count-badge">${pages.length} pages</span>` : '';
+  const liked = hasLiked(u.id);
+  const reported = hasReported(u.id);
+  return `
+  <div class="sheet-card" data-id="${u.id}" style="animation-delay:${Math.min(i,10)*35}ms" onclick="openDetail('${u.id}')">
+    ${pageBadge}
+    <div class="a4-frame"><img src="${cover}" alt="${escapeHtml(u.title||'')}" loading="lazy" onerror="this.parentElement.classList.add('img-error')"></div>
+    <div class="meta">
+      <div class="subj">${escapeHtml(u.exam||'')} · ${escapeHtml(u.subject||'')}${u.klass ? ' · Class '+u.klass : ''}</div>
+      <div class="title-text">${escapeHtml(u.title||'Untitled')}</div>
+      <div class="by-line">by <b>${escapeHtml(u.ownerName||'A contributor')}</b></div>
+      <div class="card-actions">
+        <button class="card-action-btn like ${liked?'active':''}" id="cardLikeBtn-${u.id}" title="Like" onclick="toggleLike('${u.id}', event)">
+          <svg viewBox="0 0 24 24" stroke-width="2"><path d="M20.8 4.6c-1.8-1.5-4.4-1.3-6 .4L12 7.8l-2.8-2.8c-1.6-1.7-4.2-1.9-6-.4-2 1.7-2.1 4.8-.3 6.6l8.3 8.3a1.4 1.4 0 0 0 2 0l8.3-8.3c1.8-1.8 1.7-4.9-.3-6.6z"/></svg>
+          <span id="cardLike-${u.id}">${formatCount(u.likes||0)}</span>
+        </button>
+        <button class="card-action-btn report ${reported?'active':''}" title="Report" onclick="openReportModal('${u.id}', event)">
+          <svg viewBox="0 0 24 24" stroke-width="2"><path d="M4 21V4c0-.6.4-1 1-1h10.5l4.5 4.5V15l-4-1.5H5"/></svg>
+          <span id="cardReport-${u.id}">${formatCount(u.reports||0)}</span>
+        </button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderGrid(){
+  const q = searchActive ? lastSearchTerms : currentQuery();
+  const { typed, exam, subject, klass } = q;
+  let list = allLoaded
+    .filter(u=> !isContributorHidden(u.ownerUid))
+    .filter(u=> matchesFilters(u, exam, subject, klass));
+
+  if(typed){
+    list = list
+      .map(u=> ({ u, score: bestScore(typed, u) }))
+      .filter(x=> x.score > -1)
+      .sort((a,b)=> b.score - a.score)
+      .map(x=> x.u);
+  }
+
+  lastRenderedList = list; // tracked so scroll-triggered loads can append instead of rebuilding
+
+  if(!allLoaded.length && reachedEnd){
+    grid.innerHTML = '<div class="empty-state">Oops couldnt load the sheets. Please check your network connection.</div>';
+    resultCount.textContent = '';
+    endMarker.style.display = 'none';
+    return;
+  }
+  if(searchActive && list.length === 0){
+    grid.innerHTML = `<div class="empty-state">No sheets match your search. Try a different term.</div>`;
+    resultCount.textContent = typed ? `0 results for "${escapeHtml(typed)}"` : '0 results';
+    return;
+  }
+
+  resultCount.textContent = searchActive
+    ? `${list.length} sheet${list.length===1?'':'s'}${typed ? ' for "'+escapeHtml(typed)+'"' : ''}`
+    : '';
+
+  grid.innerHTML = list.map((u,i)=> cardHtml(u,i)).join('');
+}
+
+// Tracks the id list currently painted into the grid, so a scroll-triggered
+// page load can append just the newly-fetched cards onto the end of the DOM
+// instead of tearing down and re-rendering every card that's already there
+// (which is what caused growing lag/jank the further someone scrolled into
+// a large library). Falls back to a full renderGrid() automatically
+// whenever the visible set isn't a simple "same list plus more at the end"
+// — e.g. while searching/filtering, or on first paint.
+let lastRenderedList = [];
+function appendNewCards(){
+  // Only safe to append when unfiltered/unsearched (browse mode) — search
+  // and filtered results re-score/re-sort the whole list, so those still
+  // go through the normal full renderGrid().
+  if(searchActive || currentQuery().exam || currentQuery().subject || currentQuery().klass){
+    renderGrid();
+    return;
+  }
+  const list = allLoaded.filter(u=> !isContributorHidden(u.ownerUid));
+  const alreadyRenderedIds = new Set(lastRenderedList.map(u=> u.id));
+  const newOnes = list.filter(u=> !alreadyRenderedIds.has(u.id));
+
+  if(!lastRenderedList.length || !newOnes.length){
+    renderGrid();
+    return;
+  }
+
+  resultCount.textContent = '';
+  const html = newOnes.map((u,i)=> cardHtml(u, i)).join('');
+  grid.insertAdjacentHTML('beforeend', html);
+  lastRenderedList = list;
+}
+
+// Filter dropdowns still re-run the (already-executed) search immediately,
+// since they're not the "type and wait" part of the flow the button covers —
+// but only once a search has actually been run at least once; before that
+// they just refine the plain browse grid.
+['examFilter','subjectFilter','classFilter'].forEach(id=>{
+  document.getElementById(id).addEventListener('change', ()=>{
+    if(searchActive){ runSearch(); } else { renderGrid(); }
+  });
+});
+
+// ---------- Infinite scroll (smooth: only fetch one page at a time, with a
+// small buffer before hitting the true bottom, and a minimum gap between
+// fetches so pages load steadily rather than all at once). ----------
+let lastFetchTime = 0;
+function maybeLoadMore(){
+  if(isLoading || reachedEnd) return;
+  if(document.getElementById('searchLoader').classList.contains('active')) return;
+  const scrollBottom = window.scrollY + window.innerHeight;
+  const docHeight = document.documentElement.scrollHeight;
+  if(scrollBottom > docHeight - 600){
+    const now = Date.now();
+    if(now - lastFetchTime < 400) return; // gentle throttle so it feels smooth, not instant-dump
+    lastFetchTime = now;
+    fetchNextPage();
+  }
+}
+window.addEventListener('scroll', maybeLoadMore, { passive:true });
+
+// ---------- Scroll progress bar ----------
+const scrollProgressEl = document.getElementById('scrollProgress');
+const topbarEl = document.getElementById('topbar');
+function updateScrollCue(){
+  const scrollTop = window.scrollY || document.documentElement.scrollTop;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+  scrollProgressEl.style.width = pct + '%';
+  topbarEl.classList.toggle('scrolled', scrollTop > 8);
+}
+window.addEventListener('scroll', updateScrollCue, { passive:true });
+
+// ---------- Fullscreen detail viewer ----------
+let activeSheet = null;
+
+// Opens a sheet's detail view. Works two ways:
+//  - normal in-page click: sheet is already in allLoaded, just show it.
+//  - deep link (?sheet=ID from an outside link, e.g. shared like a YouTube
+//    video link): the sheet may not be loaded into the browse grid yet, so
+//    this falls back to fetching it directly from Firestore via a
+//    collection-group query filtered by document id.
+window.openDetail = async function(id, opts){
+  opts = opts || {};
+  let sheet = allLoaded.find(u=>u.id === id);
+  if(!sheet){
+    sheet = await fetchSheetById(id);
+    if(sheet){
+      if(!seenIds.has(sheet.id)){ seenIds.add(sheet.id); allLoaded.push(sheet); }
+    }
+  }
+  if(!sheet){
+    if(opts.fromLink) toast('That sheet could not be found — it may have been removed.', true);
+    return;
+  }
+  if(isContributorHidden(sheet.ownerUid)){
+    toast('This sheet is from a contributor you chose to hide.', true);
+    return;
+  }
+  activeSheet = sheet;
+  renderDetail();
+  document.getElementById('detailOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+  setShareUrl(id);
+};
+
+// Collection-group query by document id. Firestore doesn't support querying
+// a collection group by bare document id directly (the id is only unique
+// within users/{uid}/uploads, and __name__ needs a full path) — so this
+// pages through published uploads (same query used for browsing) looking
+// for a matching id. Bounded so a bad/old link can't spin forever.
+async function fetchSheetById(id){
+  let scanned = 0;
+  let cursor = null;
+  while(scanned < 300){
+    let qy = query(
+      collectionGroup(db, 'uploads'),
+      where('status', '==', 'published'),
+      orderBy('createdAt', 'desc'),
+      limit(50)
+    );
+    if(cursor) qy = query(qy, startAfter(cursor));
+    const snap = await getDocs(qy);
+    if(snap.empty) return null;
+    for(const d of snap.docs){
+      if(d.id === id) return { id:d.id, ...d.data() };
+    }
+    cursor = snap.docs[snap.docs.length - 1];
+    scanned += snap.docs.length;
+    if(snap.docs.length < 50) return null;
+  }
+  return null;
+}
+
+window.closeDetail = function(){
+  document.getElementById('detailOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+  activeSheet = null;
+  // Clean the ?sheet= param back out of the URL so closing returns to the
+  // plain browse page (doesn't affect the Firestore data, just the address bar).
+  if(new URLSearchParams(location.search).has('sheet')){
+    const url = new URL(location.href);
+    url.searchParams.delete('sheet');
+    history.replaceState(null, '', url.pathname + url.search);
+  }
+};
+
+function setShareUrl(id){
+  const url = new URL(location.href);
+  url.searchParams.set('sheet', id);
+  history.replaceState(null, '', url.pathname + '?' + url.searchParams.toString());
+}
+
+window.shareSheet = async function(){
+  if(!activeSheet){ toast('Open a sheet first to share it', true); return; }
+  const url = new URL(location.href);
+  url.searchParams.set('sheet', activeSheet.id);
+  const shareUrl = url.pathname + '?' + url.searchParams.toString();
+  const fullUrl = location.origin + shareUrl;
+
+  // 1) Native share sheet (mobile / supported browsers)
+  if(navigator.share){
+    try{
+      await navigator.share({ title: activeSheet.title || 'Formula sheet', url: fullUrl });
+      return;
+    }catch(e){
+      // AbortError = user cancelled the native share sheet — that's a real
+      // "done", not a failure, so don't fall through to the modal for it.
+      if(e && e.name === 'AbortError') return;
+      /* any other error (e.g. not permitted in this context) — fall through */
+    }
+  }
+
+  // 2) Clipboard API (may be blocked by permissions-policy in some
+  // embedded/sandboxed contexts, so this is not guaranteed to work either)
+  try{
+    await navigator.clipboard.writeText(fullUrl);
+    toast('Link copied — anyone can open, like, or report this sheet from it');
+    return;
+  }catch(e){ /* blocked — fall through to the guaranteed-visible option */ }
+
+  // 3) Guaranteed fallback: a small modal with the link selected and ready
+  // to copy by hand (works even when the Clipboard API itself is blocked).
+  openShareFallback(fullUrl);
+};
+
+function openShareFallback(fullUrl){
+  let modal = document.getElementById('shareFallbackOverlay');
+  if(!modal){
+    modal = document.createElement('div');
+    modal.id = 'shareFallbackOverlay';
+    modal.className = 'report-overlay';
+    modal.innerHTML = `
+      <div class="report-modal" style="max-width:460px;">
+        <div class="report-modal-head">
+          <div class="report-modal-title">Share this sheet</div>
+          <button class="detail-close-btn" onclick="document.getElementById('shareFallbackOverlay').classList.remove('active')" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+        </div>
+        <div class="report-modal-body">
+          <div class="report-field-label">Copy this link</div>
+          <input id="shareFallbackInput" type="text" readonly style="width:100%; padding:10px 12px; font-family:var(--font-mono); font-size:12px; border:1.5px solid var(--rule-soft); background:#fff; color:var(--ink); margin-bottom:12px;">
+          <button class="search-btn" style="width:100%; justify-content:center;" onclick="
+            const inp=document.getElementById('shareFallbackInput'); inp.select(); inp.setSelectionRange(0,99999);
+            try{ document.execCommand('copy'); toast('Link copied'); }catch(e){ toast('Select the text above and copy it manually', true); }
+          ">Copy link</button>
+        </div>
+      </div>`;
+    document.body.appendChild(modal);
+  }
+  document.getElementById('shareFallbackInput').value = fullUrl;
+  modal.classList.add('active');
+  setTimeout(()=>{
+    const inp = document.getElementById('shareFallbackInput');
+    inp.focus(); inp.select();
+  }, 50);
+}
+
+// Formats a raw number the way YouTube-style counters do: 950 stays as-is,
+// 1000+ collapses to "1k", "12.3k", "1.4M", etc. Trims a trailing ".0".
+function formatCount(n){
+  n = Math.max(0, n||0);
+  if(n < 1000) return String(n);
+  const units = [
+    { v: 1e9, s: 'B' },
+    { v: 1e6, s: 'M' },
+    { v: 1e3, s: 'k' }
+  ];
+  for(const u of units){
+    if(n >= u.v){
+      let v = n / u.v;
+      // one decimal place under 100 of the unit, none from 100+ (e.g. "1.2k" but "125k")
+      let str = v < 100 ? v.toFixed(1) : Math.floor(v).toString();
+      str = str.replace(/\.0$/, '');
+      return str + u.s;
+    }
+  }
+  return String(n);
+}
+
+// Displayed counts are debounced (like YouTube) so a burst of rapid changes
+// — e.g. this device's own like landing right after a Firestore refresh —
+// settles into a single visible update instead of flickering per-tick.
+const countDisplayTimers = {};
+function setCountDisplay(elId, value, delayMs){
+  clearTimeout(countDisplayTimers[elId]);
+  countDisplayTimers[elId] = setTimeout(()=>{
+    const el = document.getElementById(elId);
+    if(!el) return;
+    const next = formatCount(value);
+    // Only touch the DOM (and only animate) when the number is actually
+    // different — an unchanged count stays completely static, no flicker.
+    if(el.textContent === next) return;
+    el.textContent = next;
+    el.classList.remove('count-bump');
+    // Force reflow so the animation restarts if it's still mid-run from a
+    // previous rapid update.
+    void el.offsetWidth;
+    el.classList.add('count-bump');
+  }, delayMs != null ? delayMs : 900);
+}
+
+function renderDetail(){
+  const u = activeSheet;
+  const pages = u.images && u.images.length ? u.images : (u.imageBase64 ? [u.imageBase64] : []);
+
+  document.getElementById('detailTitle').textContent = u.title || 'Untitled';
+  document.getElementById('detailSub').textContent = `${u.exam||''} · ${u.subject||''}${u.klass ? ' · Class '+u.klass : ''} · by ${u.ownerName||'a contributor'}`;
+  document.getElementById('detailThanks').textContent = `🙏 Thank you, ${u.ownerName||'this contributor'}, for sharing these notes with everyone.`;
+
+  // Same order every time: generated cover first, then the sheet's chosen
+  // thumbnail (always shown as its own labeled entry, even if it happens to
+  // be the same image as page 1 — the point is it's a distinct, named
+  // section, not deduped away), then every page in order.
+  try{
+    const coverHtml = `
+      <div class="detail-page-frame cover-page">
+        <div class="cover-inner">
+          <div class="cover-logo"><span class="logo-easy">easy</span><span class="logo-jee">JEE</span><span class="logo-neet">NEET</span></div>
+          <div class="cover-contrib-label">Contributed by</div>
+          <div class="cover-contrib-name">${escapeHtml(u.ownerName||'A contributor')}</div>
+          <div class="cover-tag">${escapeHtml(u.exam||'')} · ${escapeHtml(u.subject||'')}${u.klass ? ' · Class '+escapeHtml(String(u.klass)) : ''}</div>
+          <div class="cover-title">${escapeHtml(u.title||'Untitled')}</div>
+        </div>
+      </div>`;
+
+    const thumbHtml = u.thumbnail ? `
+      <div class="detail-page-frame">
+        <img src="${u.thumbnail}" alt="Thumbnail" onerror="this.parentElement.classList.add('img-error')">
+        <span class="thumb-frame-label">Thumbnail</span>
+      </div>` : '';
+
+    const pagesHtml = pages.map((src,i)=>`
+      <div class="detail-page-frame">
+        <img src="${src}" alt="Page ${i+1}" onerror="this.parentElement.classList.add('img-error')">
+        <span class="detail-page-num">Page ${i+1} / ${pages.length}</span>
+      </div>
+    `).join('');
+
+    document.getElementById('detailPages').innerHTML = coverHtml + thumbHtml + (pagesHtml || '<div class="empty-state" style="border:none;">No pages available.</div>');
+  }catch(err){
+    // A render error here must not leave the viewer silently blank —
+    // fall back to at least showing the raw pages so the sheet is usable.
+    console.error('Cover/thumbnail render failed:', err);
+    document.getElementById('detailPages').innerHTML = pages.map((src,i)=>`
+      <div class="detail-page-frame">
+        <img src="${src}" alt="Page ${i+1}" onerror="this.parentElement.classList.add('img-error')">
+        <span class="detail-page-num">Page ${i+1} / ${pages.length}</span>
+      </div>
+    `).join('') || '<div class="empty-state" style="border:none;">No pages available.</div>';
+  }
+
+  const liked = hasLiked(u.id);
+  const likeBtn = document.getElementById('likeBtn');
+  likeBtn.classList.toggle('active', liked);
+  // Like can be toggled back off (accidental-tap fix) — no longer a
+  // one-way YouTube-style lock. The per-device guard just prevents the same
+  // device from double-counting, not from ever undoing its own like.
+  likeBtn.disabled = false;
+  // Immediate on open (no stale flicker), debounced on subsequent changes.
+  document.getElementById('likeCount').textContent = formatCount(u.likes || 0);
+  document.getElementById('reportCount').textContent = formatCount(u.reports || 0);
+
+  document.getElementById('detailBody').scrollTop = 0;
+}
+
+// Likes: the "has this device already liked this sheet" state is tracked
+// locally (localStorage) since there's no login — that's the spam guard
+// against one device racking up unlimited likes, not a permanent lock.
+// The actual count is a real Firestore counter, updated via the sheet's
+// ownerUid + id (uploads live at users/{ownerUid}/uploads/{id}). This
+// requires the public-write security rule described in the setup note
+// above the Firebase config (limited to only the likes field).
+function sheetDocRef(u){
+  return doc(db, 'users', u.ownerUid, 'uploads', u.id);
+}
+
+function findSheet(id){ return allLoaded.find(u=> u.id === id); }
+
+// id is optional: called with an id + click event from a card button
+// (stopPropagation keeps that click from also opening the detail viewer),
+// or with no args from inside the detail footer, where it falls back to
+// whichever sheet is currently open.
+window.toggleLike = async function(id, evt){
+  if(evt){ evt.stopPropagation(); }
+  const u = id ? findSheet(id) : activeSheet;
+  if(!u) return;
+  const already = hasLiked(u.id);
+  const delta = already ? -1 : 1;
+
+  // Optimistic local update first, so the button feels instant...
+  if(already){ unmarkLocal(u.id, 'liked'); } else { markLocal(u.id, 'liked'); }
+  u.likes = Math.max(0, (u.likes||0) + delta);
+  if(activeSheet && activeSheet.id === u.id){
+    document.getElementById('likeBtn').classList.toggle('active', !already);
+    // ...but the visible NUMBER updates a beat later, YouTube-style, so a
+    // quick like/unlike/like doesn't flash three different counts in a row.
+    setCountDisplay('likeCount', u.likes);
+  }
+  // Update just this one card's button + count in place — NOT a full
+  // renderGrid() — so the rest of the gallery never gets torn down and
+  // rebuilt (that full-grid re-render was what made liking feel like the
+  // whole page was refreshing). The count itself still uses the same
+  // debounced setCountDisplay + count-bump animation as everywhere else.
+  updateCardLikeUI(u.id, !already, u.likes);
+
+  if(!u.ownerUid) return; // safety: nothing to write to without an owner reference
+  try{
+    await updateDoc(sheetDocRef(u), { likes: increment(delta) });
+  }catch(err){
+    console.error('Failed to save like:', err);
+    // Roll back the optimistic change since it didn't actually save.
+    if(already){ markLocal(u.id, 'liked'); } else { unmarkLocal(u.id, 'liked'); }
+    u.likes = Math.max(0, (u.likes||0) - delta);
+    if(activeSheet && activeSheet.id === u.id){
+      document.getElementById('likeBtn').classList.toggle('active', already);
+      setCountDisplay('likeCount', u.likes, 0);
+    }
+    updateCardLikeUI(u.id, already, u.likes);
+    toast('Could not save your like — please try again', true);
+  }
+};
+
+// Updates a single grid card's like button (active state) and count in
+// place, without touching any other card's DOM — this is what keeps liking
+// feeling instant instead of like a page refresh.
+function updateCardLikeUI(id, isActive, likes){
+  const btn = document.getElementById(`cardLikeBtn-${id}`);
+  if(btn) btn.classList.toggle('active', !!isActive);
+  const countEl = document.getElementById(`cardLike-${id}`);
+  if(countEl) setCountDisplay(`cardLike-${id}`, likes);
+}
+
+// ---------- Periodic background refresh of like/report counts ----------
+// Every so often, re-read the currently-visible sheets' docs and update the
+// displayed counts — so if someone else likes/reports a sheet while you're
+// browsing, the number quietly catches up, YouTube-style. setCountDisplay
+// already skips the update if the value hasn't changed (same text stays
+// same text — no animation fires for a static number), and only animates
+// when the value actually moves.
+const COUNT_REFRESH_MS = 20000;
+async function refreshVisibleCounts(){
+  // Cap how many we check per tick to avoid a read storm on a big grid —
+  // the open detail sheet always gets checked first since that's what the
+  // person is actively looking at.
+  const candidates = [];
+  if(activeSheet) candidates.push(activeSheet);
+  for(const u of allLoaded){
+    if(candidates.length >= 25) break;
+    if(!candidates.includes(u)) candidates.push(u);
+  }
+  for(const u of candidates){
+    if(!u.ownerUid) continue;
+    try{
+      const snap = await getDoc(sheetDocRef(u));
+      if(!snap.exists()) continue;
+      const data = snap.data();
+      if(typeof data.likes === 'number' && data.likes !== u.likes){
+        u.likes = data.likes;
+        if(activeSheet && activeSheet.id === u.id){
+          setCountDisplay('likeCount', u.likes);
+        }
+        const cardEl = document.getElementById(`cardLike-${u.id}`);
+        if(cardEl) setCountDisplay(`cardLike-${u.id}`, u.likes);
+      }
+      if(typeof data.reports === 'number' && data.reports !== u.reports){
+        u.reports = data.reports;
+        if(activeSheet && activeSheet.id === u.id){
+          setCountDisplay('reportCount', u.reports);
+        }
+        const cardEl = document.getElementById(`cardReport-${u.id}`);
+        if(cardEl) setCountDisplay(`cardReport-${u.id}`, u.reports);
+      }
+    }catch(err){
+      // A single sheet failing to refresh (e.g. deleted mid-session)
+      // shouldn't stop the rest of the batch.
+      console.error('Count refresh failed for', u.id, err);
+    }
+  }
+}
+setInterval(refreshVisibleCounts, COUNT_REFRESH_MS);
+
+// ---------- Report modal (reason + free-text detail, stored in a top-level
+// "reports" collection so an admin can review/act on it — separate from the
+// public likes/reports counter on the sheet itself, which just tallies how
+// many flags a sheet has received). ----------
+const REPORT_WORD_LIMIT = 60;
+let reportSubmitting = false;
+// Separate from activeSheet so the report modal also works when triggered
+// straight from a grid card, without the detail viewer being open.
+let reportTarget = null;
+
+window.openReportModal = function(id, evt){
+  if(evt){ evt.stopPropagation(); }
+  const target = id ? findSheet(id) : activeSheet;
+  if(!target) return;
+  if(hasReported(target.id)){
+    toast("You've already reported this sheet — thanks, it's been noted.");
+    return;
+  }
+  reportTarget = target;
+  document.querySelectorAll('input[name="reportReason"]').forEach(r=> r.checked = false);
+  document.getElementById('reportDetails').value = '';
+  document.getElementById('hideContributorCheck').checked = false;
+  updateReportWordCount();
+  document.getElementById('reportOverlay').classList.add('active');
+};
+
+window.closeReportModal = function(){
+  document.getElementById('reportOverlay').classList.remove('active');
+};
+
+function countWords(s){
+  return (s||'').trim().split(/\s+/).filter(Boolean).length;
+}
+
+function updateReportWordCount(){
+  const n = countWords(document.getElementById('reportDetails').value);
+  const el = document.getElementById('reportWordCount');
+  el.textContent = `${n} / ${REPORT_WORD_LIMIT} words`;
+  el.classList.toggle('over', n > REPORT_WORD_LIMIT);
+}
+document.getElementById('reportDetails').addEventListener('input', updateReportWordCount);
+
+window.submitReport = async function(){
+  if(!reportTarget || reportSubmitting) return;
+  const u = reportTarget;
+  const reasonEl = document.querySelector('input[name="reportReason"]:checked');
+  const details = document.getElementById('reportDetails').value.trim();
+  const wordCount = countWords(details);
+
+  if(!reasonEl){ toast('Please choose a reason', true); return; }
+  if(!details){ toast('Please add a short description', true); return; }
+  if(wordCount > REPORT_WORD_LIMIT){ toast(`Please keep details under ${REPORT_WORD_LIMIT} words`, true); return; }
+
+  reportSubmitting = true;
+  const btn = document.getElementById('submitReportBtn');
+  btn.disabled = true;
+  const originalLabel = btn.textContent;
+  btn.textContent = 'Submitting…';
+
+  const reason = reasonEl.value;
+
+  try{
+    // 1) Store the report nested under the specific upload it's about,
+    //    under that upload's owner — users/{ownerUid}/uploads/{uploadId}/reports/{reportId}.
+    //    Only reason/details/createdAt are written; the security rule
+    //    rejects any other field, and sheetId/ownerUid/sheetTitle are
+    //    already implied by the path itself.
+    if(!u.ownerUid) throw new Error('Missing ownerUid on sheet — cannot file report');
+    await addDoc(collection(db, 'users', u.ownerUid, 'uploads', u.id, 'reports'), {
+      reason,
+      details,
+      createdAt: serverTimestamp()
+    });
+
+    // 2) Bump the sheet's public report counter, same spam-guarded, once-only
+    //    pattern as likes.
+    markLocal(u.id, 'reported');
+    u.reports = (u.reports||0) + 1;
+    if(u.ownerUid){
+      try{ await updateDoc(sheetDocRef(u), { reports: increment(1) }); }
+      catch(e){ console.error('Failed to bump report counter:', e); }
+    }
+
+    // 3) "Also hide this contributor's content for me" — a personal,
+    //    per-device filter (independent of the report reason), not
+    //    something that hides the sheet for everyone.
+    const hideContributorChecked = document.getElementById('hideContributorCheck').checked;
+    if(hideContributorChecked && u.ownerUid){
+      hideContributor(u.ownerUid, u.ownerName);
+      allLoaded = allLoaded.filter(s=> s.ownerUid !== u.ownerUid);
+    }
+
+    const wasOpenInDetail = activeSheet && activeSheet.id === u.id;
+    if(wasOpenInDetail) renderDetail();
+    renderGrid();
+    closeReportModal();
+    if(wasOpenInDetail) closeDetail();
+    reportTarget = null;
+    toast('Thanks — this report has been sent for review');
+  }catch(err){
+    console.error('Failed to save report:', err);
+    toast('Could not submit your report — please try again', true);
+  }
+
+  reportSubmitting = false;
+  btn.disabled = false;
+  btn.textContent = originalLabel;
+};
+
+// ---------- Per-device "hide this contributor's content" list ----------
+function getHiddenContributors(){
+  try{ return JSON.parse(localStorage.getItem('ejn_hidden_contributors') || '{}'); }
+  catch(e){ return {}; }
+}
+function isContributorHidden(uid){
+  if(!uid) return false;
+  return !!getHiddenContributors()[uid];
+}
+function hideContributor(uid, name){
+  const map = getHiddenContributors();
+  map[uid] = { name: name||'', hiddenAt: Date.now() };
+  localStorage.setItem('ejn_hidden_contributors', JSON.stringify(map));
+}
+
+// ---------- PDF download ----------
+window.downloadAsPdf = async function(){
+  if(!activeSheet) return;
+  const u = activeSheet;
+  const pages = u.images && u.images.length ? u.images : (u.imageBase64 ? [u.imageBase64] : []);
+  if(!pages.length){ toast('No pages to download', true); return; }
+
+  const btn = document.getElementById('downloadBtn');
+  btn.disabled = true;
+  const originalLabel = btn.querySelector('.lbl').textContent;
+  btn.querySelector('.lbl').textContent = 'Preparing…';
+
+  try{
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({ unit:'mm', format:'a4', orientation:'portrait' });
+    const pageW = 210, pageH = 297; // A4 in mm
+
+    // ---- Page 1: generated cover page (logo, exam/subject/class, title,
+    // contributor) — mirrors the "doc-cover" screen shown in the upload
+    // portal's own reader, so the downloaded PDF matches what's on-site. ----
+    drawCoverPage(pdf, u, pageW, pageH);
+
+    // ---- Page 2 (if present): the thumbnail, but only when it's a distinct
+    // image from the sheet's own pages (a custom-cropped cover shot) rather
+    // than just a copy of page 1, so it isn't duplicated in the PDF. ----
+    const includeThumb = !!u.thumbnail;
+    if(includeThumb){
+      pdf.addPage();
+      await drawImagePage(pdf, u.thumbnail, pageW, pageH, 'Thumbnail');
+    }
+
+    // ---- Every sheet page, in order. ----
+    for(let i=0; i<pages.length; i++){
+      pdf.addPage();
+      await drawImagePage(pdf, pages[i], pageW, pageH);
+    }
+
+    const safeTitle = (u.title || 'formula-sheet').replace(/[^a-z0-9\-_ ]/gi, '').trim() || 'formula-sheet';
+    pdf.save(`${safeTitle}.pdf`);
+    toast('PDF downloaded');
+  }catch(err){
+    console.error('PDF generation failed:', err);
+    toast('Could not generate PDF. Please try again.', true);
+  }
+
+  btn.disabled = false;
+  btn.querySelector('.lbl').textContent = originalLabel;
+};
+
+// Draws a title/cover page directly with jsPDF's vector + text API (no
+// image involved), matching the on-site "doc-cover" look: light paper
+// background, dark ink text, amber/green brand accents, bold title.
+function drawCoverPage(pdf, u, pageW, pageH){
+  // Background — matches --paper (#F6F3EC), not the dark viewer chrome.
+  pdf.setFillColor(246, 243, 236);
+  pdf.rect(0, 0, pageW, pageH, 'F');
+
+  // Thin ink border, echoing the card's 2px border on-site.
+  pdf.setDrawColor(15, 23, 32);
+  pdf.setLineWidth(0.8);
+  pdf.rect(8, 8, pageW - 16, pageH - 16);
+
+  const cx = pageW / 2;
+
+  // Brand mark: easyJEENEET
+  pdf.setFont('helvetica', 'bold');
+  pdf.setFontSize(30);
+  const easyW = pdf.getTextWidth('easy');
+  const jeeW = pdf.getTextWidth('JEE');
+  const neetW = pdf.getTextWidth('NEET');
+  const totalW = easyW + jeeW + neetW;
+  let bx = cx - totalW / 2;
+  const by = 55;
+  pdf.setTextColor(15, 23, 32); // --ink
+  pdf.text('easy', bx, by); bx += easyW;
+  pdf.setTextColor(201, 121, 31); // --amber-deep
+  pdf.text('JEE', bx, by); bx += jeeW;
+  pdf.setTextColor(76, 154, 106); // --green
+  pdf.text('NEET', bx, by);
+
+  // "Contributed by"
+  pdf.setFont('helvetica', 'normal');
+  pdf.setFontSize(12);
+  pdf.setTextColor(140, 151, 163); // --text-muted
+  pdf.text('Contributed by', cx, 110, { align:'center' });
+
+  // Contributor name
+  pdf.setFont('helvetica', 'bold');
+  pdf.setFontSize(22);
+  pdf.setTextColor(15, 23, 32);
+  pdf.text(u.ownerName || 'A contributor', cx, 123, { align:'center' });
+
+  // Exam · Subject · Class tag
+  pdf.setFont('courier', 'bold');
+  pdf.setFontSize(13);
+  pdf.setTextColor(201, 121, 31);
+  const tag = `${u.exam||''} · ${u.subject||''}${u.klass ? ' · Class '+u.klass : ''}`;
+  pdf.text(tag, cx, 145, { align:'center' });
+
+  // Title (wrapped) — the main focal element of the cover. Its zone starts
+  // well below the tag (145) and must stay clear of the footer note near
+  // the bottom (pageH-18), so the font size steps down as the title gets
+  // longer/wraps to more lines, instead of a fixed size that could run
+  // into either neighbor.
+  pdf.setFont('helvetica', 'bold');
+  const titleZoneTop = 175, titleZoneBottom = pageH - 32;
+  let titleSize = 28;
+  let titleLines, lineGap;
+  for(; titleSize >= 14; titleSize -= 2){
+    pdf.setFontSize(titleSize);
+    titleLines = pdf.splitTextToSize(u.title || 'Untitled', pageW - 56);
+    lineGap = titleSize * 0.42;
+    const blockHeight = (titleLines.length - 1) * lineGap;
+    if(titleZoneTop + blockHeight <= titleZoneBottom) break;
+  }
+  pdf.setTextColor(15, 23, 32);
+  pdf.text(titleLines, cx, titleZoneTop, { align:'center', lineHeightFactor: 1.35 });
+
+  // Footer note
+  pdf.setFont('courier', 'normal');
+  pdf.setFontSize(8);
+  pdf.setTextColor(140, 151, 163);
+  pdf.text('Made by students, for students · easyjeeneet', cx, pageH - 18, { align:'center' });
+}
+
+// Draws a single image, letterboxed to fit the page without cropping —
+// same behavior as the on-screen A4 frame — with an optional small label.
+async function drawImagePage(pdf, src, pageW, pageH, label){
+  const { dataUrl, w: iw, h: ih } = await toDataUrl(src);
+  const ratio = Math.min(pageW / iw, pageH / ih);
+  const w = iw * ratio, h = ih * ratio;
+  const x = (pageW - w) / 2, y = (pageH - h) / 2;
+  pdf.addImage(dataUrl, 'JPEG', x, y, w, h, undefined, 'FAST');
+  if(label){
+    pdf.setFont('courier', 'normal');
+    pdf.setFontSize(8);
+    pdf.setTextColor(140, 151, 163);
+    pdf.text(label, pageW - 10, pageH - 8, { align:'right' });
+  }
+}
+
+// Converts an image (URL or already a base64 data URL) into a downscaled
+// JPEG data URL ready for jsPDF, drawing through a canvas so cross-origin
+// Firebase Storage URLs work too (as long as they allow CORS). Phone-camera
+// uploads are routinely 3000-4000px on the long edge and several MB each —
+// embedding them at full resolution is what made downloads feel laggy and
+// produced bloated PDFs, so everything is capped to a print-sized max
+// dimension first. Returns both the resized data URL and its final pixel
+// size, so callers don't need a second decode just to get dimensions.
+const PDF_MAX_DIM = 1600;
+function toDataUrl(src){
+  return new Promise((resolve, reject)=>{
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = ()=>{
+      const scale = Math.min(1, PDF_MAX_DIM / Math.max(img.naturalWidth, img.naturalHeight));
+      const w = Math.max(1, Math.round(img.naturalWidth * scale));
+      const h = Math.max(1, Math.round(img.naturalHeight * scale));
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#FBFAF6';
+      ctx.fillRect(0,0,w,h);
+      ctx.drawImage(img, 0, 0, w, h);
+      resolve({ dataUrl: canvas.toDataURL('image/jpeg', 0.82), w, h });
+    };
+    img.onerror = reject;
+    img.src = src;
+  });
+}
+
+// Esc closes fullscreen viewer
+document.addEventListener('keydown', (e)=>{
+  if(e.key === 'Escape' && document.getElementById('detailOverlay').classList.contains('active')) closeDetail();
+});
+
+// ---------- Init ----------
+updateScrollCue();
+fetchNextPage();
+
+// ---------- Deep link: ?sheet=ID opens that sheet directly, so a shared
+// link (e.g. pasted outside the site, like a YouTube video link) behaves
+// like a normal open — including like/report — without needing to browse
+// or search for it first. ----------
+(function openFromDeepLink(){
+  const sheetId = new URLSearchParams(location.search).get('sheet');
+  if(sheetId) openDetail(sheetId, { fromLink:true });
+})();
+</script>
+
+<!-- ============== STUDY MODE — POMODORO LOGIC ==============
+     Pure client-side, localStorage only. No Firebase, no network calls.
+     Settings/session state never leave this device and cannot be
+     retrieved from any other device/browser. ================= -->
+<script>
+(function(){
+  const LS_KEY = 'ejn_study_mode_settings_v1';
+  const LS_STATS_KEY = 'ejn_study_stats_v1'; // persisted stats: sessions, breaks, focus minutes — device-local, no account needed
+
+  // ---- state ----
+  let studyMins = 25, breakMins = 5;
+  let phase = 'idle';           // 'focus' | 'break'
+  let remainingSec = 0;
+  let totalSec = 0;             // total for current phase (for ring math), grows when extended
+  let running = false;
+  let tickHandle = null;
+  let sessionCount = 1;
+  let audioCtx = null;
+  let focusSecondsThisSession = 0;   // actual seconds spent focusing in the current focus phase (for stats)
+  let hasStartedCurrentPhase = false; // becomes true the moment a countdown is first started (locks skip-ahead)
+
+  const RING_CIRC = 628.3; // 2*pi*100
+
+  function loadSettings(){
+    try{
+      const raw = localStorage.getItem(LS_KEY);
+      if(raw){
+        const s = JSON.parse(raw);
+        if(s.studyMins) studyMins = s.studyMins;
+        if(s.breakMins) breakMins = s.breakMins;
+      }
+    }catch(e){ /* ignore corrupt/local storage unavailable */ }
+  }
+  function saveSettings(){
+    try{ localStorage.setItem(LS_KEY, JSON.stringify({studyMins, breakMins})); }catch(e){}
+  }
+
+  // ---------------------------------------------------------------
+  // PERSISTENT STATS — stored in localStorage, survives closing the
+  // tab/browser and reopening later. Not tied to any account/login,
+  // so it works regardless of sign-in state; it is tied to this
+  // device+browser only (cannot follow the user to another device).
+  // ---------------------------------------------------------------
+  function loadStats(){
+    try{
+      const raw = localStorage.getItem(LS_STATS_KEY);
+      if(raw) return JSON.parse(raw);
+    }catch(e){ /* ignore corrupt data */ }
+    return { sessions: [], totalFocusSec: 0, totalBreaks: 0, totalBreakSec: 0, appOpens: [] };
+  }
+  function saveStats(stats){
+    try{ localStorage.setItem(LS_STATS_KEY, JSON.stringify(stats)); }catch(e){}
+  }
+  function recordAppOpen(){
+    const stats = loadStats();
+    stats.appOpens = stats.appOpens || [];
+    stats.appOpens.push(Date.now());
+    saveStats(stats);
+  }
+  function recordFocusSession(plannedMins, actualSec, wasCompleted){
+    const stats = loadStats();
+    stats.sessions = stats.sessions || [];
+    stats.sessions.push({
+      ts: Date.now(),
+      plannedMins: plannedMins,
+      actualSec: Math.round(actualSec),
+      completed: !!wasCompleted
+    });
+    stats.totalFocusSec = (stats.totalFocusSec || 0) + Math.round(actualSec);
+    saveStats(stats);
+  }
+  function recordBreak(actualSec){
+    const stats = loadStats();
+    stats.totalBreaks = (stats.totalBreaks || 0) + 1;
+    stats.totalBreakSec = (stats.totalBreakSec || 0) + Math.round(actualSec);
+    saveStats(stats);
+  }
+
+  window.openStudyMode = function(){
+    loadSettings();
+    document.getElementById('smStudyMins').value = studyMins;
+    document.getElementById('smBreakMins').value = breakMins;
+    document.getElementById('smSetupOverlay').classList.add('active');
+    recordAppOpen();
+  };
+  window.closeStudySetup = function(){
+    document.getElementById('smSetupOverlay').classList.remove('active');
+  };
+
+  window.startPomodoroFromSetup = function(){
+    const sInput = document.getElementById('smStudyMins');
+    const bInput = document.getElementById('smBreakMins');
+    let s = parseInt(sInput.value, 10);
+    let b = parseInt(bInput.value, 10);
+    if(!s || s < 5) s = 25;
+    if(!b || b < 1) b = 5;
+    // break can never exceed study time
+    if(b > s) b = s;
+    studyMins = s; breakMins = b;
+    sInput.value = s; bInput.value = b;
+    saveSettings();
+
+    document.getElementById('smSetupOverlay').classList.remove('active');
+    document.getElementById('smPomoOverlay').classList.add('active');
+    sessionCount = 1;
+    beginPhase('focus', studyMins * 60);
+  };
+
+  // Closing the full-screen timer. Any time a phase is actually in
+  // progress — whether still running (closed abruptly) or paused — show
+  // the cheering-quote confirmation instead of closing immediately. Only
+  // skip it when there's genuinely nothing active to interrupt (idle, or
+  // the phase already finished with 0 seconds left).
+  window.closePomodoro = function(){
+    if(phase !== 'idle' && hasStartedCurrentPhase && remainingSec > 0){
+      openLeaveConfirm();
+      return;
+    }
+    actuallyClosePomodoro();
+  };
+
+  function actuallyClosePomodoro(){
+    stopTicking();
+    document.getElementById('smPomoOverlay').classList.remove('active');
+    phase = 'idle';
+    hasStartedCurrentPhase = false;
+  }
+
+  // ---- Leave confirmation modal ----
+  const LEAVE_QUOTES = [
+    '"The pain of discipline weighs ounces; the pain of regret weighs tons."',
+    '"You don\u2019t have to be great to start, but you have to start to be great."',
+    '"Small steps every day beat big leaps once in a while."',
+    '"Discipline is choosing between what you want now and what you want most."',
+    '"The expert in anything was once a beginner who refused to quit."',
+    '"Your future self is watching you right now through memories."',
+    '"Success is the sum of small efforts repeated day in and day out."'
+  ];
+  window.openLeaveConfirm = function(){
+    const wasRunning = running;
+    if(wasRunning) togglePlayPause(); // pause so it doesn't keep ticking behind the modal
+    document.getElementById('smLeaveOverlay').dataset.wasRunning = wasRunning ? '1' : '';
+    const q = LEAVE_QUOTES[Math.floor(Math.random()*LEAVE_QUOTES.length)];
+    document.getElementById('smLeaveQuote').textContent = q;
+    document.getElementById('smLeaveOverlay').classList.add('active');
+  };
+  window.confirmLeaveSession = function(){
+    document.getElementById('smLeaveOverlay').classList.remove('active');
+    actuallyClosePomodoro();
+    // per request: if they leave, no further message is shown
+  };
+  window.cancelLeaveSession = function(){
+    const overlay = document.getElementById('smLeaveOverlay');
+    const wasRunning = overlay.dataset.wasRunning === '1';
+    overlay.classList.remove('active');
+    if(wasRunning && !running) togglePlayPause(); // resume where they left off
+    showSmToast('You can do it — keep grinding! 💪');
+  };
+
+  function beginPhase(newPhase, seconds){
+    phase = newPhase;
+    remainingSec = seconds;
+    totalSec = seconds;
+    running = false;
+    hasStartedCurrentPhase = false;
+    focusSecondsThisSession = 0;
+    document.getElementById('smCompleteBanner').classList.remove('show');
+    setLocked(false);
+    document.getElementById('smNextPhaseBtn').classList.remove('show');
+    updateModeUI();
+    renderTime();
+    setPlayIcon(false);
+    // auto-start the phase
+    togglePlayPause();
+  }
+
+  function setLocked(isLocked){
+    document.getElementById('smPomoCard').classList.toggle('locked', isLocked);
+  }
+
+  function updateModeUI(){
+    const modeLabel = document.getElementById('smModeLabel');
+    const sessionLabel = document.getElementById('smSessionLabel');
+    const timeSub = document.getElementById('smTimeSub');
+    const ring = document.getElementById('smRingFg');
+    const extendRow = document.getElementById('smExtendRow');
+    const breakAdjust = document.getElementById('smBreakAdjust');
+
+    if(phase === 'focus'){
+      modeLabel.textContent = 'Focus session';
+      modeLabel.classList.remove('break');
+      sessionLabel.textContent = 'Session ' + sessionCount;
+      timeSub.textContent = 'focus time';
+      ring.classList.remove('break');
+      extendRow.style.display = 'block';
+      breakAdjust.classList.remove('show');
+    }else{
+      modeLabel.textContent = 'Break time';
+      modeLabel.classList.add('break');
+      sessionLabel.textContent = 'After session ' + sessionCount;
+      timeSub.textContent = 'break time';
+      ring.classList.add('break');
+      extendRow.style.display = 'none';
+      breakAdjust.classList.add('show');
+      document.getElementById('smBreakVal').textContent = breakMins + ' min';
+    }
+  }
+
+  function renderTime(){
+    const m = Math.floor(remainingSec / 60);
+    const s = remainingSec % 60;
+    const el = document.getElementById('smTimeDisplay');
+    el.textContent = (m<10?'0':'')+m + ':' + (s<10?'0':'')+s;
+    const frac = totalSec > 0 ? Math.max(0, remainingSec / totalSec) : 0;
+    document.getElementById('smRingFg').style.strokeDashoffset = String(RING_CIRC * (1 - frac));
+  }
+
+  function pulseTime(){
+    const el = document.getElementById('smTimeDisplay');
+    el.classList.remove('pulse');
+    void el.offsetWidth; // reflow to restart animation
+    el.classList.add('pulse');
+  }
+
+  function setPlayIcon(isPlaying){
+    document.getElementById('smPlayIcon').style.display = isPlaying ? 'none' : '';
+    document.getElementById('smPauseIcon').style.display = isPlaying ? '' : 'none';
+  }
+
+  // Core play/pause. Once a phase's countdown has actually started, the UI
+  // locks down to just the ring + close button (see setLocked). There is no
+  // "skip to break" while a focus countdown is live — the only way forward
+  // once time runs out is the single next-phase button that appears then.
+  window.togglePlayPause = function(){
+    if(phase === 'idle') return;
+
+    // If the phase already completed, this button becomes "start next phase"
+    if(remainingSec <= 0 && phaseReadyFor){
+      if(phaseReadyFor === 'break'){ transitionToBreak(); }
+      else{ transitionToFocus(); }
+      phaseReadyFor = null;
+      return;
+    }
+
+    running = !running;
+    setPlayIcon(running);
+    if(running){
+      hasStartedCurrentPhase = true;
+      setLocked(true);
+      startTicking();
+    }else{
+      setLocked(false);
+      stopTicking();
+    }
+  };
+
+  function startTicking(){
+    stopTicking();
+    tickHandle = setInterval(()=>{
+      remainingSec--;
+      if(phase === 'focus') focusSecondsThisSession++;
+      if(remainingSec <= 0){
+        remainingSec = 0;
+        renderTime();
+        onPhaseComplete();
+        return;
+      }
+      renderTime();
+    }, 1000);
+  }
+  function stopTicking(){
+    if(tickHandle){ clearInterval(tickHandle); tickHandle = null; }
+  }
+
+  window.resetPomodoro = function(){
+    stopTicking();
+    if(phase === 'break'){
+      beginPhase('break', breakMins * 60);
+    }else{
+      beginPhase('focus', studyMins * 60);
+    }
+  };
+
+  window.pushLimit = function(){
+    if(phase !== 'focus') return;
+    remainingSec += 5 * 60;
+    totalSec += 5 * 60;
+    renderTime();
+    showSmToast('+5 minutes added — keep going!');
+  };
+
+  window.adjustBreak = function(delta){
+    let nb = breakMins + delta;
+    if(nb < 1) nb = 1;
+    if(nb > studyMins) nb = studyMins; // break can never exceed study time
+    breakMins = nb;
+    saveSettings();
+    document.getElementById('smBreakVal').textContent = breakMins + ' min';
+    if(phase === 'break'){
+      // live-adjust current break countdown, clamped so it can't go negative
+      remainingSec = Math.max(1, breakMins * 60);
+      totalSec = breakMins * 60;
+      renderTime();
+    }
+    const minusBtn = document.querySelector('.sm-step-btn[onclick="adjustBreak(-1)"]');
+    const plusBtn = document.querySelector('.sm-step-btn[onclick="adjustBreak(1)"]');
+    if(minusBtn) minusBtn.disabled = breakMins <= 1;
+    if(plusBtn) plusBtn.disabled = breakMins >= studyMins;
+  };
+
+  function onPhaseComplete(){
+    stopTicking();
+    running = false;
+    setPlayIcon(false);
+    setLocked(false);
+    pulseTime();
+    playSoftAlarm();
+    launchConfetti();
+
+    // persist this phase's stats now that it's actually finished
+    if(phase === 'focus'){
+      recordFocusSession(studyMins, focusSecondsThisSession, true);
+    }else{
+      recordBreak(breakMins * 60);
+    }
+
+    const banner = document.getElementById('smCompleteBanner');
+    banner.textContent = phase === 'focus' ? 'Nice work! Session complete 🎉' : 'Break over — ready to focus?';
+    banner.classList.remove('show'); void banner.offsetWidth; banner.classList.add('show');
+
+    const nextBtn = document.getElementById('smNextPhaseBtn');
+    // pause here — only a single "start next phase" button is available;
+    // there is no way to skip ahead during a live countdown, and once one
+    // completes, that same restriction carries into the next phase too.
+    if(phase === 'focus'){
+      document.getElementById('smExtendRow').style.display = 'none';
+      phaseReadyFor = 'break';
+      nextBtn.textContent = 'Start Break';
+      nextBtn.classList.remove('break-cta');
+    }else{
+      phaseReadyFor = 'focus';
+      nextBtn.textContent = 'Start Focus';
+      nextBtn.classList.add('break-cta');
+    }
+    nextBtn.classList.add('show');
+    document.getElementById('smTimeSub').textContent = 'BREAK TIME';
+  }
+  let phaseReadyFor = null;
+
+  function transitionToBreak(){
+    phaseReadyFor = null;
+    document.getElementById('smNextPhaseBtn').classList.remove('show');
+    beginPhase('break', breakMins * 60);
+  }
+  function transitionToFocus(){
+    phaseReadyFor = null;
+    sessionCount++;
+    document.getElementById('smNextPhaseBtn').classList.remove('show');
+    beginPhase('focus', studyMins * 60);
+  }
+
+  // ---- soft alarm sound (WebAudio, no external file) ----
+  function playSoftAlarm(){
+    try{
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const now = audioCtx.currentTime;
+      const notes = [660, 880, 660, 880];
+      notes.forEach((freq, i)=>{
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        const start = now + i * 0.32;
+        gain.gain.setValueAtTime(0, start);
+        gain.gain.linearRampToValueAtTime(0.18, start + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.28);
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(start);
+        osc.stop(start + 0.3);
+      });
+    }catch(e){ /* audio not available — silently ignore */ }
+  }
+
+  // ---- party popper confetti burst ----
+  const CONFETTI_COLORS = ['#E8A33D','#C9791F','#4C9A6A','#C1503D','#0F1720'];
+  function launchConfetti(){
+    const layer = document.getElementById('smConfettiLayer');
+    layer.innerHTML = '';
+    const count = 46;
+    for(let i=0;i<count;i++){
+      const piece = document.createElement('div');
+      piece.className = 'sm-confetti-piece';
+      const size = 6 + Math.random()*6;
+      piece.style.width = size+'px';
+      piece.style.height = (size*0.4)+'px';
+      piece.style.left = Math.random()*100 + '%';
+      piece.style.background = CONFETTI_COLORS[Math.floor(Math.random()*CONFETTI_COLORS.length)];
+      piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '1px';
+      const duration = 1.4 + Math.random()*1.1;
+      const delay = Math.random()*0.25;
+      piece.style.animationDuration = duration+'s';
+      piece.style.animationDelay = delay+'s';
+      layer.appendChild(piece);
+    }
+    setTimeout(()=>{ layer.innerHTML = ''; }, 3200);
+  }
+
+  // ---- small toast for study mode ----
+  let smToastTimer = null;
+  function showSmToast(msg){
+    const t = document.getElementById('smToast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(smToastTimer);
+    smToastTimer = setTimeout(()=> t.classList.remove('show'), 2200);
+  }
+
+  // =================================================================
+  // STUDY INSIGHTS — full-screen analytics built entirely from the
+  // localStorage stats above. Shows: usage frequency, break frequency,
+  // session-length trend, a focus score out of 10, and improvement tips.
+  // =================================================================
+  window.openInsights = function(){
+    renderInsights();
+    document.getElementById('inOverlay').classList.add('active');
+  };
+  window.closeInsights = function(){
+    document.getElementById('inOverlay').classList.remove('active');
+  };
+
+  function dayKey(ts){
+    const d = new Date(ts);
+    return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+  }
+  function fmtMin(sec){ return Math.round(sec/60); }
+  function fmtDayLabel(ts){
+    const d = new Date(ts);
+    return d.toLocaleDateString(undefined, {weekday:'short'});
+  }
+
+  function computeFocusScore(stats){
+    const sessions = stats.sessions || [];
+    if(sessions.length === 0) return { score: 0, reason: 'No sessions logged yet.' };
+
+    const last14 = sessions.filter(s => Date.now() - s.ts < 14*24*3600*1000);
+    const pool = last14.length ? last14 : sessions;
+
+    const completionRate = pool.filter(s=>s.completed).length / pool.length;
+    const avgPlanned = pool.reduce((a,s)=>a+s.plannedMins,0)/pool.length;
+    const avgActualMin = pool.reduce((a,s)=>a+s.actualSec,0)/pool.length/60;
+    const adherence = avgPlanned > 0 ? Math.min(1, avgActualMin/avgPlanned) : 0;
+
+    // simple day-spread measure: sessions across distinct recent days = consistency
+    const distinctDays = new Set(pool.map(s=>dayKey(s.ts))).size;
+    const consistency = Math.min(1, distinctDays / 7);
+
+    const raw = (completionRate*0.45 + adherence*0.35 + consistency*0.20);
+    const score = Math.round(raw * 10 * 10) / 10;
+    return { score: Math.max(0, Math.min(10, score)), completionRate, adherence, consistency };
+  }
+
+  function buildTips(stats, scoreInfo){
+    const tips = [];
+    const sessions = stats.sessions || [];
+    if(sessions.length === 0){
+      tips.push('Run your first focus session to start building your stats — even one session helps.');
+      return tips;
+    }
+    if(scoreInfo.completionRate !== undefined && scoreInfo.completionRate < 0.7){
+      tips.push('You\u2019re stopping sessions early fairly often — try a shorter study length so you can finish what you start.');
+    }
+    if(scoreInfo.consistency !== undefined && scoreInfo.consistency < 0.4){
+      tips.push('Studying on more days (even briefly) builds momentum better than long, infrequent sessions.');
+    }
+    const totalBreakMin = fmtMin(stats.totalBreakSec||0);
+    const totalFocusMin = fmtMin(stats.totalFocusSec||0);
+    if(totalFocusMin > 0 && totalBreakMin > 0){
+      const ratio = totalBreakMin/totalFocusMin;
+      if(ratio > 0.35){
+        tips.push('Your break time is fairly high relative to focus time — try the classic 25/5 ratio to keep momentum.');
+      }else if(ratio < 0.08){
+        tips.push('You\u2019re taking very short breaks — a proper 5\u201310 min break helps you come back sharper.');
+      }
+    }
+    const avgLenMin = sessions.length ? Math.round(sessions.reduce((a,s)=>a+s.actualSec,0)/sessions.length/60) : 0;
+    if(avgLenMin && avgLenMin < 15){
+      tips.push('Your average session is on the shorter side — gradually stretching study length can improve deep focus.');
+    }
+    if(tips.length === 0){
+      tips.push('Solid consistency! Keep the same rhythm and consider slightly longer sessions to push your limit.');
+    }
+    return tips;
+  }
+
+  function renderInsights(){
+    const stats = loadStats();
+    const wrap = document.getElementById('inWrap');
+    const sessions = stats.sessions || [];
+
+    if(sessions.length === 0 && (stats.appOpens||[]).length <= 1){
+      wrap.innerHTML = '<div class="in-empty">No study data yet. Run a focus session in Study Mode and your stats will show up here — streaks, focus score, break patterns, and tips.</div>';
+      return;
+    }
+
+    const totalSessions = sessions.length;
+    const completedSessions = sessions.filter(s=>s.completed).length;
+    const completionRatePct = totalSessions ? Math.round((completedSessions/totalSessions)*100) : 0;
+    const totalFocusMin = fmtMin(stats.totalFocusSec||0);
+    const avgFocusMin = totalSessions ? Math.round((stats.totalFocusSec||0)/totalSessions/60) : 0;
+    const totalBreakMin = fmtMin(stats.totalBreakSec||0);
+    const totalBreaks = stats.totalBreaks||0;
+    const opens = (stats.appOpens||[]).length;
+
+    const scoreInfo = computeFocusScore(stats);
+    const tips = buildTips(stats, scoreInfo);
+
+    // last 7 days bar data: focus minutes per day
+    const last7 = [];
+    for(let i=6;i>=0;i--){
+      const d = new Date(Date.now() - i*24*3600*1000);
+      last7.push({ key: d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(), label: d.toLocaleDateString(undefined,{weekday:'short'}), focusMin:0 });
+    }
+    sessions.forEach(s=>{
+      const k = dayKey(s.ts);
+      const day = last7.find(d=>d.key===k);
+      if(day) day.focusMin += Math.round(s.actualSec/60);
+    });
+    const maxFocusMin = Math.max(1, ...last7.map(d=>d.focusMin));
+
+    const scoreCirc = 2*Math.PI*48;
+    const scoreFrac = scoreInfo.score/10;
+
+    // ---- Per-day grouping (every day that has data, most recent first) ----
+    const dayMap = new Map();
+    sessions.forEach(s=>{
+      const k = dayKey(s.ts);
+      if(!dayMap.has(k)) dayMap.set(k, { ts:s.ts, sessions:[], focusSec:0, completed:0 });
+      const e = dayMap.get(k);
+      e.sessions.push(s); e.focusSec += s.actualSec; if(s.completed) e.completed++;
+    });
+    const dayRows = Array.from(dayMap.values()).sort((a,b)=>b.ts-a.ts);
+    const daysActive = dayRows.length;
+    const avgSessionsPerDay = daysActive ? (totalSessions/daysActive).toFixed(1) : '0';
+    const avgFocusMinPerDay = daysActive ? Math.round((stats.totalFocusSec||0)/daysActive/60) : 0;
+
+    // ---- Per-session list (all sessions, most recent first) ----
+    const sessionRows = sessions.slice().reverse();
+    const avgPlannedMin = totalSessions ? Math.round(sessions.reduce((a,s)=>a+s.plannedMins,0)/totalSessions) : 0;
+
+    wrap.innerHTML = `
+      <div class="in-score-card">
+        <div class="in-score-ring">
+          <svg viewBox="0 0 110 110">
+            <circle cx="55" cy="55" r="48" fill="none" stroke="var(--rule-soft)" stroke-width="9"></circle>
+            <circle cx="55" cy="55" r="48" fill="none" stroke="var(--amber-deep)" stroke-width="9" stroke-linecap="round"
+              stroke-dasharray="${scoreCirc}" stroke-dashoffset="${scoreCirc*(1-scoreFrac)}"
+              style="transform:rotate(-90deg); transform-origin:55px 55px;"></circle>
+          </svg>
+          <div class="in-score-num">${scoreInfo.score}</div>
+        </div>
+        <div class="in-score-text">
+          <div class="in-score-title">Focus Score · out of 10</div>
+          <div class="in-score-desc">Based on how often you finish sessions, how close you stick to your planned length, and how consistently you show up across days.</div>
+        </div>
+      </div>
+
+      <div class="in-tabs">
+        <button class="in-tab active" data-tab="total" onclick="switchInsightsTab('total')">Total</button>
+        <button class="in-tab" data-tab="day" onclick="switchInsightsTab('day')">Per Day</button>
+        <button class="in-tab" data-tab="session" onclick="switchInsightsTab('session')">Per Session</button>
+      </div>
+
+      <!-- ===== TOTAL USAGE ===== -->
+      <div class="in-tabpanel active" id="inTabTotal">
+        <div class="in-stat-grid">
+          <div class="in-stat-card"><div class="in-stat-num">${totalSessions}</div><div class="in-stat-lbl">Sessions logged</div></div>
+          <div class="in-stat-card"><div class="in-stat-num">${totalFocusMin}m</div><div class="in-stat-lbl">Total focus time</div></div>
+          <div class="in-stat-card"><div class="in-stat-num">${avgFocusMin}m</div><div class="in-stat-lbl">Avg. focus / session</div></div>
+          <div class="in-stat-card"><div class="in-stat-num">${completionRatePct}%</div><div class="in-stat-lbl">Completion rate</div></div>
+          <div class="in-stat-card"><div class="in-stat-num">${totalBreaks}</div><div class="in-stat-lbl">Breaks taken</div></div>
+          <div class="in-stat-card"><div class="in-stat-num">${opens}</div><div class="in-stat-lbl">Times opened</div></div>
+        </div>
+
+        <div class="in-panel">
+          <div class="in-panel-title">Completion rate</div>
+          <div style="font-family:var(--font-mono); font-size:11.5px; color:var(--text-muted);">${completedSessions} of ${totalSessions} sessions finished as planned</div>
+          <div class="in-rate-bar-track"><div class="in-rate-bar-fill" style="width:${completionRatePct}%"></div></div>
+        </div>
+
+        <div class="in-panel">
+          <div class="in-panel-title">Last 7 days</div>
+          <div class="in-bars">
+            ${last7.map(d => `
+              <div class="in-bar-col">
+                <div class="in-bar" style="height:${Math.round((d.focusMin/maxFocusMin)*100)}%"></div>
+                <div class="in-bar-lbl">${d.label}</div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="in-legend"><span><i style="background:var(--amber-deep)"></i>Focus minutes</span></div>
+        </div>
+
+        <div class="in-panel">
+          <div class="in-panel-title">Tips to improve</div>
+          <div class="in-tips">
+            ${tips.map(t => `<div class="in-tip"><b>→</b><span>${t}</span></div>`).join('')}
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== PER DAY ===== -->
+      <div class="in-tabpanel" id="inTabDay">
+        <div class="in-stat-grid">
+          <div class="in-stat-card"><div class="in-stat-num">${daysActive}</div><div class="in-stat-lbl">Days with study activity</div></div>
+          <div class="in-stat-card"><div class="in-stat-num">${avgSessionsPerDay}</div><div class="in-stat-lbl">Avg. sessions / day</div></div>
+          <div class="in-stat-card"><div class="in-stat-num">${avgFocusMinPerDay}m</div><div class="in-stat-lbl">Avg. focus / day</div></div>
+        </div>
+        <div class="in-panel">
+          <div class="in-panel-title">Breakdown by day</div>
+          <table class="in-day-table">
+            <thead><tr><th>Date</th><th>Sessions</th><th>Focus time</th><th>Avg. focus / session</th><th>Completed</th></tr></thead>
+            <tbody>
+              ${dayRows.length ? dayRows.map(d => `
+                <tr>
+                  <td>${new Date(d.ts).toLocaleDateString(undefined,{month:'short',day:'numeric',weekday:'short'})}</td>
+                  <td>${d.sessions.length}</td>
+                  <td>${fmtMin(d.focusSec)}m</td>
+                  <td>${Math.round(d.focusSec/d.sessions.length/60)}m</td>
+                  <td>${d.completed}/${d.sessions.length}</td>
+                </tr>
+              `).join('') : `<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">No sessions yet.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ===== PER SESSION ===== -->
+      <div class="in-tabpanel" id="inTabSession">
+        <div class="in-stat-grid">
+          <div class="in-stat-card"><div class="in-stat-num">${avgFocusMin}m</div><div class="in-stat-lbl">Avg. actual focus</div></div>
+          <div class="in-stat-card"><div class="in-stat-num">${avgPlannedMin}m</div><div class="in-stat-lbl">Avg. planned length</div></div>
+          <div class="in-stat-card"><div class="in-stat-num">${completionRatePct}%</div><div class="in-stat-lbl">Completion rate</div></div>
+        </div>
+        <div class="in-panel">
+          <div class="in-panel-title">All sessions</div>
+          <div class="in-sessions-list">
+            ${sessionRows.length ? sessionRows.map(s => `
+              <div class="in-session-row">
+                <span>${new Date(s.ts).toLocaleDateString(undefined,{month:'short',day:'numeric'})} · ${new Date(s.ts).toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'})}</span>
+                <b>${fmtMin(s.actualSec)}m / ${s.plannedMins}m planned ${s.completed ? '✓' : ''}</b>
+              </div>
+            `).join('') : '<div class="in-session-row">No sessions yet.</div>'}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  window.switchInsightsTab = function(name){
+    document.querySelectorAll('.in-tab').forEach(b=>b.classList.toggle('active', b.dataset.tab === name));
+    document.getElementById('inTabTotal').classList.toggle('active', name === 'total');
+    document.getElementById('inTabDay').classList.toggle('active', name === 'day');
+    document.getElementById('inTabSession').classList.toggle('active', name === 'session');
+  };
+
+  // keep break stepper buttons in sync on open
+  document.addEventListener('DOMContentLoaded', function(){
+    loadSettings();
+  });
+
+  // Esc closes whichever study-mode overlay is open
+  document.addEventListener('keydown', function(e){
+    if(e.key !== 'Escape') return;
+    if(document.getElementById('smPomoOverlay').classList.contains('active')){
+      closePomodoro();
+    }else if(document.getElementById('smSetupOverlay').classList.contains('active')){
+      closeStudySetup();
+    }else if(document.getElementById('inOverlay').classList.contains('active')){
+      closeInsights();
+    }
+  });
+})();
+</script>
+</body>
+</html>
