@@ -393,9 +393,77 @@
   .in-rate-bar-track{width:100%; height:8px; background:var(--paper-dim); border-radius:4px; overflow:hidden; margin-top:6px;}
   .in-rate-bar-fill{height:100%; background:var(--green); border-radius:4px; transition:width .5s cubic-bezier(.16,1,.3,1);}
 
+  /* ---- Insights v2: richer analytics ---- */
+  .in-hero{display:grid; grid-template-columns:1.6fr 1fr; gap:14px;}
+  .in-score-parts{display:grid; grid-template-columns:1fr 1fr; gap:8px 18px; margin-top:12px;}
+  .in-part-lbl{display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:10.5px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.04em;}
+  .in-part-lbl b{color:var(--ink); font-weight:600;}
+  .in-mini-track{height:5px; background:var(--paper-dim); border-radius:3px; overflow:hidden; margin-top:4px;}
+  .in-mini-fill{height:100%; background:var(--amber-deep); border-radius:3px;}
+  .in-streak-card{background:var(--ink); color:#fff; border-radius:8px; padding:20px 22px; display:flex; flex-direction:column; justify-content:space-between; gap:14px;}
+  .in-streak-num{font-family:var(--font-display); font-weight:700; font-size:44px; line-height:1; letter-spacing:-0.02em;}
+  .in-streak-num small{font-size:14px; font-weight:600; color:rgba(255,255,255,0.6); margin-left:6px;}
+  .in-streak-lbl{font-family:var(--font-mono); font-size:10.5px; text-transform:uppercase; letter-spacing:0.08em; color:var(--amber);}
+  .in-streak-row{display:flex; gap:18px; font-family:var(--font-mono); font-size:11px; color:rgba(255,255,255,0.65);}
+  .in-streak-row b{display:block; font-family:var(--font-display); font-size:18px; color:#fff;}
+  .in-week-dots{display:flex; gap:5px;}
+  .in-week-dots span{flex:1; height:6px; border-radius:3px; background:rgba(255,255,255,0.14);}
+  .in-week-dots span.on{background:var(--amber);}
+  .in-stat-delta{font-family:var(--font-mono); font-size:10.5px; margin-top:6px;}
+  .in-stat-delta.up{color:var(--green);} .in-stat-delta.down{color:var(--red);} .in-stat-delta.flat{color:var(--text-muted);}
+  .in-panel-sub{font-family:var(--font-mono); font-size:11px; color:var(--text-muted); margin:-8px 0 14px;}
+  .in-stack{display:flex; height:26px; border-radius:4px; overflow:hidden; background:var(--paper-dim);}
+  .in-stack div{height:100%; transition:width .5s cubic-bezier(.16,1,.3,1);}
+  .in-outcome-legend{display:grid; grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); gap:10px; margin-top:14px;}
+  .in-outcome{border-left:3px solid; padding:4px 10px;}
+  .in-outcome b{display:block; font-family:var(--font-display); font-size:20px; color:var(--ink);}
+  .in-outcome span{font-family:var(--font-mono); font-size:10.5px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.04em;}
+  .in-facts{display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:10px; margin-top:16px;}
+  .in-fact{background:var(--paper); border:1px solid var(--rule-soft); border-radius:5px; padding:10px 12px; font-family:var(--font-serif); font-size:13px; line-height:1.45; color:var(--ink-soft);}
+  .in-fact b{font-family:var(--font-display); font-size:17px; color:var(--ink); display:block; margin-bottom:2px;}
+  .in-bars.tall{height:150px;}
+  .in-bar-val{font-family:var(--font-mono); font-size:9.5px; color:var(--ink-soft); min-height:12px;}
+  .in-bar.muted{background:var(--rule-soft);}
+  .in-heat-wrap{overflow-x:auto;}
+  .in-heat{display:grid; grid-auto-flow:column; grid-template-rows:repeat(7, 14px); gap:3px; width:max-content;}
+  .in-heat i{width:14px; height:14px; border-radius:3px; background:var(--paper-dim); display:block;}
+  .in-heat i.l1{background:#F3D9AE;} .in-heat i.l2{background:#E8A33D;} .in-heat i.l3{background:#C9791F;} .in-heat i.l4{background:#8A4F10;}
+  .in-heat i.today{outline:1.5px solid var(--ink); outline-offset:1px;}
+  .in-heat-legend{display:flex; align-items:center; gap:4px; margin-top:10px; font-family:var(--font-mono); font-size:10px; color:var(--text-muted);}
+  .in-heat-legend i{width:11px; height:11px; border-radius:2px; display:inline-block;}
+  .in-tod{display:grid; grid-template-columns:repeat(6,1fr); gap:10px;}
+  .in-tod-cell{background:var(--paper); border:1px solid var(--rule-soft); border-radius:6px; padding:12px 10px; text-align:center;}
+  .in-tod-cell.best{border-color:var(--green); box-shadow:inset 0 0 0 1px var(--green);}
+  .in-tod-name{font-family:var(--font-mono); font-size:10px; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted);}
+  .in-tod-hrs{font-family:var(--font-mono); font-size:9px; color:var(--text-muted); margin-bottom:6px;}
+  .in-tod-min{font-family:var(--font-display); font-weight:700; font-size:18px; color:var(--ink);}
+  .in-tod-rate{font-family:var(--font-mono); font-size:10px; margin-top:4px; color:var(--ink-soft);}
+  .in-two{display:grid; grid-template-columns:1fr 1fr; gap:22px;}
+  .in-pill{display:inline-block; font-family:var(--font-mono); font-size:9.5px; text-transform:uppercase; letter-spacing:0.05em; padding:3px 7px; border-radius:10px; color:#fff; white-space:nowrap;}
+  .in-pill.completed{background:var(--green);} .in-pill.quit{background:var(--red);} .in-pill.reset{background:var(--amber-deep);} .in-pill.tab_closed{background:var(--ink-soft);}
+  .in-log{width:100%; border-collapse:collapse; font-family:var(--font-mono); font-size:11px;}
+  .in-log th{text-align:left; padding:8px; color:var(--text-muted); text-transform:uppercase; font-size:9.5px; letter-spacing:0.05em; border-bottom:1.5px solid var(--ink); white-space:nowrap;}
+  .in-log td{padding:9px 8px; border-bottom:1px solid var(--rule-soft); color:var(--ink-soft); white-space:nowrap;}
+  .in-log td.num{text-align:right;} .in-log th.num{text-align:right;}
+  .in-log-progress{display:inline-block; width:60px; height:5px; background:var(--paper-dim); border-radius:3px; vertical-align:middle; margin-left:6px; overflow:hidden;}
+  .in-log-progress i{display:block; height:100%; background:var(--amber-deep);}
+  .in-table-scroll{overflow-x:auto;}
+  .in-data-actions{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+  .in-data-btn{font-family:var(--font-display); font-weight:600; font-size:12.5px; padding:9px 14px; border:1.5px solid var(--ink); background:#fff; color:var(--ink); border-radius:3px; cursor:pointer;}
+  .in-data-btn:hover{background:var(--paper-dim);}
+  .in-data-btn.danger{border-color:var(--red); color:var(--red);}
+  .in-data-btn.danger:hover{background:var(--red); color:#fff;}
+  .in-data-note{font-family:var(--font-mono); font-size:10.5px; color:var(--text-muted); flex-basis:100%;}
+
+  @media (max-width:760px){
+    .in-hero, .in-two{grid-template-columns:1fr;}
+    .in-tod{grid-template-columns:repeat(3,1fr);}
+  }
   @media (max-width:640px){
     .in-body{padding:18px 14px 50px;}
     .in-score-card{flex-direction:column; text-align:center;}
+    .in-score-parts{text-align:left;}
+    .in-tabs{overflow-x:auto;}
   }
 
   .sm-confetti-layer{position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:2;}
@@ -665,7 +733,7 @@
   <div class="in-topbar">
     <div>
       <div class="in-topbar-title">Study Insights</div>
-      <div class="in-topbar-sub">Stored on this device only · no account needed</div>
+      <div class="in-topbar-sub">Stored on this device only · nothing is sent to any server</div>
     </div>
     <button class="in-close-btn" onclick="closeInsights()" aria-label="Close insights">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -678,16 +746,98 @@
 
 <div class="toast" id="toast"></div>
 
+<!-- ============== SAFE LOCAL STORAGE ==============
+     Every localStorage read/write on this page goes through window.ejnStore.
+     Why: all GitHub Pages sites under one account (e.g. every repo on
+     arulv123.github.io) share ONE origin, so they share ONE ~5 MB
+     localStorage quota. If any page on that origin fills it (cached images,
+     base64 drafts, etc.), a plain setItem() throws QuotaExceededError and
+     breaks whatever called it — that was the "Like" crash. This wrapper:
+       1) never throws,
+       2) first trims this page's own data and retries,
+       3) falls back to in-memory storage for the rest of the visit,
+       4) logs the biggest keys on this origin to the console once, so you
+          can see what is actually filling the storage. ================= -->
+<script>
+(function(){
+  const mem = Object.create(null);
+  let warned = false, compacting = false;
+  window.__ejnCompactors = window.__ejnCompactors || [];
+
+  function get(key){
+    if(key in mem) return mem[key];
+    try{ return localStorage.getItem(key); }catch(e){ return null; }
+  }
+  function reportUsage(){
+    try{
+      const rows = [];
+      for(let i=0; i<localStorage.length; i++){
+        const k = localStorage.key(i);
+        const v = localStorage.getItem(k) || '';
+        rows.push({ key:k, sizeKB: Math.round((k.length + v.length) * 2 / 1024) });
+      }
+      rows.sort((a,b)=> b.sizeKB - a.sizeKB);
+      console.warn('[easyJEENEET] localStorage is full for ' + location.origin +
+        ' (shared by every page on this domain). Biggest keys:');
+      console.table(rows.slice(0, 15));
+    }catch(e){}
+  }
+  function compactOwn(){
+    if(compacting) return;
+    compacting = true;
+    window.__ejnCompactors.forEach(fn=>{ try{ fn(); }catch(e){} });
+    compacting = false;
+  }
+  function set(key, value){
+    mem[key] = value;
+    try{ localStorage.setItem(key, value); delete mem[key]; return true; }
+    catch(e){
+      if(!compacting){
+        compactOwn();
+        try{ localStorage.setItem(key, value); delete mem[key]; return true; }catch(e2){}
+      }
+      if(!warned){
+        warned = true;
+        reportUsage();
+        setTimeout(()=>{ if(window.toast) window.toast("Browser storage is full — your actions still count, but this device may not remember them after you close the tab.", true); }, 0);
+      }
+      return false;
+    }
+  }
+  function remove(key){ delete mem[key]; try{ localStorage.removeItem(key); }catch(e){} }
+  function getJSON(key, fallback){
+    const raw = get(key);
+    if(!raw) return fallback;
+    try{ const v = JSON.parse(raw); return v == null ? fallback : v; }catch(e){ return fallback; }
+  }
+  function setJSON(key, obj){ return set(key, JSON.stringify(obj)); }
+  window.ejnStore = { get, set, remove, getJSON, setJSON };
+})();
+</script>
+
 <!-- ============== FIREBASE ============== -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
-  getFirestore, collectionGroup, query, where, orderBy, limit, startAfter, getDocs,
+  getFirestore, collectionGroup, query, where, orderBy, limit, startAfter, endBefore, getDocs,
   doc, getDoc, updateDoc, increment, addDoc, collection, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* --------------------------------------------------------------
    Same Firebase project as the upload portal.
+
+   ABOUT THIS API KEY: a Firebase web apiKey is not a password. It only
+   identifies the project and every visitor's browser has to receive it,
+   so it can never be hidden in a static page. What actually keeps the
+   database safe is:
+     1) Firestore security rules  -> see firestore.rules (shipped with this file)
+     2) API-key restrictions      -> Google Cloud Console > APIs & Services >
+        Credentials > this key > "Websites": https://arulv123.github.io/*
+        and "API restrictions": only the Firebase/Firestore APIs.
+     3) App Check (optional, strongest) -> paste a reCAPTCHA v3 site key
+        below and turn on enforcement for Firestore in the Firebase console.
+        Then only requests coming from this real page are accepted, not
+        scripts that copied the key.
 -----------------------------------------------------------------*/
 const firebaseConfig = {
   apiKey: "AIzaSyBN3WtP3ruo4VpICr9kEuvEp3zBxOY1qDI",
@@ -698,55 +848,37 @@ const firebaseConfig = {
   appId: "1:1018711064254:web:d507f37f78906e99f2e8ef"
 };
 const app = initializeApp(firebaseConfig);
+
+// Leave empty to skip App Check. Fill in after registering the site in
+// Firebase console > App Check > reCAPTCHA v3.
+const APP_CHECK_SITE_KEY = '';
+if(APP_CHECK_SITE_KEY){
+  try{
+    const { initializeAppCheck, ReCaptchaV3Provider } =
+      await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js");
+    initializeAppCheck(app, { provider: new ReCaptchaV3Provider(APP_CHECK_SITE_KEY), isTokenAutoRefreshEnabled: true });
+  }catch(e){ console.error('App Check failed to start:', e); }
+}
+
 const db = getFirestore(app);
 
 /* ==========================================================================
-   NOTE ON FIRESTORE SETUP REQUIRED FOR THIS PAGE
-   ==========================================================================
-   Uploads live at users/{uid}/uploads/{docId}. This page reads them with a
-   COLLECTION GROUP query across every "uploads" subcollection, filtered to
-   status == "published", ordered by createdAt.
+   FIRESTORE SETUP FOR THIS PAGE (full rules in firestore.rules)
+   - Collection-group read of published uploads.
+   - Public update limited to likes (+1/-1) and reports (+1) only.
+   - Public create of reports under users/{uid}/uploads/{id}/reports with
+     validated fields.
+   - Composite index: collection group "uploads", status ASC, createdAt DESC.
 
-   Things that must exist in the Firebase project for this to work:
-
-   1) Firestore security rule (public read of published sheets, plus public
-      write access limited to ONLY the likes/reports counters — never allow
-      writing anything else without auth):
-      match /{path=**}/uploads/{docId} {
-        allow read: if resource.data.status == "published";
-        allow update: if resource.data.status == "published"
-          && request.resource.data.diff(resource.data).affectedKeys()
-             .hasOnly(['likes', 'reports']);
-      }
-
-   2) A composite index for the collection group query below:
-      Collection group: uploads (collection group, not collection)
-      Fields indexed:  status ASC, createdAt DESC
-      Firestore will show a direct "create index" link in the browser
-      console the first time this query runs if the index is missing —
-      click it once and wait a few minutes for it to build.
-
-   3) A rule for the NESTED "reports" subcollection this page actually writes
-      to — users/{ownerUid}/uploads/{uploadId}/reports/{reportId} (see
-      submitReport(), which calls addDoc(collection(db,'users',u.ownerUid,
-      'uploads',u.id,'reports'), {...})). Public CREATE only, restricted to
-      exactly the fields submitReport() sends, no read/update/delete from
-      the client — an admin reviews these from the Firebase console or a
-      backend tool:
-      match /users/{ownerUid}/uploads/{uploadId}/reports/{reportId} {
-        allow create: if request.resource.data.keys().hasOnly(
-          ['reason','details','createdAt']
-        );
-        allow read, update, delete: if false;
-      }
-      NOTE: this must be nested inside (or alongside) the existing
-      match /{path=**}/uploads/{docId} { ... } block above, at the same
-      level, so it applies under every user's uploads. A stale rule that
-      only covers a top-level /reports/{reportId} collection will NOT match
-      this path, and every submitReport() call will fail with
-      "Missing or insufficient permissions" even though the code itself is
-      correct — the rule just needs to be added/updated in the Firebase
-      console (Firestore Database → Rules) and published.
+   READ BUDGET (how this page avoids burning the free quota):
+   - Browsing pages in 20, then 12 at a time, only on scroll.
+   - Search loads the rest of the library ONCE per visit (continuing from
+     where browsing stopped, never re-reading). Later searches only ask
+     for sheets newer than the newest one already loaded (~1 read).
+   - Shared links carry the owner id, so opening one costs 1 read.
+   - Like/report counts refresh only while the tab is visible: the open
+     sheet once a minute, on-screen cards every 3 minutes (max 12).
+   - Rapid like/unlike taps are merged into a single write (or none).
    ========================================================================== */
 
 // Initial load actively targets 20 sheets on screen before the person has
@@ -762,7 +894,10 @@ let reachedEnd = false;
 let isLoading = false;
 let allLoaded = [];          // every sheet fetched so far, de-duplicated by id
 let seenIds = new Set();
-let currentFilterKey = '';   // used to detect when filters/search changed and we must reset
+let loadFailed = false;      // last page load errored (so reachedEnd isn't a real end)
+let newestSnap = null;       // newest doc seen — lets search ask only for newer sheets
+let fullyLoaded = false;     // whole library is in memory (after the first search)
+let lastNewCheck = 0;
 
 const grid = document.getElementById('sheetGrid');
 const gridLoader = document.getElementById('gridLoader');
@@ -886,13 +1021,9 @@ function bestScore(q, u){
 }
 
 // ---------- Local (per-device) like/report tracking ----------
-function getLocalActions(){
-  try{ return JSON.parse(localStorage.getItem('ejn_actions') || '{}'); }
-  catch(e){ return {}; }
-}
-function setLocalActions(obj){
-  localStorage.setItem('ejn_actions', JSON.stringify(obj));
-}
+// Goes through ejnStore, so a full localStorage can never crash a like.
+function getLocalActions(){ return ejnStore.getJSON('ejn_actions', {}) || {}; }
+function setLocalActions(obj){ ejnStore.setJSON('ejn_actions', obj); }
 function hasLiked(id){ return !!(getLocalActions()[id]||{}).liked; }
 function hasReported(id){ return !!(getLocalActions()[id]||{}).reported; }
 function markLocal(id, key){
@@ -903,9 +1034,54 @@ function markLocal(id, key){
 }
 function unmarkLocal(id, key){
   const acts = getLocalActions();
-  if(acts[id]) delete acts[id][key];
+  if(acts[id]){
+    delete acts[id][key];
+    if(!Object.keys(acts[id]).length) delete acts[id];
+  }
   setLocalActions(acts);
 }
+window.__ejnCompactors.push(()=>{
+  const acts = getLocalActions();
+  Object.keys(acts).forEach(k=>{ if(!acts[k] || !Object.keys(acts[k]).length) delete acts[k]; });
+  localStorage.setItem('ejn_actions', JSON.stringify(acts));
+});
+
+// ---------- Untrusted-data guards ----------
+// Everything below comes from documents that any contributor can write,
+// so it is validated before it ever touches innerHTML / onclick / src.
+const SAFE_ID = /^[A-Za-z0-9_-]{1,128}$/;
+function isSafeId(id){ return typeof id === 'string' && SAFE_ID.test(id); }
+function isSafeImgSrc(src){
+  if(typeof src !== 'string') return false;
+  const s = src.trim();
+  if(/^https:\/\/[^\s"'<>]+$/i.test(s)) return true;
+  return /^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(s);
+}
+function imgAttr(src){ return isSafeImgSrc(src) ? escapeHtml(src.trim()) : ''; }
+function sheetPages(u){
+  const raw = Array.isArray(u.images) && u.images.length ? u.images : (u.imageBase64 ? [u.imageBase64] : []);
+  return raw.filter(isSafeImgSrc);
+}
+function toNum(n){ n = Number(n); return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0; }
+
+// Turns a Firestore snapshot into a sheet object. ownerUid is taken from
+// the document PATH (users/{uid}/uploads/{id}), not from the editable
+// data, so it can't be spoofed into pointing somewhere else.
+function fromDoc(d){
+  if(!isSafeId(d.id)) return null;
+  const data = d.data() || {};
+  const parent = d.ref && d.ref.parent && d.ref.parent.parent;
+  const ownerUid = parent ? parent.id : data.ownerUid;
+  if(!isSafeId(ownerUid)) return null;
+  return { ...data, id:d.id, ownerUid, likes:toNum(data.likes), reports:toNum(data.reports), _fetchedAt:Date.now() };
+}
+function addSheet(d){
+  const s = fromDoc(d);
+  if(!s || seenIds.has(s.id)) return;
+  seenIds.add(s.id);
+  allLoaded.push(s);
+}
+const sleep = ms => new Promise(r=> setTimeout(r, ms));
 
 // ---------- Fetching (collection group, paginated) ----------
 async function fetchNextPage(silent){
@@ -929,14 +1105,12 @@ async function fetchNextPage(silent){
     if(snap.empty){
       reachedEnd = true;
     } else {
+      if(!newestSnap) newestSnap = snap.docs[0];
       lastDoc = snap.docs[snap.docs.length - 1];
-      snap.forEach(d=>{
-        if(seenIds.has(d.id)) return; // guard against duplicates across pages
-        seenIds.add(d.id);
-        allLoaded.push({ id:d.id, ...d.data() });
-      });
+      snap.forEach(addSheet); // de-duplicated + validated
       if(snap.docs.length < pageSize) reachedEnd = true;
     }
+    loadFailed = false;
   }catch(err){
     console.error('Failed to load sheets:', err);
     if(err && err.code === 'failed-precondition'){
@@ -950,6 +1124,7 @@ async function fetchNextPage(silent){
       toast('Could not load sheets. Please refresh.', true);
     }
     reachedEnd = true;
+    loadFailed = true;
   }
   isLoading = false;
   if(!silent){
@@ -993,24 +1168,23 @@ function matchesFilters(u, exam, subject, klass){
   return true;
 }
 
-// Pulls the ENTIRE published collection fresh from Firestore, independent of
-// normal scroll-browsing's pagination state (lastDoc/reachedEnd). This is
-// deliberate: browsing's reachedEnd only reflects "the end of the collection
-// as of whenever browsing last fetched" — if it's already true (e.g. someone
-// scrolled to the bottom, or a previous search already ran), a search that
-// reused it would silently skip newly-uploaded sheets from that point on.
-// Search instead always re-walks the whole collection group from scratch on
-// every call, using its own cursor, so it reflects the actual live data in
-// Firebase at the moment of searching — not whatever happened to already be
-// cached in allLoaded. Same de-dup (seenIds) as browsing, so newly-found
-// sheets merge cleanly into allLoaded without duplicating anything already
-// loaded, and normal scroll-browsing can resume seamlessly afterwards.
-const SEARCH_FETCH_BATCH = 300; // large pages while doing a full-collection sweep
-async function fetchAllPublishedFresh(){
-  let cursor = null;
-  let done = false;
-  let failCount = 0;
-  while(!done){
+// ---------- Search data loading (quota-friendly) ----------
+// The old version re-read the WHOLE collection on every search and every
+// filter change — with N sheets that's N reads per click, per visitor.
+// Now:
+//   * first search of a visit: continue paging from wherever browsing
+//     stopped (never re-reading sheets already on screen) until the end;
+//   * every later search: one small query for sheets NEWER than the newest
+//     one already loaded, at most once a minute.
+const SEARCH_FETCH_BATCH = 300;
+const NEW_CHECK_MS = 60 * 1000;
+
+async function loadRemainingForSearch(){
+  while(isLoading) await sleep(100);
+  if(loadFailed){ reachedEnd = false; loadFailed = false; }
+  isLoading = true;
+  let failCount = 0, ok = true;
+  while(!reachedEnd){
     try{
       let qy = query(
         collectionGroup(db, 'uploads'),
@@ -1018,50 +1192,56 @@ async function fetchAllPublishedFresh(){
         orderBy('createdAt', 'desc'),
         limit(SEARCH_FETCH_BATCH)
       );
-      if(cursor) qy = query(qy, startAfter(cursor));
+      if(lastDoc) qy = query(qy, startAfter(lastDoc));
       const snap = await getDocs(qy);
-      if(snap.empty){
-        done = true;
-      } else {
-        cursor = snap.docs[snap.docs.length - 1];
-        snap.forEach(d=>{
-          // Merge into allLoaded: brand-new sheets get added, sheets already
-          // known get their data refreshed too (e.g. updated like/report
-          // counts), so search always reflects the current live document —
-          // not a possibly-stale copy from an earlier fetch.
-          const fresh = { id:d.id, ...d.data() };
-          if(seenIds.has(d.id)){
-            const idx = allLoaded.findIndex(u=> u.id === d.id);
-            if(idx !== -1) allLoaded[idx] = fresh;
-          } else {
-            seenIds.add(d.id);
-            allLoaded.push(fresh);
-          }
-        });
-        if(snap.docs.length < SEARCH_FETCH_BATCH) done = true;
-      }
+      if(snap.empty){ reachedEnd = true; break; }
+      if(!newestSnap) newestSnap = snap.docs[0];
+      lastDoc = snap.docs[snap.docs.length - 1];
+      snap.forEach(addSheet);
+      if(snap.docs.length < SEARCH_FETCH_BATCH) reachedEnd = true;
       failCount = 0;
     }catch(err){
-      console.error('Failed to load full collection for search:', err);
+      console.error('Failed to load sheets for search:', err);
       if(err && err.code === 'failed-precondition'){
-        toast('Search index still being set up by the site admin — results may be incomplete. Try again shortly.', true);
-        return;
+        toast('Search index still being set up by the site admin — results may be incomplete.', true);
+        ok = false; break;
       }
-      failCount++;
-      if(failCount >= 3){
-        toast('Could not load all sheets — search results may be incomplete. Try searching again.', true);
-        return;
+      if(++failCount >= 3){
+        toast('Could not load all sheets — search results may be incomplete. Try again.', true);
+        ok = false; break;
       }
-      await new Promise(r=> setTimeout(r, 400 * failCount));
+      await sleep(400 * failCount);
     }
   }
+  isLoading = false;
+  if(ok){ fullyLoaded = true; lastNewCheck = Date.now(); }
 }
 
-// Triggered by the Search button (or Enter key). Always re-sweeps the FULL
-// published collection straight from Firestore first — so results reflect
-// every uploaded sheet that exists right now, including ones uploaded after
-// this page was opened or after browsing already reached its own end — then
-// filters/scores everything.
+async function checkForNewSheets(){
+  if(!newestSnap || Date.now() - lastNewCheck < NEW_CHECK_MS) return;
+  lastNewCheck = Date.now();
+  try{
+    const snap = await getDocs(query(
+      collectionGroup(db, 'uploads'),
+      where('status', '==', 'published'),
+      orderBy('createdAt', 'desc'),
+      endBefore(newestSnap),
+      limit(50)
+    ));
+    if(snap.empty) return;
+    newestSnap = snap.docs[0];
+    const fresh = [];
+    snap.forEach(d=>{
+      const s = fromDoc(d);
+      if(s && !seenIds.has(s.id)){ seenIds.add(s.id); fresh.push(s); }
+    });
+    allLoaded = fresh.concat(allLoaded); // newest first, same as browsing
+  }catch(err){ console.error('New-sheet check failed:', err); }
+}
+
+// Triggered by the Search button (or Enter key) and by filter changes once
+// a search is active.
+let searchRunId = 0;
 window.runSearch = async function(){
   const q = currentQuery();
   lastSearchTerms = q;
@@ -1069,23 +1249,25 @@ window.runSearch = async function(){
 
   if(!searchActive){
     renderGrid();
+    if(reachedEnd) endMarker.style.display = allLoaded.length ? 'block' : 'none';
     return;
   }
 
+  const myRun = ++searchRunId;
   const loader = document.getElementById('searchLoader');
   loader.classList.add('active');
   grid.innerHTML = '';
   resultCount.textContent = '';
   endMarker.style.display = 'none';
 
-  // Fresh full sweep of the collection every time, so search always reflects
-  // the actual current data in Firebase — not just what's been paged in via
-  // scrolling, and not capped by browsing having already reached its end.
-  await fetchAllPublishedFresh();
+  const t0 = Date.now();
+  if(!fullyLoaded) await loadRemainingForSearch();
+  else await checkForNewSheets();
 
-  // Small deliberate pause so the loader is visibly a "search happening"
-  // moment rather than an instant flash, matching the requested pattern.
-  await new Promise(r=> setTimeout(r, 350));
+  // Short minimum so the loader reads as "searching" instead of a flash.
+  const wait = 300 - (Date.now() - t0);
+  if(wait > 0) await sleep(wait);
+  if(myRun !== searchRunId) return; // a newer search replaced this one
 
   loader.classList.remove('active');
   renderGrid();
@@ -1096,31 +1278,54 @@ document.getElementById('searchInput').addEventListener('keydown', (e)=>{
 });
 
 function cardHtml(u, i){
-  const pages = u.images && u.images.length ? u.images : (u.imageBase64 ? [u.imageBase64] : []);
-  const cover = u.thumbnail || pages[0] || '';
+  // u.id is validated by fromDoc(), so it is safe inside onclick/id attributes.
+  const pages = sheetPages(u);
+  const cover = imgAttr(u.thumbnail) || imgAttr(pages[0]);
   const pageBadge = pages.length > 1 ? `<span class="page-count-badge">${pages.length} pages</span>` : '';
   const liked = hasLiked(u.id);
   const reported = hasReported(u.id);
+  const klass = u.klass ? ' · Class ' + escapeHtml(String(u.klass)) : '';
   return `
   <div class="sheet-card" data-id="${u.id}" style="animation-delay:${Math.min(i,10)*35}ms" onclick="openDetail('${u.id}')">
     ${pageBadge}
-    <div class="a4-frame"><img src="${cover}" alt="${escapeHtml(u.title||'')}" loading="lazy" onerror="this.parentElement.classList.add('img-error')"></div>
+    <div class="a4-frame${cover ? '' : ' img-error'}">${cover ? `<img src="${cover}" alt="${escapeHtml(u.title||'')}" loading="lazy" onerror="this.parentElement.classList.add('img-error')">` : ''}</div>
     <div class="meta">
-      <div class="subj">${escapeHtml(u.exam||'')} · ${escapeHtml(u.subject||'')}${u.klass ? ' · Class '+u.klass : ''}</div>
+      <div class="subj">${escapeHtml(u.exam||'')} · ${escapeHtml(u.subject||'')}${klass}</div>
       <div class="title-text">${escapeHtml(u.title||'Untitled')}</div>
       <div class="by-line">by <b>${escapeHtml(u.ownerName||'A contributor')}</b></div>
       <div class="card-actions">
         <button class="card-action-btn like ${liked?'active':''}" id="cardLikeBtn-${u.id}" title="Like" onclick="toggleLike('${u.id}', event)">
           <svg viewBox="0 0 24 24" stroke-width="2"><path d="M20.8 4.6c-1.8-1.5-4.4-1.3-6 .4L12 7.8l-2.8-2.8c-1.6-1.7-4.2-1.9-6-.4-2 1.7-2.1 4.8-.3 6.6l8.3 8.3a1.4 1.4 0 0 0 2 0l8.3-8.3c1.8-1.8 1.7-4.9-.3-6.6z"/></svg>
-          <span id="cardLike-${u.id}">${formatCount(u.likes||0)}</span>
+          <span id="cardLike-${u.id}">${formatCount(u.likes)}</span>
         </button>
         <button class="card-action-btn report ${reported?'active':''}" title="Report" onclick="openReportModal('${u.id}', event)">
           <svg viewBox="0 0 24 24" stroke-width="2"><path d="M4 21V4c0-.6.4-1 1-1h10.5l4.5 4.5V15l-4-1.5H5"/></svg>
-          <span id="cardReport-${u.id}">${formatCount(u.reports||0)}</span>
+          <span id="cardReport-${u.id}">${formatCount(u.reports)}</span>
         </button>
       </div>
     </div>
   </div>`;
+}
+
+// Tracks which cards are actually on screen, so the background count
+// refresh only reads those few documents instead of everything loaded.
+const visibleCards = new Set();
+const cardObserver = ('IntersectionObserver' in window) ? new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    const id = e.target.dataset.id;
+    if(e.isIntersecting) visibleCards.add(id); else visibleCards.delete(id);
+  });
+}) : null;
+function observeCards(){
+  if(!cardObserver) return;
+  grid.querySelectorAll('.sheet-card:not([data-observed])').forEach(el=>{
+    el.dataset.observed = '1';
+    cardObserver.observe(el);
+  });
+}
+function resetCardObserver(){
+  if(cardObserver) cardObserver.disconnect();
+  visibleCards.clear();
 }
 
 function renderGrid(){
@@ -1141,12 +1346,14 @@ function renderGrid(){
   lastRenderedList = list; // tracked so scroll-triggered loads can append instead of rebuilding
 
   if(!allLoaded.length && reachedEnd){
+    resetCardObserver();
     grid.innerHTML = '<div class="empty-state">Oops couldnt load the sheets. Please check your network connection.</div>';
     resultCount.textContent = '';
     endMarker.style.display = 'none';
     return;
   }
   if(searchActive && list.length === 0){
+    resetCardObserver();
     grid.innerHTML = `<div class="empty-state">No sheets match your search. Try a different term.</div>`;
     resultCount.textContent = typed ? `0 results for "${escapeHtml(typed)}"` : '0 results';
     return;
@@ -1156,7 +1363,9 @@ function renderGrid(){
     ? `${list.length} sheet${list.length===1?'':'s'}${typed ? ' for "'+escapeHtml(typed)+'"' : ''}`
     : '';
 
+  resetCardObserver();
   grid.innerHTML = list.map((u,i)=> cardHtml(u,i)).join('');
+  observeCards();
 }
 
 // Tracks the id list currently painted into the grid, so a scroll-triggered
@@ -1188,6 +1397,7 @@ function appendNewCards(){
   const html = newOnes.map((u,i)=> cardHtml(u, i)).join('');
   grid.insertAdjacentHTML('beforeend', html);
   lastRenderedList = list;
+  observeCards();
 }
 
 // Filter dropdowns still re-run the (already-executed) search immediately,
@@ -1241,12 +1451,15 @@ let activeSheet = null;
 //    collection-group query filtered by document id.
 window.openDetail = async function(id, opts){
   opts = opts || {};
-  let sheet = allLoaded.find(u=>u.id === id);
+  if(!isSafeId(id)){
+    if(opts.fromLink) toast('That link looks broken — the sheet could not be found.', true);
+    return;
+  }
+  let sheet = findSheet(id);
   if(!sheet){
-    sheet = await fetchSheetById(id);
-    if(sheet){
-      if(!seenIds.has(sheet.id)){ seenIds.add(sheet.id); allLoaded.push(sheet); }
-    }
+    sheet = await fetchSheetById(id, opts.owner);
+    if(sheet && !seenIds.has(sheet.id)){ seenIds.add(sheet.id); allLoaded.push(sheet); }
+    if(!searchActive) renderGrid();
   }
   if(!sheet){
     if(opts.fromLink) toast('That sheet could not be found — it may have been removed.', true);
@@ -1260,35 +1473,29 @@ window.openDetail = async function(id, opts){
   renderDetail();
   document.getElementById('detailOverlay').classList.add('active');
   document.body.style.overflow = 'hidden';
-  setShareUrl(id);
+  setShareUrl(sheet);
+  // Counts loaded a while ago get one fresh read; recent ones cost nothing.
+  if(Date.now() - (sheet._fetchedAt||0) > 2 * 60 * 1000) refreshSheetCounts(sheet);
 };
 
-// Collection-group query by document id. Firestore doesn't support querying
-// a collection group by bare document id directly (the id is only unique
-// within users/{uid}/uploads, and __name__ needs a full path) — so this
-// pages through published uploads (same query used for browsing) looking
-// for a matching id. Bounded so a bad/old link can't spin forever.
-async function fetchSheetById(id){
-  let scanned = 0;
-  let cursor = null;
-  while(scanned < 300){
-    let qy = query(
-      collectionGroup(db, 'uploads'),
-      where('status', '==', 'published'),
-      orderBy('createdAt', 'desc'),
-      limit(50)
-    );
-    if(cursor) qy = query(qy, startAfter(cursor));
-    const snap = await getDocs(qy);
-    if(snap.empty) return null;
-    for(const d of snap.docs){
-      if(d.id === id) return { id:d.id, ...d.data() };
-    }
-    cursor = snap.docs[snap.docs.length - 1];
-    scanned += snap.docs.length;
-    if(snap.docs.length < 50) return null;
+// New share links carry the owner id (?sheet=ID&o=OWNER), so the sheet is
+// one direct document read. Old links without it fall back to paging the
+// normal browse feed — those reads also fill the grid, so nothing is wasted.
+async function fetchSheetById(id, owner){
+  if(isSafeId(owner)){
+    try{
+      const snap = await getDoc(doc(db, 'users', owner, 'uploads', id));
+      if(snap.exists() && snap.data().status === 'published') return fromDoc(snap);
+    }catch(err){ console.error('Direct sheet lookup failed:', err); }
   }
-  return null;
+  for(let i=0; i<10; i++){
+    while(isLoading) await sleep(100);
+    const found = findSheet(id);
+    if(found) return found;
+    if(reachedEnd) break;
+    await fetchNextPage(true);
+  }
+  return findSheet(id) || null;
 }
 
 window.closeDetail = function(){
@@ -1300,22 +1507,25 @@ window.closeDetail = function(){
   if(new URLSearchParams(location.search).has('sheet')){
     const url = new URL(location.href);
     url.searchParams.delete('sheet');
+    url.searchParams.delete('o');
     history.replaceState(null, '', url.pathname + url.search);
   }
 };
 
-function setShareUrl(id){
+function shareUrlFor(u){
   const url = new URL(location.href);
-  url.searchParams.set('sheet', id);
+  url.searchParams.set('sheet', u.id);
+  url.searchParams.set('o', u.ownerUid);
+  return url;
+}
+function setShareUrl(u){
+  const url = shareUrlFor(u);
   history.replaceState(null, '', url.pathname + '?' + url.searchParams.toString());
 }
 
 window.shareSheet = async function(){
   if(!activeSheet){ toast('Open a sheet first to share it', true); return; }
-  const url = new URL(location.href);
-  url.searchParams.set('sheet', activeSheet.id);
-  const shareUrl = url.pathname + '?' + url.searchParams.toString();
-  const fullUrl = location.origin + shareUrl;
+  const fullUrl = shareUrlFor(activeSheet).toString();
 
   // 1) Native share sheet (mobile / supported browsers)
   if(navigator.share){
@@ -1420,7 +1630,7 @@ function setCountDisplay(elId, value, delayMs){
 
 function renderDetail(){
   const u = activeSheet;
-  const pages = u.images && u.images.length ? u.images : (u.imageBase64 ? [u.imageBase64] : []);
+  const pages = sheetPages(u);
 
   document.getElementById('detailTitle').textContent = u.title || 'Untitled';
   document.getElementById('detailSub').textContent = `${u.exam||''} · ${u.subject||''}${u.klass ? ' · Class '+u.klass : ''} · by ${u.ownerName||'a contributor'}`;
@@ -1442,15 +1652,15 @@ function renderDetail(){
         </div>
       </div>`;
 
-    const thumbHtml = u.thumbnail ? `
+    const thumbHtml = imgAttr(u.thumbnail) ? `
       <div class="detail-page-frame">
-        <img src="${u.thumbnail}" alt="Thumbnail" onerror="this.parentElement.classList.add('img-error')">
+        <img src="${imgAttr(u.thumbnail)}" alt="Thumbnail" onerror="this.parentElement.classList.add('img-error')">
         <span class="thumb-frame-label">Thumbnail</span>
       </div>` : '';
 
     const pagesHtml = pages.map((src,i)=>`
       <div class="detail-page-frame">
-        <img src="${src}" alt="Page ${i+1}" onerror="this.parentElement.classList.add('img-error')">
+        <img src="${imgAttr(src)}" alt="Page ${i+1}" onerror="this.parentElement.classList.add('img-error')">
         <span class="detail-page-num">Page ${i+1} / ${pages.length}</span>
       </div>
     `).join('');
@@ -1462,7 +1672,7 @@ function renderDetail(){
     console.error('Cover/thumbnail render failed:', err);
     document.getElementById('detailPages').innerHTML = pages.map((src,i)=>`
       <div class="detail-page-frame">
-        <img src="${src}" alt="Page ${i+1}" onerror="this.parentElement.classList.add('img-error')">
+        <img src="${imgAttr(src)}" alt="Page ${i+1}" onerror="this.parentElement.classList.add('img-error')">
         <span class="detail-page-num">Page ${i+1} / ${pages.length}</span>
       </div>
     `).join('') || '<div class="empty-state" style="border:none;">No pages available.</div>';
@@ -1476,8 +1686,8 @@ function renderDetail(){
   // device from double-counting, not from ever undoing its own like.
   likeBtn.disabled = false;
   // Immediate on open (no stale flicker), debounced on subsequent changes.
-  document.getElementById('likeCount').textContent = formatCount(u.likes || 0);
-  document.getElementById('reportCount').textContent = formatCount(u.reports || 0);
+  document.getElementById('likeCount').textContent = formatCount(u.likes);
+  document.getElementById('reportCount').textContent = formatCount(u.reports);
 
   document.getElementById('detailBody').scrollTop = 0;
 }
@@ -1499,45 +1709,59 @@ function findSheet(id){ return allLoaded.find(u=> u.id === id); }
 // (stopPropagation keeps that click from also opening the detail viewer),
 // or with no args from inside the detail footer, where it falls back to
 // whichever sheet is currently open.
-window.toggleLike = async function(id, evt){
+// Rapid taps (like, unlike, like…) are merged: the UI updates instantly,
+// but only the NET change is written once things settle — so spam-tapping
+// costs at most one write, and like+unlike costs zero.
+const pendingLikes = {}; // id -> { delta, timer, sheet }
+const LIKE_WRITE_DELAY = 1200;
+
+window.toggleLike = function(id, evt){
   if(evt){ evt.stopPropagation(); }
   const u = id ? findSheet(id) : activeSheet;
   if(!u) return;
   const already = hasLiked(u.id);
   const delta = already ? -1 : 1;
 
-  // Optimistic local update first, so the button feels instant...
   if(already){ unmarkLocal(u.id, 'liked'); } else { markLocal(u.id, 'liked'); }
   u.likes = Math.max(0, (u.likes||0) + delta);
   if(activeSheet && activeSheet.id === u.id){
     document.getElementById('likeBtn').classList.toggle('active', !already);
-    // ...but the visible NUMBER updates a beat later, YouTube-style, so a
-    // quick like/unlike/like doesn't flash three different counts in a row.
     setCountDisplay('likeCount', u.likes);
   }
-  // Update just this one card's button + count in place — NOT a full
-  // renderGrid() — so the rest of the gallery never gets torn down and
-  // rebuilt (that full-grid re-render was what made liking feel like the
-  // whole page was refreshing). The count itself still uses the same
-  // debounced setCountDisplay + count-bump animation as everywhere else.
   updateCardLikeUI(u.id, !already, u.likes);
 
-  if(!u.ownerUid) return; // safety: nothing to write to without an owner reference
+  const p = pendingLikes[u.id] || (pendingLikes[u.id] = { delta:0, timer:null, sheet:u });
+  p.delta += delta;
+  clearTimeout(p.timer);
+  p.timer = setTimeout(()=> flushLike(u.id), LIKE_WRITE_DELAY);
+};
+
+async function flushLike(id){
+  const p = pendingLikes[id];
+  if(!p) return;
+  clearTimeout(p.timer);
+  delete pendingLikes[id];
+  const net = p.delta;
+  const u = p.sheet;
+  if(net === 0 || !u.ownerUid) return;
   try{
-    await updateDoc(sheetDocRef(u), { likes: increment(delta) });
+    await updateDoc(sheetDocRef(u), { likes: increment(net) });
   }catch(err){
     console.error('Failed to save like:', err);
-    // Roll back the optimistic change since it didn't actually save.
-    if(already){ markLocal(u.id, 'liked'); } else { unmarkLocal(u.id, 'liked'); }
-    u.likes = Math.max(0, (u.likes||0) - delta);
+    const nowLiked = net < 0; // roll back to the state before these taps
+    if(nowLiked){ markLocal(u.id, 'liked'); } else { unmarkLocal(u.id, 'liked'); }
+    u.likes = Math.max(0, (u.likes||0) - net);
     if(activeSheet && activeSheet.id === u.id){
-      document.getElementById('likeBtn').classList.toggle('active', already);
+      document.getElementById('likeBtn').classList.toggle('active', nowLiked);
       setCountDisplay('likeCount', u.likes, 0);
     }
-    updateCardLikeUI(u.id, already, u.likes);
+    updateCardLikeUI(u.id, nowLiked, u.likes);
     toast('Could not save your like — please try again', true);
   }
-};
+}
+function flushAllLikes(){ Object.keys(pendingLikes).forEach(flushLike); }
+document.addEventListener('visibilitychange', ()=>{ if(document.hidden) flushAllLikes(); });
+window.addEventListener('pagehide', flushAllLikes);
 
 // Updates a single grid card's like button (active state) and count in
 // place, without touching any other card's DOM — this is what keeps liking
@@ -1549,54 +1773,50 @@ function updateCardLikeUI(id, isActive, likes){
   if(countEl) setCountDisplay(`cardLike-${id}`, likes);
 }
 
-// ---------- Periodic background refresh of like/report counts ----------
-// Every so often, re-read the currently-visible sheets' docs and update the
-// displayed counts — so if someone else likes/reports a sheet while you're
-// browsing, the number quietly catches up, YouTube-style. setCountDisplay
-// already skips the update if the value hasn't changed (same text stays
-// same text — no animation fires for a static number), and only animates
-// when the value actually moves.
-const COUNT_REFRESH_MS = 20000;
-async function refreshVisibleCounts(){
-  // Cap how many we check per tick to avoid a read storm on a big grid —
-  // the open detail sheet always gets checked first since that's what the
-  // person is actively looking at.
-  const candidates = [];
-  if(activeSheet) candidates.push(activeSheet);
-  for(const u of allLoaded){
-    if(candidates.length >= 25) break;
-    if(!candidates.includes(u)) candidates.push(u);
+// ---------- Background refresh of like/report counts ----------
+// The old version read 25 documents every 20 s for as long as the tab was
+// open (~4,500 reads per hour per visitor, even in a background tab).
+// Now: nothing while the tab is hidden; with a sheet open, just that one
+// document once a minute; otherwise only the cards actually on screen
+// (max 12) every 3 minutes.
+const COUNT_TICK_MS = 60 * 1000;
+const GRID_REFRESH_MS = 3 * 60 * 1000;
+const GRID_REFRESH_MAX = 12;
+let lastGridRefresh = Date.now();
+
+function applyCounts(u, data){
+  u._fetchedAt = Date.now();
+  if(pendingLikes[u.id]) return; // don't fight an unsaved local tap
+  const likes = toNum(data.likes), reports = toNum(data.reports);
+  if(likes !== u.likes){
+    u.likes = likes;
+    if(activeSheet && activeSheet.id === u.id) setCountDisplay('likeCount', likes);
+    if(document.getElementById(`cardLike-${u.id}`)) setCountDisplay(`cardLike-${u.id}`, likes);
   }
-  for(const u of candidates){
-    if(!u.ownerUid) continue;
-    try{
-      const snap = await getDoc(sheetDocRef(u));
-      if(!snap.exists()) continue;
-      const data = snap.data();
-      if(typeof data.likes === 'number' && data.likes !== u.likes){
-        u.likes = data.likes;
-        if(activeSheet && activeSheet.id === u.id){
-          setCountDisplay('likeCount', u.likes);
-        }
-        const cardEl = document.getElementById(`cardLike-${u.id}`);
-        if(cardEl) setCountDisplay(`cardLike-${u.id}`, u.likes);
-      }
-      if(typeof data.reports === 'number' && data.reports !== u.reports){
-        u.reports = data.reports;
-        if(activeSheet && activeSheet.id === u.id){
-          setCountDisplay('reportCount', u.reports);
-        }
-        const cardEl = document.getElementById(`cardReport-${u.id}`);
-        if(cardEl) setCountDisplay(`cardReport-${u.id}`, u.reports);
-      }
-    }catch(err){
-      // A single sheet failing to refresh (e.g. deleted mid-session)
-      // shouldn't stop the rest of the batch.
-      console.error('Count refresh failed for', u.id, err);
-    }
+  if(reports !== u.reports){
+    u.reports = reports;
+    if(activeSheet && activeSheet.id === u.id) setCountDisplay('reportCount', reports);
+    if(document.getElementById(`cardReport-${u.id}`)) setCountDisplay(`cardReport-${u.id}`, reports);
   }
 }
-setInterval(refreshVisibleCounts, COUNT_REFRESH_MS);
+async function refreshSheetCounts(u){
+  if(!u || !u.ownerUid) return;
+  try{
+    const snap = await getDoc(sheetDocRef(u));
+    if(snap.exists()) applyCounts(u, snap.data());
+  }catch(err){ console.error('Count refresh failed for', u.id, err); }
+}
+setInterval(async ()=>{
+  if(document.hidden) return;
+  if(activeSheet){ await refreshSheetCounts(activeSheet); return; }
+  if(Date.now() - lastGridRefresh < GRID_REFRESH_MS) return;
+  lastGridRefresh = Date.now();
+  const ids = [...visibleCards].slice(0, GRID_REFRESH_MAX);
+  for(const id of ids){
+    const u = findSheet(id);
+    if(u && Date.now() - (u._fetchedAt||0) > GRID_REFRESH_MS / 2) await refreshSheetCounts(u);
+  }
+}, COUNT_TICK_MS);
 
 // ---------- Report modal (reason + free-text detail, stored in a top-level
 // "reports" collection so an admin can review/act on it — separate from the
@@ -1708,25 +1928,22 @@ window.submitReport = async function(){
 };
 
 // ---------- Per-device "hide this contributor's content" list ----------
-function getHiddenContributors(){
-  try{ return JSON.parse(localStorage.getItem('ejn_hidden_contributors') || '{}'); }
-  catch(e){ return {}; }
-}
+function getHiddenContributors(){ return ejnStore.getJSON('ejn_hidden_contributors', {}) || {}; }
 function isContributorHidden(uid){
   if(!uid) return false;
   return !!getHiddenContributors()[uid];
 }
 function hideContributor(uid, name){
   const map = getHiddenContributors();
-  map[uid] = { name: name||'', hiddenAt: Date.now() };
-  localStorage.setItem('ejn_hidden_contributors', JSON.stringify(map));
+  map[uid] = { name: String(name||'').slice(0,80), hiddenAt: Date.now() };
+  ejnStore.setJSON('ejn_hidden_contributors', map);
 }
 
 // ---------- PDF download ----------
 window.downloadAsPdf = async function(){
   if(!activeSheet) return;
   const u = activeSheet;
-  const pages = u.images && u.images.length ? u.images : (u.imageBase64 ? [u.imageBase64] : []);
+  const pages = sheetPages(u);
   if(!pages.length){ toast('No pages to download', true); return; }
 
   const btn = document.getElementById('downloadBtn');
@@ -1747,7 +1964,7 @@ window.downloadAsPdf = async function(){
     // ---- Page 2 (if present): the thumbnail, but only when it's a distinct
     // image from the sheet's own pages (a custom-cropped cover shot) rather
     // than just a copy of page 1, so it isn't duplicated in the PDF. ----
-    const includeThumb = !!u.thumbnail;
+    const includeThumb = isSafeImgSrc(u.thumbnail);
     if(includeThumb){
       pdf.addPage();
       await drawImagePage(pdf, u.thumbnail, pageW, pageH, 'Thumbnail');
@@ -1908,8 +2125,9 @@ fetchNextPage();
 // like a normal open — including like/report — without needing to browse
 // or search for it first. ----------
 (function openFromDeepLink(){
-  const sheetId = new URLSearchParams(location.search).get('sheet');
-  if(sheetId) openDetail(sheetId, { fromLink:true });
+  const params = new URLSearchParams(location.search);
+  const sheetId = params.get('sheet');
+  if(sheetId) openDetail(sheetId, { fromLink:true, owner: params.get('o') });
 })();
 </script>
 
@@ -1919,132 +2137,195 @@ fetchNextPage();
      retrieved from any other device/browser. ================= -->
 <script>
 (function(){
+  const store = window.ejnStore;
   const LS_KEY = 'ejn_study_mode_settings_v1';
-  const LS_STATS_KEY = 'ejn_study_stats_v1'; // persisted stats: sessions, breaks, focus minutes — device-local, no account needed
+  const LS_STATS_V1 = 'ejn_study_stats_v1';   // old format, migrated once
+  const LS_STATS = 'ejn_study_stats_v2';
+  const LS_LIVE = 'ejn_study_live_v1';        // the session in progress, saved every few seconds
+  const MAX_SESSIONS = 800, MAX_BREAKS = 800, MAX_OPENS = 300;
+  const RING_CIRC = 628.3; // 2*pi*100
 
-  // ---- state ----
+  // ---- timer state ----
   let studyMins = 25, breakMins = 5;
-  let phase = 'idle';           // 'focus' | 'break'
-  let remainingSec = 0;
-  let totalSec = 0;             // total for current phase (for ring math), grows when extended
+  let phase = 'idle';          // 'idle' | 'focus' | 'break'
   let running = false;
   let tickHandle = null;
   let sessionCount = 1;
   let audioCtx = null;
-  let focusSecondsThisSession = 0;   // actual seconds spent focusing in the current focus phase (for stats)
-  let hasStartedCurrentPhase = false; // becomes true the moment a countdown is first started (locks skip-ahead)
+  let remainingSec = 0, totalSec = 0;
+  let endAt = 0;               // wall-clock end time, so background tabs stay accurate
+  let phaseReadyFor = null;    // set when a phase hit zero and waits for "Start next"
+  let cur = null;              // live record of the phase in progress
+  let lastLiveSave = 0;
 
-  const RING_CIRC = 628.3; // 2*pi*100
-
+  /* ================================================================
+     STORAGE
+  ================================================================ */
   function loadSettings(){
-    try{
-      const raw = localStorage.getItem(LS_KEY);
-      if(raw){
-        const s = JSON.parse(raw);
-        if(s.studyMins) studyMins = s.studyMins;
-        if(s.breakMins) breakMins = s.breakMins;
-      }
-    }catch(e){ /* ignore corrupt/local storage unavailable */ }
+    const s = store.getJSON(LS_KEY, null);
+    if(s){
+      if(s.studyMins) studyMins = s.studyMins;
+      if(s.breakMins) breakMins = s.breakMins;
+    }
   }
-  function saveSettings(){
-    try{ localStorage.setItem(LS_KEY, JSON.stringify({studyMins, breakMins})); }catch(e){}
-  }
+  function saveSettings(){ store.setJSON(LS_KEY, { studyMins, breakMins }); }
 
-  // ---------------------------------------------------------------
-  // PERSISTENT STATS — stored in localStorage, survives closing the
-  // tab/browser and reopening later. Not tied to any account/login,
-  // so it works regardless of sign-in state; it is tied to this
-  // device+browser only (cannot follow the user to another device).
-  // ---------------------------------------------------------------
+  function emptyStats(){ return { v:2, sessions:[], breaks:[], opens:[], legacyBreaks:0, legacyBreakSec:0 }; }
   function loadStats(){
-    try{
-      const raw = localStorage.getItem(LS_STATS_KEY);
-      if(raw) return JSON.parse(raw);
-    }catch(e){ /* ignore corrupt data */ }
-    return { sessions: [], totalFocusSec: 0, totalBreaks: 0, totalBreakSec: 0, appOpens: [] };
+    const s = store.getJSON(LS_STATS, null) || emptyStats();
+    s.sessions = Array.isArray(s.sessions) ? s.sessions : [];
+    s.breaks = Array.isArray(s.breaks) ? s.breaks : [];
+    s.opens = Array.isArray(s.opens) ? s.opens : [];
+    return s;
   }
-  function saveStats(stats){
-    try{ localStorage.setItem(LS_STATS_KEY, JSON.stringify(stats)); }catch(e){}
+  function saveStats(s){
+    s.sessions = s.sessions.slice(-MAX_SESSIONS);
+    s.breaks = s.breaks.slice(-MAX_BREAKS);
+    s.opens = s.opens.slice(-MAX_OPENS);
+    return store.setJSON(LS_STATS, s);
   }
-  function recordAppOpen(){
-    const stats = loadStats();
-    stats.appOpens = stats.appOpens || [];
-    stats.appOpens.push(Date.now());
-    saveStats(stats);
-  }
-  function recordFocusSession(plannedMins, actualSec, wasCompleted){
-    const stats = loadStats();
-    stats.sessions = stats.sessions || [];
-    stats.sessions.push({
-      ts: Date.now(),
-      plannedMins: plannedMins,
-      actualSec: Math.round(actualSec),
-      completed: !!wasCompleted
+  // One-time move from the old stats format.
+  (function migrate(){
+    if(store.get(LS_STATS)) return;
+    const old = store.getJSON(LS_STATS_V1, null);
+    if(!old) return;
+    const s = emptyStats();
+    (old.sessions||[]).forEach(o=>{
+      const actual = Number(o.actualSec)||0;
+      s.sessions.push({ ts:o.ts, end:o.ts + actual*1000, plannedSec:(Number(o.plannedMins)||0)*60,
+        actualSec:actual, outcome:o.completed ? 'completed' : 'quit', pauses:0, pauseSec:0,
+        extensions:0, awayCount:0, awaySec:0, nearQuit:0, legacy:true });
     });
-    stats.totalFocusSec = (stats.totalFocusSec || 0) + Math.round(actualSec);
-    saveStats(stats);
-  }
-  function recordBreak(actualSec){
-    const stats = loadStats();
-    stats.totalBreaks = (stats.totalBreaks || 0) + 1;
-    stats.totalBreakSec = (stats.totalBreakSec || 0) + Math.round(actualSec);
-    saveStats(stats);
-  }
+    s.opens = (old.appOpens||[]).slice(-MAX_OPENS);
+    s.legacyBreaks = old.totalBreaks||0;
+    s.legacyBreakSec = old.totalBreakSec||0;
+    if(saveStats(s)) store.remove(LS_STATS_V1);
+  })();
+  // If storage fills up, trim the oldest history first.
+  window.__ejnCompactors.push(()=>{
+    const s = loadStats();
+    s.sessions = s.sessions.slice(-250); s.breaks = s.breaks.slice(-250); s.opens = s.opens.slice(-60);
+    localStorage.setItem(LS_STATS, JSON.stringify(s));
+    localStorage.removeItem(LS_STATS_V1);
+  });
 
+  /* ================================================================
+     LIVE SESSION RECORD
+     Every phase is measured precisely: running time, pauses, time spent
+     on other tabs, +5 extensions and "almost quit" moments. The record is
+     saved every few seconds, so if the tab is closed mid-session it is
+     picked up on the next visit and logged as "Closed tab".
+  ================================================================ */
+  function newRecord(kind, plannedSec){
+    return { kind, ts:Date.now(), plannedSec, elapsedSec:0, pauses:0, pauseSec:0, extensions:0,
+      awayCount:0, awaySec:0, nearQuit:0, sessionNo:sessionCount, started:false,
+      runStartedAt:null, pauseStartedAt:null, awayStartedAt:null };
+  }
+  function measure(c, now){
+    const m = Object.assign({}, c);
+    if(c.runStartedAt) m.elapsedSec += (now - c.runStartedAt)/1000;
+    if(c.pauseStartedAt) m.pauseSec += (now - c.pauseStartedAt)/1000;
+    if(c.awayStartedAt) m.awaySec += (now - c.awayStartedAt)/1000;
+    m.runStartedAt = m.pauseStartedAt = m.awayStartedAt = null;
+    return m;
+  }
+  function toEntry(m, outcome, endTs){
+    return { ts:m.ts, end:endTs, plannedSec:Math.round(m.plannedSec), actualSec:Math.round(m.elapsedSec),
+      outcome, pauses:m.pauses, pauseSec:Math.round(m.pauseSec), extensions:m.extensions,
+      awayCount:m.awayCount, awaySec:Math.round(m.awaySec), nearQuit:m.nearQuit, sessionNo:m.sessionNo };
+  }
+  function saveLive(){
+    if(!cur || !cur.started) return;
+    lastLiveSave = Date.now();
+    store.setJSON(LS_LIVE, Object.assign(measure(cur, lastLiveSave), { lastBeat:lastLiveSave }));
+  }
+  function finalizeCurrent(outcome){
+    if(!cur){ store.remove(LS_LIVE); return; }
+    if(cur.started){
+      const now = Date.now();
+      const stats = loadStats();
+      const entry = toEntry(measure(cur, now), outcome, now);
+      (cur.kind === 'focus' ? stats.sessions : stats.breaks).push(entry);
+      saveStats(stats);
+    }
+    cur = null;
+    store.remove(LS_LIVE);
+  }
+  function logSkippedBreak(){
+    const stats = loadStats();
+    stats.breaks.push({ ts:Date.now(), end:Date.now(), plannedSec:breakMins*60, actualSec:0, outcome:'skipped',
+      pauses:0, pauseSec:0, extensions:0, awayCount:0, awaySec:0, nearQuit:0, sessionNo:sessionCount });
+    saveStats(stats);
+  }
+  // A session left unfinished when the tab was closed / refreshed.
+  (function recoverInterrupted(){
+    const live = store.getJSON(LS_LIVE, null);
+    store.remove(LS_LIVE);
+    if(!live || !live.started || !live.kind) return;
+    const stats = loadStats();
+    (live.kind === 'focus' ? stats.sessions : stats.breaks).push(toEntry(live, 'tab_closed', live.lastBeat || live.ts));
+    saveStats(stats);
+  })();
+
+  /* ================================================================
+     SETUP MODAL
+  ================================================================ */
   window.openStudyMode = function(){
     loadSettings();
     document.getElementById('smStudyMins').value = studyMins;
     document.getElementById('smBreakMins').value = breakMins;
     document.getElementById('smSetupOverlay').classList.add('active');
-    recordAppOpen();
+    const stats = loadStats();
+    stats.opens.push(Date.now());
+    saveStats(stats);
   };
   window.closeStudySetup = function(){
     document.getElementById('smSetupOverlay').classList.remove('active');
   };
-
   window.startPomodoroFromSetup = function(){
     const sInput = document.getElementById('smStudyMins');
     const bInput = document.getElementById('smBreakMins');
     let s = parseInt(sInput.value, 10);
     let b = parseInt(bInput.value, 10);
     if(!s || s < 5) s = 25;
+    if(s > 180) s = 180;
     if(!b || b < 1) b = 5;
-    // break can never exceed study time
-    if(b > s) b = s;
+    if(b > 60) b = 60;
+    if(b > s) b = s; // break can never exceed study time
     studyMins = s; breakMins = b;
     sInput.value = s; bInput.value = b;
     saveSettings();
-
     document.getElementById('smSetupOverlay').classList.remove('active');
     document.getElementById('smPomoOverlay').classList.add('active');
     sessionCount = 1;
     beginPhase('focus', studyMins * 60);
   };
 
-  // Closing the full-screen timer. Any time a phase is actually in
-  // progress — whether still running (closed abruptly) or paused — show
-  // the cheering-quote confirmation instead of closing immediately. Only
-  // skip it when there's genuinely nothing active to interrupt (idle, or
-  // the phase already finished with 0 seconds left).
+  /* ================================================================
+     CLOSING / LEAVE CONFIRMATION
+  ================================================================ */
   window.closePomodoro = function(){
-    if(phase !== 'idle' && hasStartedCurrentPhase && remainingSec > 0){
+    if(cur && cur.started && remainingSec > 0){
       openLeaveConfirm();
       return;
     }
+    if(phaseReadyFor === 'break') logSkippedBreak(); // finished focus, then left without a break
     actuallyClosePomodoro();
   };
-
   function actuallyClosePomodoro(){
     stopTicking();
+    running = false;
+    cur = null;
+    phaseReadyFor = null;
+    store.remove(LS_LIVE);
     document.getElementById('smPomoOverlay').classList.remove('active');
+    document.getElementById('smNextPhaseBtn').classList.remove('show');
     phase = 'idle';
-    hasStartedCurrentPhase = false;
   }
 
-  // ---- Leave confirmation modal ----
   const LEAVE_QUOTES = [
     '"The pain of discipline weighs ounces; the pain of regret weighs tons."',
-    '"You don\u2019t have to be great to start, but you have to start to be great."',
+    '"You don’t have to be great to start, but you have to start to be great."',
     '"Small steps every day beat big leaps once in a while."',
     '"Discipline is choosing between what you want now and what you want most."',
     '"The expert in anything was once a beginner who refused to quit."',
@@ -2053,45 +2334,70 @@ fetchNextPage();
   ];
   window.openLeaveConfirm = function(){
     const wasRunning = running;
-    if(wasRunning) togglePlayPause(); // pause so it doesn't keep ticking behind the modal
-    document.getElementById('smLeaveOverlay').dataset.wasRunning = wasRunning ? '1' : '';
-    const q = LEAVE_QUOTES[Math.floor(Math.random()*LEAVE_QUOTES.length)];
-    document.getElementById('smLeaveQuote').textContent = q;
-    document.getElementById('smLeaveOverlay').classList.add('active');
+    if(wasRunning){ stopRun(false); setPlayIcon(false); setLocked(false); } // not counted as a pause
+    const overlay = document.getElementById('smLeaveOverlay');
+    overlay.dataset.wasRunning = wasRunning ? '1' : '';
+    document.getElementById('smLeaveQuote').textContent = LEAVE_QUOTES[Math.floor(Math.random()*LEAVE_QUOTES.length)];
+    overlay.classList.add('active');
   };
   window.confirmLeaveSession = function(){
     document.getElementById('smLeaveOverlay').classList.remove('active');
+    finalizeCurrent('quit');
     actuallyClosePomodoro();
-    // per request: if they leave, no further message is shown
   };
   window.cancelLeaveSession = function(){
     const overlay = document.getElementById('smLeaveOverlay');
     const wasRunning = overlay.dataset.wasRunning === '1';
     overlay.classList.remove('active');
-    if(wasRunning && !running) togglePlayPause(); // resume where they left off
+    if(cur) cur.nearQuit++;
+    if(wasRunning && !running){ startRun(); setPlayIcon(true); setLocked(true); }
     showSmToast('You can do it — keep grinding! 💪');
   };
 
+  /* ================================================================
+     PHASES & TIMER
+  ================================================================ */
   function beginPhase(newPhase, seconds){
     phase = newPhase;
     remainingSec = seconds;
     totalSec = seconds;
     running = false;
-    hasStartedCurrentPhase = false;
-    focusSecondsThisSession = 0;
+    phaseReadyFor = null;
+    cur = newRecord(newPhase, seconds);
     document.getElementById('smCompleteBanner').classList.remove('show');
-    setLocked(false);
     document.getElementById('smNextPhaseBtn').classList.remove('show');
+    setLocked(false);
     updateModeUI();
     renderTime();
     setPlayIcon(false);
-    // auto-start the phase
-    togglePlayPause();
+    togglePlayPause(); // auto-start
   }
 
-  function setLocked(isLocked){
-    document.getElementById('smPomoCard').classList.toggle('locked', isLocked);
+  function startRun(){
+    if(!cur) return;
+    const now = Date.now();
+    cur.started = true;
+    if(cur.pauseStartedAt){ cur.pauseSec += (now - cur.pauseStartedAt)/1000; cur.pauseStartedAt = null; }
+    cur.runStartedAt = now;
+    if(document.hidden && cur.kind === 'focus'){ cur.awayCount++; cur.awayStartedAt = now; }
+    endAt = now + remainingSec * 1000;
+    running = true;
+    startTicking();
+    saveLive();
   }
+  function stopRun(countAsPause){
+    if(!cur) return;
+    const now = Date.now();
+    remainingSec = Math.max(0, Math.ceil((endAt - now)/1000));
+    if(cur.runStartedAt){ cur.elapsedSec += (now - cur.runStartedAt)/1000; cur.runStartedAt = null; }
+    if(cur.awayStartedAt){ cur.awaySec += (now - cur.awayStartedAt)/1000; cur.awayStartedAt = null; }
+    if(countAsPause){ cur.pauses++; cur.pauseStartedAt = now; }
+    running = false;
+    stopTicking();
+    saveLive();
+  }
+
+  function setLocked(isLocked){ document.getElementById('smPomoCard').classList.toggle('locked', isLocked); }
 
   function updateModeUI(){
     const modeLabel = document.getElementById('smModeLabel');
@@ -2100,7 +2406,6 @@ fetchNextPage();
     const ring = document.getElementById('smRingFg');
     const extendRow = document.getElementById('smExtendRow');
     const breakAdjust = document.getElementById('smBreakAdjust');
-
     if(phase === 'focus'){
       modeLabel.textContent = 'Focus session';
       modeLabel.classList.remove('break');
@@ -2118,169 +2423,154 @@ fetchNextPage();
       extendRow.style.display = 'none';
       breakAdjust.classList.add('show');
       document.getElementById('smBreakVal').textContent = breakMins + ' min';
+      syncBreakStepper();
     }
   }
 
   function renderTime(){
     const m = Math.floor(remainingSec / 60);
     const s = remainingSec % 60;
-    const el = document.getElementById('smTimeDisplay');
-    el.textContent = (m<10?'0':'')+m + ':' + (s<10?'0':'')+s;
+    document.getElementById('smTimeDisplay').textContent = (m<10?'0':'')+m + ':' + (s<10?'0':'')+s;
     const frac = totalSec > 0 ? Math.max(0, remainingSec / totalSec) : 0;
     document.getElementById('smRingFg').style.strokeDashoffset = String(RING_CIRC * (1 - frac));
   }
-
   function pulseTime(){
     const el = document.getElementById('smTimeDisplay');
-    el.classList.remove('pulse');
-    void el.offsetWidth; // reflow to restart animation
-    el.classList.add('pulse');
+    el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse');
   }
-
   function setPlayIcon(isPlaying){
     document.getElementById('smPlayIcon').style.display = isPlaying ? 'none' : '';
     document.getElementById('smPauseIcon').style.display = isPlaying ? '' : 'none';
   }
 
-  // Core play/pause. Once a phase's countdown has actually started, the UI
-  // locks down to just the ring + close button (see setLocked). There is no
-  // "skip to break" while a focus countdown is live — the only way forward
-  // once time runs out is the single next-phase button that appears then.
   window.togglePlayPause = function(){
     if(phase === 'idle') return;
-
-    // If the phase already completed, this button becomes "start next phase"
-    if(remainingSec <= 0 && phaseReadyFor){
-      if(phaseReadyFor === 'break'){ transitionToBreak(); }
-      else{ transitionToFocus(); }
+    if(phaseReadyFor && !cur){
+      const next = phaseReadyFor;
       phaseReadyFor = null;
+      if(next === 'break') transitionToBreak(); else transitionToFocus();
       return;
     }
-
-    running = !running;
-    setPlayIcon(running);
-    if(running){
-      hasStartedCurrentPhase = true;
-      setLocked(true);
-      startTicking();
-    }else{
-      setLocked(false);
-      stopTicking();
-    }
+    if(running){ stopRun(true); setPlayIcon(false); setLocked(false); }
+    else{ startRun(); setPlayIcon(true); setLocked(true); }
   };
 
-  function startTicking(){
-    stopTicking();
-    tickHandle = setInterval(()=>{
-      remainingSec--;
-      if(phase === 'focus') focusSecondsThisSession++;
-      if(remainingSec <= 0){
-        remainingSec = 0;
-        renderTime();
-        onPhaseComplete();
-        return;
-      }
-      renderTime();
-    }, 1000);
+  function tick(){
+    if(!running) return;
+    const next = Math.max(0, Math.ceil((endAt - Date.now())/1000));
+    if(next !== remainingSec){ remainingSec = next; renderTime(); }
+    if(remainingSec <= 0){ onPhaseComplete(); return; }
+    if(Date.now() - lastLiveSave > 5000) saveLive();
   }
-  function stopTicking(){
-    if(tickHandle){ clearInterval(tickHandle); tickHandle = null; }
-  }
+  function startTicking(){ stopTicking(); tickHandle = setInterval(tick, 250); }
+  function stopTicking(){ if(tickHandle){ clearInterval(tickHandle); tickHandle = null; } }
 
   window.resetPomodoro = function(){
+    if(phase === 'idle') return;
     stopTicking();
-    if(phase === 'break'){
-      beginPhase('break', breakMins * 60);
-    }else{
-      beginPhase('focus', studyMins * 60);
+    if(cur && cur.started){
+      if(running) stopRun(false);
+      finalizeCurrent('reset');
     }
+    beginPhase(phase === 'break' ? 'break' : 'focus', (phase === 'break' ? breakMins : studyMins) * 60);
   };
 
   window.pushLimit = function(){
-    if(phase !== 'focus') return;
+    if(phase !== 'focus' || !cur) return;
     remainingSec += 5 * 60;
     totalSec += 5 * 60;
+    if(running) endAt += 5 * 60 * 1000;
+    cur.extensions++;
     renderTime();
+    saveLive();
     showSmToast('+5 minutes added — keep going!');
   };
 
-  window.adjustBreak = function(delta){
-    let nb = breakMins + delta;
-    if(nb < 1) nb = 1;
-    if(nb > studyMins) nb = studyMins; // break can never exceed study time
-    breakMins = nb;
-    saveSettings();
-    document.getElementById('smBreakVal').textContent = breakMins + ' min';
-    if(phase === 'break'){
-      // live-adjust current break countdown, clamped so it can't go negative
-      remainingSec = Math.max(1, breakMins * 60);
-      totalSec = breakMins * 60;
-      renderTime();
-    }
+  function syncBreakStepper(){
     const minusBtn = document.querySelector('.sm-step-btn[onclick="adjustBreak(-1)"]');
     const plusBtn = document.querySelector('.sm-step-btn[onclick="adjustBreak(1)"]');
     if(minusBtn) minusBtn.disabled = breakMins <= 1;
-    if(plusBtn) plusBtn.disabled = breakMins >= studyMins;
+    if(plusBtn) plusBtn.disabled = breakMins >= Math.min(60, studyMins);
+  }
+  window.adjustBreak = function(delta){
+    let nb = breakMins + delta;
+    if(nb < 1) nb = 1;
+    if(nb > studyMins) nb = studyMins;
+    if(nb > 60) nb = 60;
+    breakMins = nb;
+    saveSettings();
+    document.getElementById('smBreakVal').textContent = breakMins + ' min';
+    if(phase === 'break' && cur){
+      // keep the time already rested; only the target changes
+      const elapsed = measure(cur, Date.now()).elapsedSec;
+      totalSec = breakMins * 60;
+      cur.plannedSec = totalSec;
+      remainingSec = Math.max(1, Math.round(totalSec - elapsed));
+      if(running) endAt = Date.now() + remainingSec * 1000;
+      renderTime();
+    }
+    syncBreakStepper();
   };
 
   function onPhaseComplete(){
-    stopTicking();
-    running = false;
+    const finished = phase;
+    remainingSec = 0;
+    stopRun(false);
+    renderTime();
+    finalizeCurrent('completed');
     setPlayIcon(false);
     setLocked(false);
     pulseTime();
     playSoftAlarm();
     launchConfetti();
 
-    // persist this phase's stats now that it's actually finished
-    if(phase === 'focus'){
-      recordFocusSession(studyMins, focusSecondsThisSession, true);
-    }else{
-      recordBreak(breakMins * 60);
-    }
-
     const banner = document.getElementById('smCompleteBanner');
-    banner.textContent = phase === 'focus' ? 'Nice work! Session complete 🎉' : 'Break over — ready to focus?';
+    banner.textContent = finished === 'focus' ? 'Nice work! Session complete 🎉' : 'Break over — ready to focus?';
     banner.classList.remove('show'); void banner.offsetWidth; banner.classList.add('show');
 
     const nextBtn = document.getElementById('smNextPhaseBtn');
-    // pause here — only a single "start next phase" button is available;
-    // there is no way to skip ahead during a live countdown, and once one
-    // completes, that same restriction carries into the next phase too.
-    if(phase === 'focus'){
+    if(finished === 'focus'){
       document.getElementById('smExtendRow').style.display = 'none';
       phaseReadyFor = 'break';
       nextBtn.textContent = 'Start Break';
       nextBtn.classList.remove('break-cta');
+      document.getElementById('smTimeSub').textContent = 'session done';
     }else{
       phaseReadyFor = 'focus';
       nextBtn.textContent = 'Start Focus';
       nextBtn.classList.add('break-cta');
+      document.getElementById('smTimeSub').textContent = 'break done';
     }
     nextBtn.classList.add('show');
-    document.getElementById('smTimeSub').textContent = 'BREAK TIME';
   }
-  let phaseReadyFor = null;
+  function transitionToBreak(){ beginPhase('break', breakMins * 60); }
+  function transitionToFocus(){ sessionCount++; beginPhase('focus', studyMins * 60); }
 
-  function transitionToBreak(){
-    phaseReadyFor = null;
-    document.getElementById('smNextPhaseBtn').classList.remove('show');
-    beginPhase('break', breakMins * 60);
-  }
-  function transitionToFocus(){
-    phaseReadyFor = null;
-    sessionCount++;
-    document.getElementById('smNextPhaseBtn').classList.remove('show');
-    beginPhase('focus', studyMins * 60);
-  }
+  // ---- tab switching / closing while a session runs ----
+  document.addEventListener('visibilitychange', ()=>{
+    if(!cur) return;
+    const now = Date.now();
+    if(running && cur.kind === 'focus'){
+      if(document.hidden){ cur.awayCount++; cur.awayStartedAt = now; }
+      else if(cur.awayStartedAt){ cur.awaySec += (now - cur.awayStartedAt)/1000; cur.awayStartedAt = null; }
+    }
+    if(document.hidden) saveLive(); else tick();
+  });
+  window.addEventListener('pagehide', saveLive);
+  window.addEventListener('beforeunload', (e)=>{
+    if(cur && cur.started && running && cur.kind === 'focus'){
+      saveLive();
+      e.preventDefault();
+      e.returnValue = ''; // browser shows its own "Leave site?" prompt
+    }
+  });
 
   // ---- soft alarm sound (WebAudio, no external file) ----
   function playSoftAlarm(){
     try{
       audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
       const now = audioCtx.currentTime;
-      const notes = [660, 880, 660, 880];
-      notes.forEach((freq, i)=>{
+      [660, 880, 660, 880].forEach((freq, i)=>{
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = 'sine';
@@ -2293,16 +2583,14 @@ fetchNextPage();
         osc.start(start);
         osc.stop(start + 0.3);
       });
-    }catch(e){ /* audio not available — silently ignore */ }
+    }catch(e){}
   }
 
-  // ---- party popper confetti burst ----
   const CONFETTI_COLORS = ['#E8A33D','#C9791F','#4C9A6A','#C1503D','#0F1720'];
   function launchConfetti(){
     const layer = document.getElementById('smConfettiLayer');
     layer.innerHTML = '';
-    const count = 46;
-    for(let i=0;i<count;i++){
+    for(let i=0;i<46;i++){
       const piece = document.createElement('div');
       piece.className = 'sm-confetti-piece';
       const size = 6 + Math.random()*6;
@@ -2311,16 +2599,13 @@ fetchNextPage();
       piece.style.left = Math.random()*100 + '%';
       piece.style.background = CONFETTI_COLORS[Math.floor(Math.random()*CONFETTI_COLORS.length)];
       piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '1px';
-      const duration = 1.4 + Math.random()*1.1;
-      const delay = Math.random()*0.25;
-      piece.style.animationDuration = duration+'s';
-      piece.style.animationDelay = delay+'s';
+      piece.style.animationDuration = (1.4 + Math.random()*1.1)+'s';
+      piece.style.animationDelay = (Math.random()*0.25)+'s';
       layer.appendChild(piece);
     }
     setTimeout(()=>{ layer.innerHTML = ''; }, 3200);
   }
 
-  // ---- small toast for study mode ----
   let smToastTimer = null;
   function showSmToast(msg){
     const t = document.getElementById('smToast');
@@ -2330,263 +2615,460 @@ fetchNextPage();
     smToastTimer = setTimeout(()=> t.classList.remove('show'), 2200);
   }
 
-  // =================================================================
-  // STUDY INSIGHTS — full-screen analytics built entirely from the
-  // localStorage stats above. Shows: usage frequency, break frequency,
-  // session-length trend, a focus score out of 10, and improvement tips.
-  // =================================================================
+  /* ================================================================
+     STUDY INSIGHTS — analytics
+  ================================================================ */
+  const DAY = 864e5;
+  const OUTCOMES = {
+    completed: { label:'Completed', color:'var(--green)' },
+    quit:      { label:'Quit early', color:'var(--red)' },
+    reset:     { label:'Restarted', color:'var(--amber-deep)' },
+    tab_closed:{ label:'Closed tab', color:'var(--ink-soft)' }
+  };
+  const TOD = [
+    { name:'Late night', hrs:'12–5 am', from:0, to:5 },
+    { name:'Early',      hrs:'5–8 am',  from:5, to:8 },
+    { name:'Morning',    hrs:'8–12',    from:8, to:12 },
+    { name:'Afternoon',  hrs:'12–4 pm', from:12, to:16 },
+    { name:'Evening',    hrs:'4–8 pm',  from:16, to:20 },
+    { name:'Night',      hrs:'8–12 pm', from:20, to:24 }
+  ];
+  const WEEKDAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+
+  const sum = a => a.reduce((x,y)=> x + (Number(y)||0), 0);
+  const avg = a => a.length ? sum(a)/a.length : 0;
+  const pct = (a,b) => b ? Math.round(a/b*100) : 0;
+  function dayNum(ts){ const d = new Date(ts); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())/DAY); }
+  function dateOfDayNum(n){ const d = new Date(n*DAY); return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); }
+  function fmtDur(sec){
+    sec = Math.round(sec||0);
+    if(sec < 60) return sec + 's';
+    const m = Math.round(sec/60);
+    if(m < 60) return m + 'm';
+    const h = Math.floor(m/60), r = m % 60;
+    return h + 'h' + (r ? ' ' + r + 'm' : '');
+  }
+  function fmtMinNum(sec){ return Math.round((sec||0)/60); }
+
+  function analyze(){
+    const st = loadStats();
+    const S = st.sessions.filter(s=> s && s.ts).sort((a,b)=> a.ts - b.ts);
+    const B = st.breaks.filter(b=> b && b.ts);
+    const now = Date.now(), today = dayNum(now);
+    const by = o => S.filter(s=> s.outcome === o);
+    const completed = by('completed'), quit = by('quit'), reset = by('reset'), closed = by('tab_closed');
+    const unfinished = S.filter(s=> s.outcome !== 'completed');
+    const focusSec = sum(S.map(s=>s.actualSec));
+
+    // focus seconds per day
+    const perDay = new Map();
+    S.forEach(s=>{
+      const k = dayNum(s.ts);
+      const e = perDay.get(k) || { k, ts:s.ts, sessions:[], focusSec:0 };
+      e.sessions.push(s); e.focusSec += s.actualSec||0;
+      perDay.set(k, e);
+    });
+    const activeDays = [...perDay.values()].filter(d=> d.focusSec >= 60).map(d=> d.k).sort((a,b)=>a-b);
+    const activeSet = new Set(activeDays);
+
+    // streaks (a day counts with at least 1 minute of focus)
+    let current = 0, t = today;
+    if(!activeSet.has(t)) t--;
+    while(activeSet.has(t)){ current++; t--; }
+    let best = 0, run = 0, prev = null;
+    activeDays.forEach(d=>{ run = (prev !== null && d === prev + 1) ? run + 1 : 1; best = Math.max(best, run); prev = d; });
+
+    // this week vs last week (rolling 7 days)
+    const inRange = (from, to) => sum(S.filter(s=> s.ts >= from && s.ts < to).map(s=> s.actualSec));
+    const thisWeek = inRange(now - 7*DAY, now + 1);
+    const lastWeek = inRange(now - 14*DAY, now - 7*DAY);
+
+    // quitting behaviour
+    const quitMinutes = unfinished.map(s=> (s.actualSec||0)/60);
+    const quitShare = unfinished.filter(s=> s.plannedSec).map(s=> Math.min(1, s.actualSec/s.plannedSec));
+
+    // time of day & weekday
+    const tod = TOD.map(b=>{
+      const list = S.filter(s=>{ const h = new Date(s.ts).getHours(); return h >= b.from && h < b.to; });
+      return Object.assign({}, b, { count:list.length, focusSec:sum(list.map(s=>s.actualSec)),
+        rate: list.length ? pct(list.filter(s=>s.outcome==='completed').length, list.length) : null });
+    });
+    const weekday = WEEKDAYS.map((name, i)=>{
+      const list = S.filter(s=> ((new Date(s.ts).getDay() + 6) % 7) === i);
+      return { name, focusSec:sum(list.map(s=>s.actualSec)), count:list.length };
+    });
+
+    // distractions (only sessions recorded with the new tracker)
+    const tracked = S.filter(s=> !s.legacy);
+    const awaySec = sum(tracked.map(s=>s.awaySec));
+    const trackedFocus = sum(tracked.map(s=>s.actualSec));
+
+    // breaks
+    const breaksTaken = B.filter(b=> b.outcome === 'completed');
+    const breaksCut = B.filter(b=> ['quit','reset','tab_closed'].includes(b.outcome));
+    const breaksSkipped = B.filter(b=> b.outcome === 'skipped');
+    const breakSec = sum(B.map(b=>b.actualSec)) + (st.legacyBreakSec||0);
+
+    // focus score (last 14 days, or all-time if nothing recent)
+    const recent = S.filter(s=> now - s.ts < 14*DAY);
+    const pool = recent.length ? recent : S;
+    const parts = {
+      completion: pool.length ? pool.filter(s=>s.outcome==='completed').length / pool.length : 0,
+      adherence: avg(pool.map(s=> s.plannedSec ? Math.min(1, s.actualSec / s.plannedSec) : 0)),
+      consistency: Math.min(1, new Set(pool.filter(s=>s.actualSec>=60).map(s=>dayNum(s.ts))).size / 10),
+      attention: (()=>{ const tp = pool.filter(s=>!s.legacy && s.actualSec>0);
+        if(!tp.length) return 1;
+        return Math.max(0, 1 - sum(tp.map(s=>s.awaySec)) / Math.max(1, sum(tp.map(s=>s.actualSec)))); })()
+    };
+    const score = pool.length ? Math.round((parts.completion*0.35 + parts.adherence*0.25 + parts.consistency*0.2 + parts.attention*0.2) * 100) / 10 : 0;
+
+    return { st, S, B, now, today, perDay, activeSet, completed, quit, reset, closed, unfinished, focusSec,
+      current, best, thisWeek, lastWeek, quitMinutes, quitShare, tod, weekday, tracked, awaySec, trackedFocus,
+      breaksTaken, breaksCut, breaksSkipped, breakSec, parts, score,
+      nearQuit: sum(S.map(s=>s.nearQuit)), extensions: sum(S.map(s=>s.extensions)),
+      pauses: sum(tracked.map(s=>s.pauses)), pauseSec: sum(tracked.map(s=>s.pauseSec)),
+      awayCount: sum(tracked.map(s=>s.awayCount)), legacyBreaks: st.legacyBreaks||0 };
+  }
+
+  function buildTips(a){
+    const tips = [];
+    const n = a.S.length;
+    if(!n) return ['Run your first focus session to start building your stats — even one session helps.'];
+    const completion = a.completed.length / n;
+    if(completion < 0.7 && a.quitMinutes.length >= 2){
+      const typical = Math.max(5, Math.round(avg(a.quitMinutes)/5)*5 + 5);
+      tips.push(`You finish ${Math.round(completion*100)}% of sessions and usually stop around minute ${Math.round(avg(a.quitMinutes))}. Try ${typical}-minute sessions for a week — finishing short ones builds the habit faster than abandoning long ones.`);
+    }
+    if(a.closed.length >= 2 && a.closed.length / n >= 0.15){
+      tips.push(`${a.closed.length} sessions ended with the tab being closed. If you need to stop, pause instead — then you can pick up where you left off.`);
+    }
+    if(a.tracked.length >= 3){
+      const perSession = a.awayCount / a.tracked.length;
+      if(perSession >= 2) tips.push(`You switch away from this tab about ${perSession.toFixed(1)} times per session (${fmtDur(a.awaySec)} in total). Close other tabs and put your phone in another room before you start.`);
+    }
+    const rated = a.tod.filter(b=> b.count >= 3);
+    if(rated.length >= 2){
+      const best = rated.reduce((x,y)=> y.rate > x.rate ? y : x);
+      const worst = rated.reduce((x,y)=> y.rate < x.rate ? y : x);
+      if(best.rate - worst.rate >= 20) tips.push(`You finish ${best.rate}% of ${best.name.toLowerCase()} sessions but only ${worst.rate}% of ${worst.name.toLowerCase()} ones. Save the hardest chapters for the ${best.name.toLowerCase()}.`);
+    }
+    const breaksDue = a.breaksTaken.length + a.breaksSkipped.length;
+    if(breaksDue >= 3 && a.breaksSkipped.length / breaksDue > 0.4){
+      tips.push(`You skip ${pct(a.breaksSkipped.length, breaksDue)}% of your breaks. A real 5-minute break (away from the screen) helps you stay sharp for the next session.`);
+    }
+    if(a.current > 0 && !a.activeSet.has(a.today)) tips.push(`You're on a ${a.current}-day streak — one session today keeps it going.`);
+    else if(a.current === 0 && a.best >= 2) tips.push(`Your best streak was ${a.best} days. Even one short session a day starts a new one.`);
+    if(a.lastWeek > 0 && a.thisWeek < a.lastWeek * 0.7) tips.push(`You studied ${fmtDur(a.thisWeek)} this week, down from ${fmtDur(a.lastWeek)} last week. Plan when your next session will be.`);
+    if(a.nearQuit >= 3) tips.push(`You nearly quit ${a.nearQuit} times but went back to work. That's the habit that matters — keep it up.`);
+    if(!tips.length) tips.push('Solid rhythm! Keep the same routine and try adding 5 minutes to your sessions to push your limit.');
+    return tips.slice(0, 5);
+  }
+
   window.openInsights = function(){
     renderInsights();
     document.getElementById('inOverlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
   };
   window.closeInsights = function(){
     document.getElementById('inOverlay').classList.remove('active');
+    if(!document.getElementById('detailOverlay').classList.contains('active')) document.body.style.overflow = '';
+  };
+  let activeInsightsTab = 'overview';
+  window.switchInsightsTab = function(name){
+    activeInsightsTab = name;
+    document.querySelectorAll('.in-tab').forEach(b=> b.classList.toggle('active', b.dataset.tab === name));
+    document.querySelectorAll('.in-tabpanel').forEach(p=> p.classList.toggle('active', p.dataset.panel === name));
   };
 
-  function dayKey(ts){
-    const d = new Date(ts);
-    return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
-  }
-  function fmtMin(sec){ return Math.round(sec/60); }
-  function fmtDayLabel(ts){
-    const d = new Date(ts);
-    return d.toLocaleDateString(undefined, {weekday:'short'});
-  }
-
-  function computeFocusScore(stats){
-    const sessions = stats.sessions || [];
-    if(sessions.length === 0) return { score: 0, reason: 'No sessions logged yet.' };
-
-    const last14 = sessions.filter(s => Date.now() - s.ts < 14*24*3600*1000);
-    const pool = last14.length ? last14 : sessions;
-
-    const completionRate = pool.filter(s=>s.completed).length / pool.length;
-    const avgPlanned = pool.reduce((a,s)=>a+s.plannedMins,0)/pool.length;
-    const avgActualMin = pool.reduce((a,s)=>a+s.actualSec,0)/pool.length/60;
-    const adherence = avgPlanned > 0 ? Math.min(1, avgActualMin/avgPlanned) : 0;
-
-    // simple day-spread measure: sessions across distinct recent days = consistency
-    const distinctDays = new Set(pool.map(s=>dayKey(s.ts))).size;
-    const consistency = Math.min(1, distinctDays / 7);
-
-    const raw = (completionRate*0.45 + adherence*0.35 + consistency*0.20);
-    const score = Math.round(raw * 10 * 10) / 10;
-    return { score: Math.max(0, Math.min(10, score)), completionRate, adherence, consistency };
-  }
-
-  function buildTips(stats, scoreInfo){
-    const tips = [];
-    const sessions = stats.sessions || [];
-    if(sessions.length === 0){
-      tips.push('Run your first focus session to start building your stats — even one session helps.');
-      return tips;
-    }
-    if(scoreInfo.completionRate !== undefined && scoreInfo.completionRate < 0.7){
-      tips.push('You\u2019re stopping sessions early fairly often — try a shorter study length so you can finish what you start.');
-    }
-    if(scoreInfo.consistency !== undefined && scoreInfo.consistency < 0.4){
-      tips.push('Studying on more days (even briefly) builds momentum better than long, infrequent sessions.');
-    }
-    const totalBreakMin = fmtMin(stats.totalBreakSec||0);
-    const totalFocusMin = fmtMin(stats.totalFocusSec||0);
-    if(totalFocusMin > 0 && totalBreakMin > 0){
-      const ratio = totalBreakMin/totalFocusMin;
-      if(ratio > 0.35){
-        tips.push('Your break time is fairly high relative to focus time — try the classic 25/5 ratio to keep momentum.');
-      }else if(ratio < 0.08){
-        tips.push('You\u2019re taking very short breaks — a proper 5\u201310 min break helps you come back sharper.');
-      }
-    }
-    const avgLenMin = sessions.length ? Math.round(sessions.reduce((a,s)=>a+s.actualSec,0)/sessions.length/60) : 0;
-    if(avgLenMin && avgLenMin < 15){
-      tips.push('Your average session is on the shorter side — gradually stretching study length can improve deep focus.');
-    }
-    if(tips.length === 0){
-      tips.push('Solid consistency! Keep the same rhythm and consider slightly longer sessions to push your limit.');
-    }
-    return tips;
+  function barsHtml(items, valueOf, labelOf, opts){
+    opts = opts || {};
+    const max = Math.max(1, ...items.map(valueOf));
+    return `<div class="in-bars tall">${items.map(it=>{
+      const v = valueOf(it);
+      const h = v > 0 ? Math.max(3, Math.round(v/max*100)) : 0;
+      return `<div class="in-bar-col" title="${opts.title ? opts.title(it) : ''}">
+        <div class="in-bar-val">${v > 0 ? (opts.valLabel ? opts.valLabel(it) : v) : ''}</div>
+        <div class="in-bar ${opts.cls ? opts.cls(it) : ''}" style="height:${h}%"></div>
+        <div class="in-bar-lbl">${labelOf(it)}</div>
+      </div>`;
+    }).join('')}</div>`;
   }
 
   function renderInsights(){
-    const stats = loadStats();
+    const a = analyze();
     const wrap = document.getElementById('inWrap');
-    const sessions = stats.sessions || [];
+    const n = a.S.length;
 
-    if(sessions.length === 0 && (stats.appOpens||[]).length <= 1){
-      wrap.innerHTML = '<div class="in-empty">No study data yet. Run a focus session in Study Mode and your stats will show up here — streaks, focus score, break patterns, and tips.</div>';
+    if(!n && !a.B.length){
+      wrap.innerHTML = '<div class="in-empty">No study data yet. Run a focus session in Study Mode and your stats will show up here — streaks, focus score, how your sessions end, your best study hours, and tips.</div>';
       return;
     }
 
-    const totalSessions = sessions.length;
-    const completedSessions = sessions.filter(s=>s.completed).length;
-    const completionRatePct = totalSessions ? Math.round((completedSessions/totalSessions)*100) : 0;
-    const totalFocusMin = fmtMin(stats.totalFocusSec||0);
-    const avgFocusMin = totalSessions ? Math.round((stats.totalFocusSec||0)/totalSessions/60) : 0;
-    const totalBreakMin = fmtMin(stats.totalBreakSec||0);
-    const totalBreaks = stats.totalBreaks||0;
-    const opens = (stats.appOpens||[]).length;
-
-    const scoreInfo = computeFocusScore(stats);
-    const tips = buildTips(stats, scoreInfo);
-
-    // last 7 days bar data: focus minutes per day
-    const last7 = [];
-    for(let i=6;i>=0;i--){
-      const d = new Date(Date.now() - i*24*3600*1000);
-      last7.push({ key: d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(), label: d.toLocaleDateString(undefined,{weekday:'short'}), focusMin:0 });
-    }
-    sessions.forEach(s=>{
-      const k = dayKey(s.ts);
-      const day = last7.find(d=>d.key===k);
-      if(day) day.focusMin += Math.round(s.actualSec/60);
-    });
-    const maxFocusMin = Math.max(1, ...last7.map(d=>d.focusMin));
-
+    const tips = buildTips(a);
     const scoreCirc = 2*Math.PI*48;
-    const scoreFrac = scoreInfo.score/10;
+    const todayFocus = (a.perDay.get(a.today) || { focusSec:0 }).focusSec;
+    const activeDaysCount = a.activeSet.size;
+    const avgPerActiveDay = activeDaysCount ? a.focusSec / activeDaysCount : 0;
+    const weekDelta = a.lastWeek ? Math.round((a.thisWeek - a.lastWeek) / a.lastWeek * 100) : null;
+    const deltaHtml = weekDelta === null
+      ? `<div class="in-stat-delta flat">no data for last week</div>`
+      : `<div class="in-stat-delta ${weekDelta > 0 ? 'up' : weekDelta < 0 ? 'down' : 'flat'}">${weekDelta > 0 ? '▲' : weekDelta < 0 ? '▼' : '•'} ${Math.abs(weekDelta)}% vs last week</div>`;
 
-    // ---- Per-day grouping (every day that has data, most recent first) ----
-    const dayMap = new Map();
-    sessions.forEach(s=>{
-      const k = dayKey(s.ts);
-      if(!dayMap.has(k)) dayMap.set(k, { ts:s.ts, sessions:[], focusSec:0, completed:0 });
-      const e = dayMap.get(k);
-      e.sessions.push(s); e.focusSec += s.actualSec; if(s.completed) e.completed++;
-    });
-    const dayRows = Array.from(dayMap.values()).sort((a,b)=>b.ts-a.ts);
-    const daysActive = dayRows.length;
-    const avgSessionsPerDay = daysActive ? (totalSessions/daysActive).toFixed(1) : '0';
-    const avgFocusMinPerDay = daysActive ? Math.round((stats.totalFocusSec||0)/daysActive/60) : 0;
+    // last 7 days dots for the streak card
+    const dots = [];
+    for(let i=6; i>=0; i--) dots.push(`<span class="${a.activeSet.has(a.today - i) ? 'on' : ''}" title="${dateOfDayNum(a.today - i).toLocaleDateString(undefined,{weekday:'short', day:'numeric', month:'short'})}"></span>`);
 
-    // ---- Per-session list (all sessions, most recent first) ----
-    const sessionRows = sessions.slice().reverse();
-    const avgPlannedMin = totalSessions ? Math.round(sessions.reduce((a,s)=>a+s.plannedMins,0)/totalSessions) : 0;
+    // outcomes
+    const outcomeCounts = Object.keys(OUTCOMES).map(k=> ({ k, count:a.S.filter(s=>s.outcome===k).length }));
+    const stackHtml = outcomeCounts.filter(o=>o.count).map(o=> `<div style="width:${o.count/n*100}%; background:${OUTCOMES[o.k].color}" title="${OUTCOMES[o.k].label}: ${o.count}"></div>`).join('');
+    const legendHtml = outcomeCounts.map(o=> `<div class="in-outcome" style="border-color:${OUTCOMES[o.k].color}"><b>${o.count} <small style="font-size:12px;color:var(--text-muted);font-weight:500">${pct(o.count,n)}%</small></b><span>${OUTCOMES[o.k].label}</span></div>`).join('');
+
+    // last 14 days
+    const last14 = [];
+    for(let i=13; i>=0; i--){
+      const k = a.today - i;
+      const e = a.perDay.get(k);
+      last14.push({ k, d:dateOfDayNum(k), min:e ? fmtMinNum(e.focusSec) : 0, sessions:e ? e.sessions.length : 0,
+        done: e ? e.sessions.filter(s=>s.outcome==='completed').length : 0 });
+    }
+
+    // heatmap: 12 full weeks, Monday-first columns
+    const todayDate = dateOfDayNum(a.today);
+    const todayDow = (todayDate.getDay() + 6) % 7;
+    const startDay = a.today - todayDow - 7*11;
+    const maxDayMin = Math.max(1, ...[...a.perDay.values()].map(d=> fmtMinNum(d.focusSec)));
+    let heat = '';
+    for(let k = startDay; k <= a.today + (6 - todayDow); k++){
+      if(k > a.today){ heat += '<i style="visibility:hidden"></i>'; continue; }
+      const e = a.perDay.get(k);
+      const m = e ? fmtMinNum(e.focusSec) : 0;
+      const lvl = m === 0 ? 0 : Math.min(4, Math.ceil(m / maxDayMin * 4));
+      heat += `<i class="${lvl ? 'l'+lvl : ''}${k === a.today ? ' today' : ''}" title="${dateOfDayNum(k).toLocaleDateString(undefined,{weekday:'short', day:'numeric', month:'short'})}: ${m} min"></i>`;
+    }
+
+    const ratedTod = a.tod.filter(b=> b.count >= 2);
+    const bestTod = ratedTod.length ? ratedTod.reduce((x,y)=> (y.rate > x.rate || (y.rate === x.rate && y.focusSec > x.focusSec)) ? y : x) : null;
+
+    // per-day table
+    const dayRows = [...a.perDay.values()].sort((x,y)=> y.k - x.k);
+    const sessionRows = a.S.slice().reverse().slice(0, 200);
+
+    const breaksDue = a.breaksTaken.length + a.breaksSkipped.length;
+    const trackedN = a.tracked.length;
+    const part = (label, v) => `<div><div class="in-part-lbl">${label}<b>${Math.round(v*100)}%</b></div><div class="in-mini-track"><div class="in-mini-fill" style="width:${Math.round(v*100)}%"></div></div></div>`;
 
     wrap.innerHTML = `
-      <div class="in-score-card">
-        <div class="in-score-ring">
-          <svg viewBox="0 0 110 110">
-            <circle cx="55" cy="55" r="48" fill="none" stroke="var(--rule-soft)" stroke-width="9"></circle>
-            <circle cx="55" cy="55" r="48" fill="none" stroke="var(--amber-deep)" stroke-width="9" stroke-linecap="round"
-              stroke-dasharray="${scoreCirc}" stroke-dashoffset="${scoreCirc*(1-scoreFrac)}"
-              style="transform:rotate(-90deg); transform-origin:55px 55px;"></circle>
-          </svg>
-          <div class="in-score-num">${scoreInfo.score}</div>
+      <div class="in-hero">
+        <div class="in-score-card">
+          <div class="in-score-ring">
+            <svg viewBox="0 0 110 110">
+              <circle cx="55" cy="55" r="48" fill="none" stroke="var(--rule-soft)" stroke-width="9"></circle>
+              <circle cx="55" cy="55" r="48" fill="none" stroke="var(--amber-deep)" stroke-width="9" stroke-linecap="round"
+                stroke-dasharray="${scoreCirc}" stroke-dashoffset="${scoreCirc*(1 - a.score/10)}"></circle>
+            </svg>
+            <div class="in-score-num">${a.score}</div>
+          </div>
+          <div class="in-score-text">
+            <div class="in-score-title">Focus Score · out of 10 · last 14 days</div>
+            <div class="in-score-desc">How often you finish, how much of your planned time you actually study, how many days you show up, and how much you stay on this tab.</div>
+            <div class="in-score-parts">
+              ${part('Finishing', a.parts.completion)}
+              ${part('Planned time done', a.parts.adherence)}
+              ${part('Showing up', a.parts.consistency)}
+              ${part('Staying on task', a.parts.attention)}
+            </div>
+          </div>
         </div>
-        <div class="in-score-text">
-          <div class="in-score-title">Focus Score · out of 10</div>
-          <div class="in-score-desc">Based on how often you finish sessions, how close you stick to your planned length, and how consistently you show up across days.</div>
+        <div class="in-streak-card">
+          <div>
+            <div class="in-streak-lbl">Current streak</div>
+            <div class="in-streak-num">${a.current}<small>day${a.current === 1 ? '' : 's'}</small></div>
+          </div>
+          <div class="in-week-dots">${dots.join('')}</div>
+          <div class="in-streak-row">
+            <div><b>${a.best}</b>best streak</div>
+            <div><b>${fmtDur(todayFocus)}</b>today</div>
+            <div><b>${fmtDur(avgPerActiveDay)}</b>avg / study day</div>
+          </div>
         </div>
       </div>
 
       <div class="in-tabs">
-        <button class="in-tab active" data-tab="total" onclick="switchInsightsTab('total')">Total</button>
-        <button class="in-tab" data-tab="day" onclick="switchInsightsTab('day')">Per Day</button>
-        <button class="in-tab" data-tab="session" onclick="switchInsightsTab('session')">Per Session</button>
+        <button class="in-tab" data-tab="overview" onclick="switchInsightsTab('overview')">Overview</button>
+        <button class="in-tab" data-tab="habits" onclick="switchInsightsTab('habits')">Habits</button>
+        <button class="in-tab" data-tab="history" onclick="switchInsightsTab('history')">History</button>
       </div>
 
-      <!-- ===== TOTAL USAGE ===== -->
-      <div class="in-tabpanel active" id="inTabTotal">
+      <!-- ===== OVERVIEW ===== -->
+      <div class="in-tabpanel" data-panel="overview">
         <div class="in-stat-grid">
-          <div class="in-stat-card"><div class="in-stat-num">${totalSessions}</div><div class="in-stat-lbl">Sessions logged</div></div>
-          <div class="in-stat-card"><div class="in-stat-num">${totalFocusMin}m</div><div class="in-stat-lbl">Total focus time</div></div>
-          <div class="in-stat-card"><div class="in-stat-num">${avgFocusMin}m</div><div class="in-stat-lbl">Avg. focus / session</div></div>
-          <div class="in-stat-card"><div class="in-stat-num">${completionRatePct}%</div><div class="in-stat-lbl">Completion rate</div></div>
-          <div class="in-stat-card"><div class="in-stat-num">${totalBreaks}</div><div class="in-stat-lbl">Breaks taken</div></div>
-          <div class="in-stat-card"><div class="in-stat-num">${opens}</div><div class="in-stat-lbl">Times opened</div></div>
+          <div class="in-stat-card"><div class="in-stat-num">${fmtDur(a.focusSec)}</div><div class="in-stat-lbl">Total focus time</div></div>
+          <div class="in-stat-card"><div class="in-stat-num">${fmtDur(a.thisWeek)}</div><div class="in-stat-lbl">Last 7 days</div>${deltaHtml}</div>
+          <div class="in-stat-card"><div class="in-stat-num">${n}</div><div class="in-stat-lbl">Focus sessions</div></div>
+          <div class="in-stat-card"><div class="in-stat-num">${pct(a.completed.length, n)}%</div><div class="in-stat-lbl">Finished as planned</div></div>
+          <div class="in-stat-card"><div class="in-stat-num">${fmtDur(avg(a.S.map(s=>s.actualSec)))}</div><div class="in-stat-lbl">Avg. session</div></div>
+          <div class="in-stat-card"><div class="in-stat-num">${activeDaysCount}</div><div class="in-stat-lbl">Days studied</div></div>
         </div>
 
         <div class="in-panel">
-          <div class="in-panel-title">Completion rate</div>
-          <div style="font-family:var(--font-mono); font-size:11.5px; color:var(--text-muted);">${completedSessions} of ${totalSessions} sessions finished as planned</div>
-          <div class="in-rate-bar-track"><div class="in-rate-bar-fill" style="width:${completionRatePct}%"></div></div>
-        </div>
-
-        <div class="in-panel">
-          <div class="in-panel-title">Last 7 days</div>
-          <div class="in-bars">
-            ${last7.map(d => `
-              <div class="in-bar-col">
-                <div class="in-bar" style="height:${Math.round((d.focusMin/maxFocusMin)*100)}%"></div>
-                <div class="in-bar-lbl">${d.label}</div>
-              </div>
-            `).join('')}
+          <div class="in-panel-title">How your sessions end</div>
+          <div class="in-panel-sub">Every focus session you started, and what happened to it.</div>
+          <div class="in-stack">${stackHtml}</div>
+          <div class="in-outcome-legend">${legendHtml}</div>
+          <div class="in-facts">
+            <div class="in-fact"><b>${a.unfinished.length ? Math.round(avg(a.quitMinutes)) + ' min' : '—'}</b>Average time in before stopping early${a.quitShare.length ? ` (${Math.round(avg(a.quitShare)*100)}% of the plan)` : ''}</div>
+            <div class="in-fact"><b>${a.closed.length}</b>Sessions ended by closing the tab or leaving the page</div>
+            <div class="in-fact"><b>${a.nearQuit}</b>Times you nearly quit but went back to work</div>
+            <div class="in-fact"><b>${a.extensions}</b>"+5 min" extensions used (${fmtDur(a.extensions*300)} extra)</div>
           </div>
-          <div class="in-legend"><span><i style="background:var(--amber-deep)"></i>Focus minutes</span></div>
+        </div>
+
+        <div class="in-panel">
+          <div class="in-panel-title">Last 14 days</div>
+          <div class="in-panel-sub">Focus minutes per day. Hover a bar for details.</div>
+          ${barsHtml(last14, d=>d.min, d=> d.d.toLocaleDateString(undefined,{day:'numeric'}), {
+            title: d=> `${d.d.toLocaleDateString(undefined,{weekday:'short', day:'numeric', month:'short'})}: ${d.min} min · ${d.sessions} session${d.sessions===1?'':'s'}, ${d.done} finished`,
+            cls: d=> d.k === a.today ? '' : (d.sessions && !d.done ? 'muted' : '')
+          })}
+          <div class="in-legend"><span><i style="background:var(--amber-deep)"></i>Day with a finished session</span><span><i style="background:var(--rule-soft)"></i>Studied, nothing finished</span></div>
         </div>
 
         <div class="in-panel">
           <div class="in-panel-title">Tips to improve</div>
-          <div class="in-tips">
-            ${tips.map(t => `<div class="in-tip"><b>→</b><span>${t}</span></div>`).join('')}
+          <div class="in-tips">${tips.map(t=> `<div class="in-tip"><b>→</b><span>${t}</span></div>`).join('')}</div>
+        </div>
+      </div>
+
+      <!-- ===== HABITS ===== -->
+      <div class="in-tabpanel" data-panel="habits">
+        <div class="in-panel">
+          <div class="in-panel-title">Study calendar · last 12 weeks</div>
+          <div class="in-panel-sub">Each square is a day (Mon at the top). Darker = more focus minutes.</div>
+          <div class="in-heat-wrap"><div class="in-heat">${heat}</div></div>
+          <div class="in-heat-legend">Less <i style="background:var(--paper-dim)"></i><i style="background:#F3D9AE"></i><i style="background:#E8A33D"></i><i style="background:#C9791F"></i><i style="background:#8A4F10"></i> More</div>
+        </div>
+
+        <div class="in-panel">
+          <div class="in-panel-title">When you study best</div>
+          <div class="in-panel-sub">Focus time by start hour, with the share of those sessions you finished.${bestTod ? ` Your strongest time: <b style="color:var(--green)">${bestTod.name}</b>.` : ''}</div>
+          <div class="in-tod">
+            ${a.tod.map(b=> `<div class="in-tod-cell${bestTod && b.name === bestTod.name ? ' best' : ''}">
+              <div class="in-tod-name">${b.name}</div><div class="in-tod-hrs">${b.hrs}</div>
+              <div class="in-tod-min">${fmtDur(b.focusSec)}</div>
+              <div class="in-tod-rate">${b.count ? `${b.count} sess · ${b.rate}% done` : 'no sessions'}</div>
+            </div>`).join('')}
+          </div>
+        </div>
+
+        <div class="in-two">
+          <div class="in-panel">
+            <div class="in-panel-title">By weekday</div>
+            ${barsHtml(a.weekday, w=> fmtMinNum(w.focusSec), w=> w.name, { title: w=> `${w.name}: ${fmtMinNum(w.focusSec)} min across ${w.count} sessions` })}
+          </div>
+          <div class="in-panel">
+            <div class="in-panel-title">Distractions</div>
+            <div class="in-panel-sub">${trackedN ? `From ${trackedN} tracked session${trackedN===1?'':'s'}.` : 'Shows up after your next session.'}</div>
+            <div class="in-facts" style="margin-top:0">
+              <div class="in-fact"><b>${trackedN ? (a.awayCount/trackedN).toFixed(1) : '—'}</b>Tab switches per session</div>
+              <div class="in-fact"><b>${fmtDur(a.awaySec)}</b>Time on other tabs while the timer ran (${a.trackedFocus ? pct(a.awaySec, a.trackedFocus) : 0}%)</div>
+              <div class="in-fact"><b>${trackedN ? (a.pauses/trackedN).toFixed(1) : '—'}</b>Pauses per session</div>
+              <div class="in-fact"><b>${a.pauses ? fmtDur(a.pauseSec/a.pauses) : '—'}</b>Average pause length</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="in-panel">
+          <div class="in-panel-title">Breaks</div>
+          <div class="in-facts" style="margin-top:0">
+            <div class="in-fact"><b>${a.breaksTaken.length + a.legacyBreaks}</b>Breaks taken fully</div>
+            <div class="in-fact"><b>${a.breaksSkipped.length}</b>Breaks skipped (left after a session)${breaksDue ? ` · ${pct(a.breaksSkipped.length, breaksDue)}%` : ''}</div>
+            <div class="in-fact"><b>${a.breaksCut.length}</b>Breaks cut short</div>
+            <div class="in-fact"><b>${(a.breaksTaken.length + a.breaksCut.length + a.legacyBreaks) ? fmtDur(a.breakSec / (a.breaksTaken.length + a.breaksCut.length + a.legacyBreaks)) : '—'}</b>Average break length</div>
+            <div class="in-fact"><b>${a.breakSec ? '1 : ' + (a.focusSec / a.breakSec).toFixed(1) : '—'}</b>Break-to-focus ratio (classic Pomodoro is 1 : 5)</div>
           </div>
         </div>
       </div>
 
-      <!-- ===== PER DAY ===== -->
-      <div class="in-tabpanel" id="inTabDay">
-        <div class="in-stat-grid">
-          <div class="in-stat-card"><div class="in-stat-num">${daysActive}</div><div class="in-stat-lbl">Days with study activity</div></div>
-          <div class="in-stat-card"><div class="in-stat-num">${avgSessionsPerDay}</div><div class="in-stat-lbl">Avg. sessions / day</div></div>
-          <div class="in-stat-card"><div class="in-stat-num">${avgFocusMinPerDay}m</div><div class="in-stat-lbl">Avg. focus / day</div></div>
-        </div>
+      <!-- ===== HISTORY ===== -->
+      <div class="in-tabpanel" data-panel="history">
         <div class="in-panel">
-          <div class="in-panel-title">Breakdown by day</div>
-          <table class="in-day-table">
-            <thead><tr><th>Date</th><th>Sessions</th><th>Focus time</th><th>Avg. focus / session</th><th>Completed</th></tr></thead>
-            <tbody>
-              ${dayRows.length ? dayRows.map(d => `
-                <tr>
-                  <td>${new Date(d.ts).toLocaleDateString(undefined,{month:'short',day:'numeric',weekday:'short'})}</td>
-                  <td>${d.sessions.length}</td>
-                  <td>${fmtMin(d.focusSec)}m</td>
-                  <td>${Math.round(d.focusSec/d.sessions.length/60)}m</td>
-                  <td>${d.completed}/${d.sessions.length}</td>
-                </tr>
-              `).join('') : `<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">No sessions yet.</td></tr>`}
-            </tbody>
-          </table>
+          <div class="in-panel-title">Day by day</div>
+          <div class="in-table-scroll">
+            <table class="in-log">
+              <thead><tr><th>Date</th><th class="num">Sessions</th><th class="num">Focus</th><th class="num">Finished</th><th class="num">Quit</th><th class="num">Restarted</th><th class="num">Closed tab</th><th class="num">Tab switches</th></tr></thead>
+              <tbody>${dayRows.length ? dayRows.map(d=>{
+                const c = o => d.sessions.filter(s=>s.outcome===o).length;
+                return `<tr><td><b style="color:var(--ink)">${dateOfDayNum(d.k).toLocaleDateString(undefined,{weekday:'short', day:'numeric', month:'short'})}</b></td>
+                  <td class="num">${d.sessions.length}</td><td class="num">${fmtDur(d.focusSec)}</td>
+                  <td class="num">${c('completed')}</td><td class="num">${c('quit')}</td><td class="num">${c('reset')}</td><td class="num">${c('tab_closed')}</td>
+                  <td class="num">${sum(d.sessions.map(s=>s.awayCount))}</td></tr>`;
+              }).join('') : '<tr><td colspan="8">No sessions yet.</td></tr>'}</tbody>
+            </table>
+          </div>
         </div>
-      </div>
 
-      <!-- ===== PER SESSION ===== -->
-      <div class="in-tabpanel" id="inTabSession">
-        <div class="in-stat-grid">
-          <div class="in-stat-card"><div class="in-stat-num">${avgFocusMin}m</div><div class="in-stat-lbl">Avg. actual focus</div></div>
-          <div class="in-stat-card"><div class="in-stat-num">${avgPlannedMin}m</div><div class="in-stat-lbl">Avg. planned length</div></div>
-          <div class="in-stat-card"><div class="in-stat-num">${completionRatePct}%</div><div class="in-stat-lbl">Completion rate</div></div>
-        </div>
         <div class="in-panel">
-          <div class="in-panel-title">All sessions</div>
-          <div class="in-sessions-list">
-            ${sessionRows.length ? sessionRows.map(s => `
-              <div class="in-session-row">
-                <span>${new Date(s.ts).toLocaleDateString(undefined,{month:'short',day:'numeric'})} · ${new Date(s.ts).toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'})}</span>
-                <b>${fmtMin(s.actualSec)}m / ${s.plannedMins}m planned ${s.completed ? '✓' : ''}</b>
-              </div>
-            `).join('') : '<div class="in-session-row">No sessions yet.</div>'}
+          <div class="in-panel-title">Session log</div>
+          <div class="in-panel-sub">Most recent first${a.S.length > 200 ? ' · showing the latest 200' : ''}.</div>
+          <div class="in-table-scroll">
+            <table class="in-log">
+              <thead><tr><th>Started</th><th>Result</th><th>Studied / planned</th><th class="num">Pauses</th><th class="num">Tab switches</th><th class="num">Away</th><th class="num">+5 min</th></tr></thead>
+              <tbody>${sessionRows.map(s=>{
+                const o = OUTCOMES[s.outcome] ? s.outcome : 'quit';
+                const plan = (s.plannedSec||0) + (s.extensions||0)*300;
+                const prog = plan ? Math.min(100, Math.round(s.actualSec/plan*100)) : 0;
+                const d = new Date(s.ts);
+                return `<tr>
+                  <td>${d.toLocaleDateString(undefined,{day:'numeric', month:'short'})} · ${d.toLocaleTimeString(undefined,{hour:'2-digit', minute:'2-digit'})}</td>
+                  <td><span class="in-pill ${o}">${OUTCOMES[o].label}</span></td>
+                  <td>${fmtDur(s.actualSec)} / ${fmtDur(plan)}<span class="in-log-progress"><i style="width:${prog}%"></i></span></td>
+                  <td class="num">${s.legacy ? '—' : s.pauses}</td>
+                  <td class="num">${s.legacy ? '—' : s.awayCount}</td>
+                  <td class="num">${s.legacy ? '—' : fmtDur(s.awaySec)}</td>
+                  <td class="num">${s.extensions || 0}</td>
+                </tr>`;
+              }).join('')}</tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="in-panel">
+          <div class="in-panel-title">Your data</div>
+          <div class="in-data-actions">
+            <button class="in-data-btn" onclick="exportStudyData()">Download my data (JSON)</button>
+            <button class="in-data-btn danger" onclick="clearStudyData()">Delete all study data</button>
+            <div class="in-data-note">Stored only in this browser. Download a copy if you plan to clear your browser data or switch devices.</div>
           </div>
         </div>
       </div>
     `;
+    switchInsightsTab(activeInsightsTab);
   }
 
-  window.switchInsightsTab = function(name){
-    document.querySelectorAll('.in-tab').forEach(b=>b.classList.toggle('active', b.dataset.tab === name));
-    document.getElementById('inTabTotal').classList.toggle('active', name === 'total');
-    document.getElementById('inTabDay').classList.toggle('active', name === 'day');
-    document.getElementById('inTabSession').classList.toggle('active', name === 'session');
+  window.exportStudyData = function(){
+    const blob = new Blob([JSON.stringify(loadStats(), null, 2)], { type:'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'easyjeeneet-study-data.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=> URL.revokeObjectURL(a.href), 1000);
+  };
+  window.clearStudyData = function(){
+    if(!confirm('Delete all study sessions, breaks and stats on this device? This cannot be undone.')) return;
+    store.remove(LS_STATS);
+    store.remove(LS_STATS_V1);
+    renderInsights();
+    showSmToast('Study data deleted');
   };
 
-  // keep break stepper buttons in sync on open
-  document.addEventListener('DOMContentLoaded', function(){
-    loadSettings();
-  });
+  document.addEventListener('DOMContentLoaded', loadSettings);
 
   // Esc closes whichever study-mode overlay is open
   document.addEventListener('keydown', function(e){
     if(e.key !== 'Escape') return;
-    if(document.getElementById('smPomoOverlay').classList.contains('active')){
+    if(document.getElementById('smLeaveOverlay').classList.contains('active')){
+      cancelLeaveSession();
+    }else if(document.getElementById('smPomoOverlay').classList.contains('active')){
       closePomodoro();
     }else if(document.getElementById('smSetupOverlay').classList.contains('active')){
       closeStudySetup();
