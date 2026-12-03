@@ -189,7 +189,19 @@
   .footer-note{text-align:center; margin-top:56px; padding-top:18px; border-top:1px solid var(--rule-soft); font-family:var(--font-mono); font-size:11px; color:var(--text-muted);}
 
   @media (max-width:640px){
-    .sheet-grid{grid-template-columns:repeat(auto-fill, minmax(140px,1fr)); gap:14px;}
+    /* Phone layout: less side padding and tighter gaps so each card gets
+       more width; titles get 3 lines instead of being cut at 2. */
+    .topbar{padding:12px 14px;}
+    .logo-tag{display:none;}
+    .main-wrap{padding:30px 12px 60px;}
+    .sheet-grid{grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px;}
+    .sheet-card .meta{padding:10px 10px 12px;}
+    .sheet-card .subj{font-size:9.5px; letter-spacing:0.02em; line-height:1.45; margin-bottom:6px;}
+    .sheet-card .title-text{font-size:15px; line-height:1.3; -webkit-line-clamp:3; margin-bottom:6px;}
+    .sheet-card .by-line{font-size:10px; margin-bottom:8px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+    .card-actions{gap:6px;}
+    .card-action-btn{padding:5px 8px; font-size:11.5px;}
+    .page-count-badge{top:6px; right:6px;}
     .detail-body{padding:14px 10px 6px;}
     .df-btn span.lbl{display:none;}
     .df-btn{padding:11px 13px;}
@@ -1284,7 +1296,7 @@ function cardHtml(u, i){
   const pageBadge = pages.length > 1 ? `<span class="page-count-badge">${pages.length} pages</span>` : '';
   const liked = hasLiked(u.id);
   const reported = hasReported(u.id);
-  const klass = u.klass ? ' · Class ' + escapeHtml(String(u.klass)) : '';
+  const klass = u.klass ? ' · <span style="white-space:nowrap">Class ' + escapeHtml(String(u.klass)) + '</span>' : '';
   return `
   <div class="sheet-card" data-id="${u.id}" style="animation-delay:${Math.min(i,10)*35}ms" onclick="openDetail('${u.id}')">
     ${pageBadge}
